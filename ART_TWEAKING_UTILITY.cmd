@@ -1,5 +1,5 @@
 @echo off
-Set Version=0.1.3
+Set Version=0.1.4
 
 :: Color Codes
 set w=[97m
@@ -26,7 +26,7 @@ chcp 65001 >nul 2>&1
 cls 
 echo.
 echo.
-echo.               %w%ART TWEAKING UTILITY V0.1.3 %B%
+echo.               %w%ART TWEAKING UTILITY V0.1.4 %B%
 echo. %b%╔════════════════════════════════════════════════════╗
 echo. %b%║                                                    ║
 echo. %b%║   %w% Verificando privilegios de administrador... %b%    %b%║
@@ -82,7 +82,7 @@ chcp 65001 >nul 2>&1
 CLS
 echo.
 echo.
-echo.                                                                                                    %W%ART TWEAKING UTILITY VERSION 0.1.3
+echo.                                                                                                    %W%ART TWEAKING UTILITY VERSION 0.1.4
 echo.
 echo.                                          %p%░██╗░░░░░░░██╗            ██████████╗            ██╗░░░░░░░░           ░████████╗░           ░████████╗░           ███╗░░░███╗           ██████████╗
 echo.                                          %p%░██║░░██╗░░██║            ██╔═══════╝            ██║░░░░░░░░           ██╔═════██╗           ██╔═════██╗           ████╗░████║           ██╔═══════╝
@@ -105,7 +105,7 @@ echo.                                                        Digite um NUMERO no
 echo.
 echo.                                                    Voce pode desfazer a maioria das alteracoes com a opcao Reverter de cada menu e com Backup / Restauracao [P] no menu principal.
 echo.
-echo.                                                                      %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.1.3 * Atualizado em 23 de Novembro de 2026
+echo.                                                                      %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.1.4 * Atualizado em 6 de Dezembro de 2026
 echo.                                          %b%════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════%w%
 echo.
 echo.
@@ -116,7 +116,7 @@ echo.                                                                           
 echo.
 echo.
 echo. 
-pause > nul
+if not defined ART_RECO pause > nul
 CLS
 
  
@@ -125,7 +125,7 @@ CLS
 cls
 echo.
 echo.
-echo.                                                                                           %W%ART TWEAKING UTILITY VERSION 0.1.3
+echo.                                                                                           %W%ART TWEAKING UTILITY VERSION 0.1.4
 echo.
 echo.                                                   %p%███████╗░ ████████╗ ░███████╗ █████████╗ ░██████╗░ ███████╗░ ███████╗     ██████╗░░█████╗░██╗███╗░░██╗█████████╗
 echo.                                                   %p%██╔═══██╗ ██╔═════╝ ██╔═════╝ ╚═══██╔══╝ ██╔═══██╗ ██╔═══██╗ ██╔════╝     ██╔══██╗██╔══██╗██║████╗░██║╚═══██╔══╝
@@ -182,7 +182,7 @@ call :artps backup
 chcp 65001 >nul
 echo.
 echo. %w% Pressione qualquer tecla para continuar... %b%
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto profile
 
@@ -200,28 +200,30 @@ echo.                                                   %p%╚═╝░░░░
 echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 echo.                                                   %b%║                   %w% Qual perfil descreve o seu PC?                                         %b%                   %b%║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║               %p%[%w%1%p%]%w% PC recem-formatado              %p%[%w%2%p%]%w% PC em uso                               %b%               %b%║
+echo.                                                   %b%║               %p%[%w%1%p%]%w% Recomendado                     %p%[%w%2%p%]%w% Manual                                  %b%               %b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-echo.                                                   %b%║   %w%[1] Instala VC++, DirectX e .NET via winget e abre a pagina de driver NVIDIA/AMD,                          %b%%b%║
-echo.                                                   %b%║   %w%    impede o Windows Update de trocar o driver de video e desliga Delivery                                 %b%%b%║
-echo.                                                   %b%║   %w%    Optimization, Inicializacao Rapida e apps em segundo plano.                                            %b%%b%║
+echo.                                                   %b%║   %w%[1] Aplica sozinho os ajustes recomendados de todos os menus (detecta a sua RAM e GPU),                    %b%%b%║
+echo.                                                   %b%║   %w%    sem pausas: Gerais, Mouse/Teclado, Windows, Limpeza, RAM, GPU, CPU, USB, Energia,                      %b%%b%║
+echo.                                                   %b%║   %w%    Debloat, Disco e Rede. No final baixa a pasta Tools. Pode levar alguns minutos.                        %b%%b%║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%[2] Foco em limpeza: mostra o que pesa (processos com mais RAM, itens de inicializacao,                    %b%%b%║
-echo.                                                   %b%║   %w%    servicos de terceiros) e deixa VOCE decidir o que desligar.                                            %b%%b%║
+echo.                                                   %b%║   %w%[2] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%%b%║
+echo.                                                   %b%║   %w%    Nada e aplicado sem voce pedir.                                                                        %b%%b%║
 echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 echo. 
 set "input="
 set /p input=:
-if "!input!"=="1" goto pf_new
+if "!input!"=="1" goto pf_reco
 if "!input!"=="2" goto pf_used
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
 goto profile
 
-:pf_new
-set "PROFILE=new"
+:pf_reco
+set "PROFILE=reco"
+set "ART_RECO=1"
+set "RECO_STEP=0"
 cls
 echo.
 echo.
@@ -232,51 +234,155 @@ echo.                                                                  %p%██
 echo.                                                                  %p%██║░░░░░██║░░██║╚█████╔╝██║░░░░░██║███████╗███████╗
 echo.                                                                  %p%╚═╝░░░░░╚═╝░░╚═╝░╚════╝░╚═╝░░░░░╚═╝╚══════╝╚══════╝
 echo.
-echo. %w% Perfil: PC recem-formatado    %b%
+echo. %w% Perfil: Recomendado    %b%
 echo.
-where winget >nul 2>&1
-if errorlevel 1 goto pf_nowinget
-echo %w% - Instalando itens essenciais via winget, pode levar alguns minutos...%b%
-call :wg Microsoft.VCRedist.2015+.x64
-call :wg Microsoft.VCRedist.2015+.x86
-call :wg Microsoft.DirectX
-call :wg Microsoft.DotNet.DesktopRuntime.8
-goto pf_drivers
-:pf_nowinget
-echo %w% - O Winget não foi encontrado; a instalacaoo do Essentials sera ignorada. Atualize o "Instalador de Aplicativos" na Microsoft Store..%b%
-:pf_drivers
-echo %w% - Abrindo a pagina oficial de driver da GPU...%b%
-call :artps gpudrivers
-echo %w% - Impedindo o Windows Update de trocar o driver de video...%b%
-Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ExcludeWUDriversInQualityUpdate" /t REG_DWORD /d "1" /f >nul 2>&1
-echo %w% - Desativando Delivery Optimization...%b%
-Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" /v "DODownloadMode" /t REG_DWORD /d "0" /f >nul 2>&1
-echo %w% - Desativando Inicializacao Rapida...%b%
-Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power" /v "HiberbootEnabled" /t REG_DWORD /d "0" /f >nul 2>&1
-echo %w% - Desativando apps em segundo plano...%b%
-Reg.exe add "HKU\!USER_SID!\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" /v "GlobalUserDisabled" /t REG_DWORD /d "1" /f >nul 2>&1
-Reg.exe add "HKU\!USER_SID!\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v "BackgroundAppGlobalToggle" /t REG_DWORD /d "0" /f >nul 2>&1
+echo %w% - Aplicando os ajustes recomendados automaticamente. Nao feche esta janela, pode levar alguns minutos.%b%
 echo.
-echo. %w% Reinicie o PC para finalizar. Instale o driver da GPU pela pagina que foi aberta. %b%
-goto pf_done
+goto reco_next
 
-:pf_used
-set "PROFILE=used"
+:reco_next
+set /a RECO_STEP+=1
+goto reco_s!RECO_STEP!
+
+:reco_s1
+goto general
+
+:reco_s2
+goto k1
+
+:reco_s3
+goto 14v
+
+:reco_s4
+goto waa
+
+:reco_s5
+goto c1
+
+:reco_s6
+set "RECO_RAMMB="
+for /f "usebackq delims=" %%r in (`powershell -NoProfile -Command "[math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1MB)"`) do set "RECO_RAMMB=%%r"
+if not defined RECO_RAMMB goto reco_next
+set /a RECO_RAMGB=(RECO_RAMMB+600)/1024
+set "RECO_RAMGO=4GB"
+if !RECO_RAMGB! geq 8 set "RECO_RAMGO=8GB"
+if !RECO_RAMGB! geq 12 set "RECO_RAMGO=12GB"
+if !RECO_RAMGB! geq 16 set "RECO_RAMGO=16GB"
+if !RECO_RAMGB! geq 24 set "RECO_RAMGO=24GB"
+if !RECO_RAMGB! geq 32 set "RECO_RAMGO=32GB"
+if !RECO_RAMGB! geq 48 set "RECO_RAMGO=48GB"
+if !RECO_RAMGB! geq 64 set "RECO_RAMGO=64GB"
+if !RECO_RAMGB! geq 128 set "RECO_RAMGO=128GB"
+echo %w% - RAM detectada: ~!RECO_RAMGB! GB, aplicando o perfil !RECO_RAMGO!%b%
+goto !RECO_RAMGO!
+
+:reco_s7
+set "RECO_GPU=[none]"
+for /f "usebackq delims=" %%g in (`powershell -NoProfile -Command "$v=@(Get-CimInstance Win32_VideoController | Where-Object { $_.PNPDeviceID -like 'PCI\VEN_*' }); $o=''; if (@($v | Where-Object { $_.PNPDeviceID -like '*VEN_10DE*' }).Count) { $o+='[NV]' }; if (@($v | Where-Object { $_.PNPDeviceID -like '*VEN_1002*' }).Count) { $o+='[AMD]' }; $i=@($v | Where-Object { $_.PNPDeviceID -like '*VEN_8086*' }); if ($i.Count) { $o+='[INTEL]'; if (@($i | Where-Object { $_.Name -notmatch 'Arc' }).Count) { $o+='[IGPU]' } }; $o"`) do set "RECO_GPU=%%g"
+echo %w% - GPU detectada: !RECO_GPU!%b%
+goto reco_next
+
+:reco_s8
+if not "!RECO_GPU:[NV]=!"=="!RECO_GPU!" goto g1
+goto reco_next
+
+:reco_s9
+if not "!RECO_GPU:[AMD]=!"=="!RECO_GPU!" goto g2
+goto reco_next
+
+:reco_s10
+if not "!RECO_GPU:[INTEL]=!"=="!RECO_GPU!" goto g3
+goto reco_next
+
+:reco_s11
+if not "!RECO_GPU:[IGPU]=!"=="!RECO_GPU!" goto gm_igpu
+goto reco_next
+
+:reco_s12
+goto gm_apply
+
+:reco_s13
+goto cpu1
+
+:reco_s14
+goto usb1
+
+:reco_s15
+goto p1
+
+:reco_s16
+goto P2
+
+:reco_s17
+goto p3
+
+:reco_s18
+goto p5
+
+:reco_s19
+goto d2
+
+:reco_s20
+goto d4
+
+:reco_s21
+goto d5
+
+:reco_s22
+goto d6
+
+:reco_s23
+goto d7
+
+:reco_s24
+goto d9
+
+:reco_s25
+goto d10
+
+:reco_s26
+goto d11
+
+:reco_s27
+goto reco_gm
+
+:reco_s28
+goto s1
+
+:reco_s29
+goto s2
+
+:reco_s30
+goto s3
+
+:reco_s31
+goto s4
+
+:reco_s32
+goto s5
+
+:reco_s33
+goto s6
+
+:reco_s34
+goto net_do1
+
+:reco_s35
+goto net_do2
+
+:reco_s36
+goto net_do3
+
+:reco_s37
+goto dl_tools
+
+:reco_s38
+set "ART_RECO="
 cls
-goto menu
-
-:wg
-echo %w% - %~1%b%
-winget install --id %~1 -e --silent --disable-interactivity --accept-package-agreements --accept-source-agreements >nul 2>&1
-if !errorlevel! equ 0 goto wg_ok
-if !errorlevel! equ -1978335189 goto wg_ok
-echo      falhou ou precisa reiniciar, voce pode instalar manualmente depois.
-exit /b
-:wg_ok
-echo      OK
-exit /b
-
-:pf_done
+echo.
+echo.
+echo.
+echo %w% - Ajustes recomendados aplicados. Reinicie o PC para finalizar.%b%
 echo.
 echo.                                                                                  %b%╔═══════════════════════════════════════════════════════════════╗
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
@@ -284,6 +390,20 @@ echo.                                                                           
 pause > nul
 cls
 goto menu
+
+::Opcao 9 do Debloat (Modo Jogo) no perfil Recomendado: pausa os servicos pesados sem perguntar
+:reco_gm
+cls
+call :artps gm_on
+call :art_done
+goto :11
+
+
+:pf_used
+set "PROFILE=manual"
+cls
+goto menu
+
 
 :14
 cls
@@ -352,7 +472,7 @@ goto t14_end
 :t14_end
 echo.
 echo. %w% Pressione qualquer tecla para continuar... %b%
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto 14
 
@@ -371,7 +491,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -385,24 +505,25 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
 
 :Menu
+if defined ART_RECO goto reco_next
 chcp 65001 >nul 2>&1
 cls
 echo.
 echo.
 echo.
 echo.                                             %b%╔════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-echo.                                             %b%║%p%░░░░░█████╗░██████╗░████████╗░░░░░░░░░░██╗░░░██╗████████╗██╗██╗░░░░░██╗████████╗██╗░░░██╗░░░░░░░░░░█████╗░░░░░░███╗░░░░░██████╗░░░░░%b%%b%║
-echo.                                             %b%║%p%░░░░██╔══██╗██╔══██╗╚══██╔══╝░░░░░░░░░░██║░░░██║╚══██╔══╝██║██║░░░░░██║╚══██╔══╝╚██╗░██╔╝░░░░░░░░░██╔══██╗░░░░████║░░░░░╚════██╗░░░░%b%%b%║
-echo.                                             %b%║%p%░░░░███████║██████╔╝░░░██║░░░░░░░░░░░░░██║░░░██║░░░██║░░░██║██║░░░░░██║░░░██║░░░░╚████╔╝░░░░░░░░░░██║░░██║░░░██╔██║░░░░░░█████╔╝░░░░%b%%b%║
-echo.                                             %b%║%p%░░░░██╔══██║██╔══██╗░░░██║░░░░░░░░░░░░░██║░░░██║░░░██║░░░██║██║░░░░░██║░░░██║░░░░░╚██╔╝░░░░░░░░░░░██║░░██║░░░╚═╝██║░░░░░░╚═══██╗░░░░%b%%b%║
-echo.                                             %b%║%p%░░░░██║░░██║██║░░██║░░░██║░░░░░░░░░░░░░╚██████╔╝░░░██║░░░██║███████╗██║░░░██║░░░░░░██║░░░░░░░░░░░░╚█████╔╝██╗███████╗██╗██████╔╝░░░░%b%%b%║
-echo.                                             %b%║%p%░░░░╚═╝░░╚═╝╚═╝░░╚═╝░░░╚═╝░░░░░░░░░░░░░░╚═════╝░░░░╚═╝░░░╚═╝╚══════╝╚═╝░░░╚═╝░░░░░░╚═╝░░░░░░░░░░░░░╚════╝░╚═╝╚══════╝╚═╝╚═════╝░░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░░█████╗░██████╗░████████╗░░░░░░░░░░██╗░░░██╗████████╗██╗██╗░░░░░██╗████████╗██╗░░░██╗░░░░░░░░░░█████╗░░░░░░███╗░░░░░██╗░░██╗░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░██╔══██╗██╔══██╗╚══██╔══╝░░░░░░░░░░██║░░░██║╚══██╔══╝██║██║░░░░░██║╚══██╔══╝╚██╗░██╔╝░░░░░░░░░██╔══██╗░░░░████║░░░░░██║░░██║░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░███████║██████╔╝░░░██║░░░░░░░░░░░░░██║░░░██║░░░██║░░░██║██║░░░░░██║░░░██║░░░░╚████╔╝░░░░░░░░░░██║░░██║░░░██╔██║░░░░░░███████║░░░%b%%b%║
+echo.                                             %b%║%p%░░░░██╔══██║██╔══██╗░░░██║░░░░░░░░░░░░░██║░░░██║░░░██║░░░██║██║░░░░░██║░░░██║░░░░░╚██╔╝░░░░░░░░░░░██║░░██║░░░╚═╝██║░░░░░░╚════██║░░░%b%%b%║
+echo.                                             %b%║%p%░░░░██║░░██║██║░░██║░░░██║░░░░░░░░░░░░░╚██████╔╝░░░██║░░░██║███████╗██║░░░██║░░░░░░██║░░░░░░░░░░░░╚█████╔╝██╗███████╗██╗░░░░░██║░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░╚═╝░░╚═╝╚═╝░░╚═╝░░░╚═╝░░░░░░░░░░░░░░╚═════╝░░░░╚═╝░░░╚═╝╚══════╝╚═╝░░░╚═╝░░░░░░╚═╝░░░░░░░░░░░░░╚════╝░╚═╝╚══════╝╚═╝░░░░░╚═╝░░░░%b%%b%║
 echo.                                             %b%╠════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║         %p%[%w%1%p%]%w% Otimizacoes Gerais            %p%[%w%2%p%]%w% Otimizacao de Mouse e Teclado      %p%[%w%3%p%]%w% Ajustes do Windows                   %b%         %b%║
@@ -422,7 +543,7 @@ echo.                                             %b%║                        
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║                   %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.1.3 * Atualizado em 23 de Novembro de 2026%b%                   %b%║
+echo.                                             %b%║                   %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.1.4 * Atualizado em 6 de Dezembro de 2026  %b%                   %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%╚════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
@@ -475,6 +596,7 @@ exit /b
 
 :15
 :network
+if defined ART_RECO goto reco_next
 cls
 echo.
 echo.
@@ -546,13 +668,14 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 exit /b
 
 
 :12
 :storage
+if defined ART_RECO goto reco_next
 cls
 echo.
 echo.
@@ -641,7 +764,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :12
 
@@ -664,7 +787,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :12
 
@@ -681,11 +804,12 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :12
 :3
 :windows
+if defined ART_RECO goto reco_next
 cls
 echo.
 echo.
@@ -789,7 +913,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto windows
 
@@ -813,7 +937,7 @@ echo.
 echo.                                                                                  %b%╔═══════════════════════════════════════════════════════════════╗
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto windows
 
@@ -971,7 +1095,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -993,7 +1117,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1008,7 +1132,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1028,7 +1152,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1046,7 +1170,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1064,7 +1188,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1095,7 +1219,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1164,7 +1288,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -1176,6 +1300,7 @@ chcp 65001 >nul 2>&1
 
 :11
 :Debloat
+if defined ART_RECO goto reco_next
 cls
 echo.
 echo.
@@ -1356,7 +1481,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 
 goto :debloat
@@ -1409,7 +1534,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :debloat
 
@@ -1601,7 +1726,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :menu
 
@@ -1621,7 +1746,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :debloat
 
@@ -1666,7 +1791,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :debloat
 
@@ -1691,7 +1816,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1710,7 +1835,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1730,7 +1855,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1755,7 +1880,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1784,7 +1909,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :debloat
 
@@ -1800,7 +1925,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1848,7 +1973,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :debloat
 
@@ -1866,7 +1991,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1885,7 +2010,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1903,7 +2028,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :windows
 
@@ -1921,7 +2046,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :debloat
 
@@ -1999,7 +2124,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto debloat_revert
 
@@ -2312,7 +2437,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :E
 
@@ -2357,7 +2482,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :E
 
@@ -2376,7 +2501,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -2407,7 +2532,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -2427,7 +2552,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -2442,7 +2567,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -2457,7 +2582,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -2473,7 +2598,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -2499,7 +2624,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -2517,7 +2642,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -2543,7 +2668,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -2565,7 +2690,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -2584,7 +2709,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -2599,7 +2724,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -2614,7 +2739,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -2645,6 +2770,39 @@ chcp 65001 >nul 2>&1
 
 :8
 :cpu
+cls
+echo.
+echo.
+echo.
+echo.                                                                                    %p%░█████╗░██████╗░██╗░░░██╗
+echo.                                                                                    %p%██╔══██╗██╔══██╗██║░░░██║
+echo.                                                                                    %p%██║░░╚═╝██████╔╝██║░░░██║
+echo.                                                                                    %p%██║░░██╗██╔═══╝░██║░░░██║
+echo.                                                                                    %p%╚█████╔╝██║░░░░░╚██████╔╝
+echo.                                                                                    %p%░╚════╝░╚═╝░░░░░░╚═════╝░
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                         %p%[%w%1%p%]%w% Aplicar Ajustes de CPU
+echo.
+echo.
+echo.
+echo.                                                         %p%[%w%M%p%]%w% Voltar ao menu
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.                                                 %W%Desativa Core Parking e Throttle States e mantem a CPU na frequencia maxima
+echo.                                                 %W%Nao aplique se o seu PC tem problemas de superaquecimento
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo. 
+set "input="
+set /p input=:
+if /i "!input!"=="1" goto cpu1
+if /i "!input!"=="M" cls & goto menu
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto cpu
+
 :cpu1
 cls
 echo.  
@@ -2688,12 +2846,13 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
 :7
 :gpu
+if defined ART_RECO goto reco_next
 cls
 echo.
 echo.
@@ -2797,7 +2956,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -2962,6 +3121,7 @@ call :gfx_windowed
 timeout 3 > nul
 cls 
 :miti 
+if defined ART_RECO goto menu
 echo.
 echo.
 echo.                                              %p%███╗░░░███╗ ██╗ █████████╗ ██╗ ░███████╗░ ░██████╗░ █████████╗ ██╗░██████╗░███╗░░██╗░███████╗
@@ -3017,7 +3177,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :menu
 
@@ -3053,7 +3213,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :menu
 
@@ -3073,6 +3233,7 @@ chcp 65001 >nul 2>&1
 :10
 
 :power
+if defined ART_RECO goto reco_next
 cls
 echo.
 echo.
@@ -3145,7 +3306,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :power
 
@@ -3169,7 +3330,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :power
 
@@ -3186,7 +3347,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :power
 
@@ -3221,7 +3382,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :power
 
@@ -3411,7 +3572,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -3478,7 +3639,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -3596,7 +3757,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -3672,6 +3833,41 @@ exit /b
 
 
 :9
+:usb
+cls
+echo.
+echo.
+echo.
+echo.                                                                           %p%██╗░░░██╗░██████╗██████╗░   ████████╗░██╗░░░░░░░██╗███████╗░█████╗░██╗░░██╗░██████╗
+echo.                                                                           %p%██║░░░██║██╔════╝██╔══██╗   ╚══██╔══╝░██║░░██╗░░██║██╔════╝██╔══██╗██║░██╔╝██╔════╝
+echo.                                                                           %p%██║░░░██║╚█████╗░██████╦╝   ░░░██║░░░░╚██╗████╗██╔╝█████╗░░███████║█████═╝░╚█████╗░
+echo.                                                                           %p%██║░░░██║░╚═══██╗██╔══██╗   ░░░██║░░░░░████╔═████║░██╔══╝░░██╔══██║██╔═██╗░░╚═══██╗
+echo.                                                                           %p%╚██████╔╝██████╔╝██████╦╝   ░░░██║░░░░░╚██╔╝░╚██╔╝░███████╗██║░░██║██║░╚██╗██████╔╝
+echo.                                                                           %p%░╚═════╝░╚═════╝░╚═════╝░   ░░░╚═╝░░░░░░╚═╝░░░╚═╝░░╚══════╝╚═╝░░╚═╝╚═╝░░╚═╝╚═════╝░
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                         %p%[%w%1%p%]%w% Aplicar Ajustes de USB
+echo.
+echo.
+echo.
+echo.                                                         %p%[%w%M%p%]%w% Voltar ao menu
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.                                                 %W%Desativa a economia de energia e a suspensao seletiva dos controladores USB
+echo.                                                 %W%Reinicie o PC depois de aplicar
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo. 
+set "input="
+set /p input=:
+if /i "!input!"=="1" goto usb1
+if /i "!input!"=="M" cls & goto menu
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto usb
+
+:usb1
 cls
 echo.  
 echo.  
@@ -3700,7 +3896,7 @@ echo.
 echo.                                              %b%"═══════════════════════════════════════════════════════"
 echo.                                                %w%  Concluido, pressione qualquer tecla para continuar...
 echo.                                              %b%"═══════════════════════════════════════════════════════"
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -3741,12 +3937,13 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto kbm
 
 :2
 :kbm
+if defined ART_RECO goto reco_next
 cls
 echo.
 echo.
@@ -3811,7 +4008,7 @@ echo.
 echo.
 echo.                                                             %p%[%w%R%p%]%w% Revert
 echo.
-echo.                                                             %p%[%w%X%p%]%w% Voltar
+echo.                                                             %p%[%w%M%p%]%w% Voltar ao menu
 echo.
 echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════════════════════════
 echo.                                                                   %w%Quanto menor o valor, menor a latencia dos perifericos
@@ -3825,7 +4022,7 @@ if /i %input% == 1 goto 14v
 if /i %input% == 2 goto 17v
 if /i %input% == 3 goto 20v
 if /i %input% == R goto Revertm
-if /i %input% == X cls & goto kbm
+if /i %input% == M cls & goto menu
 
 ) ELSE (
 echo Entrada invalida & goto MisspellRedirect18
@@ -3853,7 +4050,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -3870,7 +4067,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -3887,7 +4084,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -3903,7 +4100,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto menu
 
@@ -3911,6 +4108,7 @@ goto menu
 
 :4
 :clean
+if defined ART_RECO goto reco_next
 cls
 echo.
 echo.
@@ -3978,7 +4176,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :4
 
@@ -3993,7 +4191,7 @@ echo.                                                                           
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
 
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :4
 
@@ -4054,7 +4252,7 @@ chcp 437 >nul
 powershell -NoProfile -Command "Checkpoint-Computer -Description 'ART Tweaks Restore Point' -RestorePointType MODIFY_SETTINGS" >nul 2>&1
 chcp 65001 >nul
 echo %w% - Concluido. Se falhou, ative a Protecao do Sistema da unidade C: no Windows.%b%
-pause > nul
+if not defined ART_RECO pause > nul
 goto backupmenu
 
 :bk_export
@@ -4062,7 +4260,7 @@ cls
 call :artps backup
 echo.
 echo %w% Pressione qualquer tecla para continuar...%b%
-pause > nul
+if not defined ART_RECO pause > nul
 goto backupmenu
 
 :bk_restore
@@ -4070,7 +4268,7 @@ cls
 call :artps restore
 echo.
 echo %w% Pressione qualquer tecla para continuar...%b%
-pause > nul
+if not defined ART_RECO pause > nul
 goto backupmenu
 
 :bk_open
@@ -4099,7 +4297,7 @@ echo %w% - Falhou. Verifique sua conexao com a internet e tente novamente.%b%
 :dl_tools_end
 echo.
 echo %w% Pressione qualquer tecla para voltar ao menu...%b%
-pause > nul
+if not defined ART_RECO pause > nul
 goto menu
 
 
@@ -4184,7 +4382,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto win11menu
 
@@ -4237,7 +4435,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :e
 
@@ -4327,7 +4525,7 @@ echo.                                                                           
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
 echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
 echo.
-pause > nul
+if not defined ART_RECO pause > nul
 cls
 goto :4
 
@@ -5273,7 +5471,7 @@ function Invoke-DnsTest {
     Write-Host ''
     if (-not $best) { Write-Warn2 'Nenhum servidor respondeu sem falhas, DNS nao alterado.'; return }
     if ($best.Name -eq 'Atual') { Write-Ok 'Seu DNS atual ja e o mais rapido, nada a fazer.'; return }
-    $ans = (Read-Host ('   Aplicar ' + $best.Name + ' (' + ($best.Ips -join ', ') + ') nos adaptadores conectados? Digite S para confirmar')).Trim()
+    $ans = if ($env:ART_RECO -eq '1') { 'S' } else { (Read-Host ('   Aplicar ' + $best.Name + ' (' + ($best.Ips -join ', ') + ') nos adaptadores conectados? Digite S para confirmar')).Trim() }
     if ($ans -notmatch '^[SsYy]$') { Write-Host '   DNS nao alterado.' -ForegroundColor Yellow; return }
     foreach ($a in $ads) {
         $ifk = 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\' + $a.InterfaceGuid
@@ -5968,7 +6166,7 @@ function Invoke-DiskTemp {
         return
     }
     Write-Line 'Melhor destino' ($best.Letter + ': (' + $best.Kind + ', ' + $best.FreeGB + ' GB livres)')
-    $ans = (Read-Host '   Mover o Temp do seu usuario para essa unidade? Digite S para confirmar').Trim()
+    $ans = if ($env:ART_RECO -eq '1') { 'S' } else { (Read-Host '   Mover o Temp do seu usuario para essa unidade? Digite S para confirmar').Trim() }
     if ($ans -notmatch '^[SsYy]$') { Write-Host '   Cancelado.' -ForegroundColor Yellow; return }
     $dir = $best.Letter + ':\ART_Temp'
     New-Item -ItemType Directory -Path $dir -Force | Out-Null

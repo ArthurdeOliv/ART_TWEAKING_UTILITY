@@ -19,8 +19,21 @@ Permite aplicar ajustes no sistema, gerenciar configurações de hardware e soft
 
 Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e, em seguida, qual é o perfil do seu PC:
 
-- **PC recém-formatado:** instala VC++, DirectX e .NET via winget, abre a página oficial de driver da sua GPU, impede o Windows Update de trocar o driver de vídeo e desativa Delivery Optimization, Inicialização Rápida e apps em segundo plano.
-- **PC em uso:** segue direto para o menu principal. O relatório do que está pesando no sistema fica na opção 15.
+- **Recomendado:** aplica sozinho, em sequência e sem pausas nem perguntas, o conjunto recomendado de ajustes de todos os menus. No fim, baixa a pasta `tools` (opção **D**) e pede para reiniciar o PC. O que é aplicado:
+  - **1 Otimizações gerais:** opção 1.
+  - **2 Mouse e teclado:** opção 1 e fila de dados no perfil 14.
+  - **3 Windows:** **A** (aplicar tudo).
+  - **4 Limpeza:** opção 1.
+  - **5 RAM:** detecta a memória instalada e aplica o perfil equivalente (4, 8, 12, 16, 24, 32, 48, 64 ou 128 GB).
+  - **7 GPU:** detecta a marca (NVIDIA, AMD ou Intel, inclusive vídeo integrado) e aplica o ajuste equivalente, mais **Jogos e Tela**. Em GPU integrada Intel, aplica também o ajuste de GPU integrada.
+  - **8 CPU, 9 USB:** todos os ajustes.
+  - **10 Energia:** opções 1 a 4.
+  - **11 Debloat:** opções 1 a 9 (a 9 pausa os serviços pesados, que voltam no próximo reinício).
+  - **12 Disco:** opções 1 a 6.
+  - **14 Rede:** opções 1 a 3.
+  - **6 Gerenciador de inicialização e 13 Corrigir arquivos** não são executados, e o submenu de mitigações de CPU é ignorado.
+  - Nas etapas que pediam confirmação (teste de DNS e mover a pasta Temp), o Recomendado confirma sozinho. O DNS só muda se um servidor for mais rápido e sem falhas, e a pasta Temp só muda se houver outra unidade mais rápida com 20 GB livres.
+- **Manual:** segue direto para o menu principal, para você escolher o que aplicar, categoria por categoria. O relatório do que está pesando no sistema fica na opção 15.
 
 ## Funcionalidades
 
@@ -34,7 +47,7 @@ O menu principal tem as opções numeradas de 1 a 15, mais as letras **D**, **X*
 
 ### 2. Otimização de mouse e teclado
 - Ajustes de Registro para mouse e teclado.
-- Tamanho da fila de dados com perfis de 14, 17 e 20 (CPU topo de linha, média e básica).
+- Tamanho da fila de dados com perfis de 14, 17 e 20 (CPU topo de linha, média e básica). O submenu volta ao menu principal pela opção **M**.
 
 ### 3. Ajustes do Windows
 - Configurações para Windows 10 e Windows 11.
@@ -62,11 +75,13 @@ O menu principal tem as opções numeradas de 1 a 15, mais as letras **D**, **X*
 - **GPU integrada Intel:** plano gráfico, efeitos visuais e memória de vídeo.
 
 ### 8. Ajustes de CPU
+- Abre um submenu: **1** aplica os ajustes e **M** volta ao menu.
 - Um único conjunto de ajustes para processadores AMD e Intel, sem precisar escolher o fabricante.
 - Desativação de Core Parking, resfriamento ativo, estado mínimo do processador em 100% e Throttle States.
 - Ajustes extras: boost agressivo, CPU híbrida e afinidade de interrupções.
 
 ### 9. Ajustes de USB
+- Abre um submenu: **1** aplica os ajustes e **M** volta ao menu.
 - Ajustes de gerenciamento de energia das portas e dispositivos USB.
 
 ### 10. Ajustes de energia
@@ -159,7 +174,7 @@ Algumas funcionalidades dependem da versão do Windows e do hardware utilizado.
 
 1. Execute o arquivo `ART_TWEAKING_UTILITY.cmd`.
 2. Autorize a execução como administrador quando necessário.
-3. Escolha o perfil de utilização do computador.
+3. Escolha o perfil: **Recomendado** (aplicação automática) ou **Manual** (você escolhe no menu).
 4. Navegue pelos menus e selecione os ajustes desejados.
 
 **Recomendação:** leia as descrições e os avisos antes de aplicar qualquer alteração.
@@ -189,6 +204,6 @@ Este projeto está licenciado sob a licença MIT. Consulte o arquivo [LICENSE](L
 
 ## Status do projeto
 
-**Versão atual: 0.1.3 — Em desenvolvimento.**
+**Versão atual: 0.1.4 — Em desenvolvimento.**
 
-A versão 0.1.3 continua em desenvolvimento e reúne as funcionalidades, melhorias e correções descritas neste README e no CHANGELOG.
+A versão 0.1.4 continua em desenvolvimento e reúne as funcionalidades, melhorias e correções descritas neste README e no CHANGELOG.

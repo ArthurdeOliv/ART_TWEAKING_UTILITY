@@ -3,6 +3,28 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.1.4] - 2026-12-06
+
+Versão em desenvolvimento: troca os perfis da tela inicial por **Recomendado** e **Manual**, com aplicação automática dos ajustes recomendados, e passa a pedir confirmação nos menus de CPU e USB. Todas as alterações abaixo fazem parte da mesma versão **0.1.4**.
+
+### Adicionado
+- Perfil **Recomendado** (opção 1 da tela de perfil): aplica sozinho, sem pausas nem perguntas, uma sequência fixa de ajustes e, no fim, baixa a pasta `tools` (opção **D**) e pede para reiniciar.
+  - **Otimizações gerais:** 1. **Mouse e teclado:** 1 e fila de dados no perfil 14. **Windows:** A. **Limpeza:** 1. **CPU:** todos os ajustes. **USB:** todos os ajustes. **Energia:** 1 a 4. **Debloat:** 1 a 9. **Disco:** 1 a 6. **Rede:** 1 a 3.
+  - **RAM:** detecta a memória instalada e aplica o perfil equivalente (4, 8, 12, 16, 24, 32, 48, 64 ou 128 GB), usando o maior perfil que não passe da RAM detectada.
+  - **GPU:** detecta a marca (NVIDIA, AMD ou Intel, inclusive vídeo integrado) e aplica o ajuste equivalente, mais **Jogos e Tela**. Em GPU integrada Intel, aplica também o ajuste de **GPU integrada Intel**. Sem GPU reconhecida, aplica só **Jogos e Tela**.
+  - Gerenciador de inicialização e Corrigir arquivos não são executados, e o submenu de mitigações de CPU das Otimizações gerais é ignorado.
+  - O teste de DNS e a mudança da pasta Temp, que pediam confirmação, passam a confirmar sozinhos nesse perfil. No modo Manual continuam perguntando.
+  - O Debloat 9 (Modo Jogo) pausa os serviços pesados sem perguntar. Eles voltam no próximo reinício.
+- **Ajustes de CPU** e **Ajustes de USB** passaram a abrir um submenu com **1 – Aplicar** e **M – Voltar ao menu**, em vez de aplicar tudo ao entrar.
+
+### Alterado
+- Tela de perfil: **PC recém-formatado** virou **Recomendado** e **PC em uso** virou **Manual**, com descrições novas.
+- **Mouse e teclado > Tamanho da fila de dados:** a opção de voltar passou de **X** para **M – Voltar ao menu**, que volta ao menu principal como nos demais menus.
+- Título do menu principal, rodapé, telas de abertura e demais referências atualizados para **0.1.4**, com a data de atualização em 6 de dezembro de 2026.
+
+### Removido
+- Tudo o que o antigo perfil **PC recém-formatado** fazia: instalação de VC++, DirectX e .NET via winget, abertura da página de driver da GPU, bloqueio de drivers no Windows Update, desativação de Delivery Optimization, Inicialização Rápida e apps em segundo plano.
+
 ## [0.1.3] - 2026-11-23
 
 Versão em desenvolvimento: troca a opção **R** do menu principal pelo download da pasta `tools`, amplia a remoção de apps do Debloat e acrescenta ajustes de acessibilidade às Otimizações gerais. Todas as alterações abaixo fazem parte da mesma versão **0.1.3**.
