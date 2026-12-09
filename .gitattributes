@@ -1,15 +1,20 @@
 # Padrao: o Git decide o final de linha dos demais arquivos
 * text=auto
 
+# Textos que devem ficar sempre em LF
+*.md  text eol=lf
+*.yml text eol=lf
+*.ps1 text eol=lf
+
 # Scripts do Windows: gravar exatamente como estao (CRLF), sem conversao do Git.
-# Estas regras ficam DEPOIS do "* text=auto" de proposito: a ultima regra vence.
+# Estas regras ficam DEPOIS das anteriores de proposito: a ultima regra vence.
 # Arquivos .cmd/.bat com final de linha LF podem quebrar goto e labels.
 *.cmd -text
 *.bat -text
 
-# Textos que devem ficar sempre em LF
-*.md  text eol=lf
-*.yml text eol=lf
+# Tudo em src/ e montado byte a byte no .cmd final (inclusive os .ps1 e .txt):
+# nunca converter. Fica por ultimo para vencer a regra de *.ps1 acima.
+src/** -text
 
 # Binarios
 *.png binary

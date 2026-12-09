@@ -1,0 +1,152 @@
+#BKEY HKCU\CONSOLE
+#BKEY HKCU\Control Panel\Accessibility\Keyboard Response
+#BKEY HKCU\Control Panel\Accessibility\MouseKeys
+#BKEY HKCU\Control Panel\Accessibility\StickyKeys
+#BKEY HKCU\Control Panel\Accessibility\ToggleKeys
+#BKEY HKCU\Control Panel\Desktop
+#BKEY HKCU\Control Panel\International\User Profile
+#BKEY HKCU\Control Panel\Keyboard
+#BKEY HKCU\Control Panel\Mouse
+#BKEY HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}
+#BKEY HKCU\SOFTWARE\Microsoft\DirectX\UserGpuPreferences
+#BKEY HKCU\Software\Microsoft\GameBar
+#BKEY HKCU\SOFTWARE\Microsoft\Games
+#BKEY HKCU\Software\Microsoft\Input\TIPC
+#BKEY HKCU\Software\Microsoft\InputPersonalization
+#BKEY HKCU\Software\Microsoft\Office\16.0\Common
+#BKEY HKCU\Software\Microsoft\Office\16.0\Firstrun
+#BKEY HKCU\Software\Microsoft\Office\16.0\OSM
+#BKEY HKCU\Software\Microsoft\Office\16.0\Outlook\Options\Mail
+#BKEY HKCU\Software\Microsoft\Office\16.0\Word\Options
+#BKEY HKCU\Software\Microsoft\Office\Common\ClientTelemetry
+#BKEY HKCU\Software\Microsoft\Personalization\Settings
+#BKEY HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppHost
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CDP
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager
+#BKEY HKCU\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack
+#BKEY HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+#BKEY HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved
+#BKEY HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings
+#BKEY HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\PushNotifications
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Accessibility
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\AppSync
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\BrowserSettings
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Credentials
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\DesktopTheme
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\PackageState
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Personalization
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\StartLayout
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Windows
+#BKEY HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize
+#BKEY HKCU\SOFTWARE\Policies\Microsoft\Windows\Explorer
+#BKEY HKCU\Software\Policies\Microsoft\Windows\WindowsAI
+#BKEY HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot
+#BKEY HKCU\System\GameConfigStore
+#BKEY HKLM\Software\Intel\GMM
+#BKEY HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\System
+#BKEY HKLM\Software\Microsoft\PolicyManager\default\Experience\AllowCortana
+#BKEY HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowExperimentation
+#BKEY HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\csrss.exe\PerfOptions
+#BKEY HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile
+#BKEY HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance
+#BKEY HKLM\Software\Microsoft\Windows NT\CurrentVersion\SystemRestore
+#BKEY HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF
+#BKEY HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener
+#BKEY HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer
+#BKEY HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments
+#BKEY HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Reliability
+#BKEY HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+#BKEY HKLM\SOFTWARE\Microsoft\Windows\Dwm
+#BKEY HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting
+#BKEY HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS
+#BKEY HKLM\SOFTWARE\Policies\Microsoft
+#BKEY HKLM\SYSTEM\ControlSet001\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583
+#BKEY HKLM\SYSTEM\ControlSet001\Control\PriorityControl
+#BKEY HKLM\SYSTEM\ControlSet001\Services\BluetoothUserService
+#BKEY HKLM\SYSTEM\ControlSet001\Services\BTAGService
+#BKEY HKLM\SYSTEM\ControlSet001\Services\BthAvctpSvc
+#BKEY HKLM\SYSTEM\ControlSet001\Services\bthserv
+#BKEY HKLM\SYSTEM\ControlSet002\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity
+#BKEY HKLM\System\CurrentControlSet\Control\Diagnostics\Performance
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Credssp
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\Power
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\Session Manager
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\AppModel
+#BKEY HKLM\System\CurrentControlSet\Control\WMI\Autologger\AutoLogger-Diagtrack-Listener
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Cellcore
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Circular Kernel Context Logger
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\CloudExperienceHostOobe
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DataMarket
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DefenderApiLogger
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DefenderAuditLogger
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DiagLog
+#BKEY HKLM\System\CurrentControlSet\Control\WMI\Autologger\Diagtrack-Listener
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\HolographicDevice
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\iclsClient
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\iclsProxy
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\LwtNetLog
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Mellanox-Kernel
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Microsoft-Windows-AssignedAccess-Trace
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Microsoft-Windows-Setup
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\NBSMBLOGGER
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\PEAuthLog
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\RdrLog
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\ReadyBoot
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SetupPlatform
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SetupPlatformTel
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SocketHeciServer
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SpoolerLogger
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SQMLogger
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\TCPIPLOGGER
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\TileStore
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Tpm
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\TPMProvisioningService
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\UBPM
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WdiContextLog
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WFP-IPsec Trace
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WiFiDriverIHVSession
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WiFiDriverIHVSessionRepro
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WiFiSession
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WinPhoneCritical
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\amdlog
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\bam
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\dam
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\DXGKrnl
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\GpuEnergyDr
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\GpuEnergyDrv
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\MapsBroker
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\mouclass\Parameters
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\NDIS\Parameters
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\PrintNotify
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\Spooler
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\USB
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\USBHUB3\Parameters
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\usbxhci\Parameters
+#BKEY HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate
+#BKEY HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\WSearch
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\SysMain
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\Fax
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\RemoteRegistry
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\WerSvc
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\DiagTrack
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\WMPNetworkSvc
+#BKEY HKLM\SYSTEM\CurrentControlSet\Services\RetailDemo
+#BKEY HKCU\SOFTWARE\Microsoft\DirectX
+#BKEY HKCU\SOFTWARE\Microsoft\GameBar
+#BKEY HKCU\Environment

@@ -1,0 +1,47 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint
+        shell: pwsh
+        run: ./scripts/lint.ps1
+
+      - name: Build
+        shell: pwsh
+        run: ./scripts/build.ps1
+
+      - name: Conferir versao do script x tag
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $tagVersion = $env:TAG.TrimStart('v')
+          $line = Select-String -Path dist/ART_TWEAKING_UTILITY.cmd -Pattern '^Set Version=(\S+)' | Select-Object -First 1
+          if (-not $line) { throw 'Nao achei "Set Version=" no script montado.' }
+          $scriptVersion = $line.Matches[0].Groups[1].Value
+          if ($scriptVersion -ne $tagVersion) { throw "Versao do script ($scriptVersion) diferente da tag ($tagVersion)." }
+
+      - name: Gerar SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash dist/ART_TWEAKING_UTILITY.cmd -Algorithm SHA256).Hash.ToLower()
+          [System.IO.File]::WriteAllText("$PWD/dist/SHA256SUMS.txt", "$h  ART_TWEAKING_UTILITY.cmd`n", [System.Text.Encoding]::ASCII)
+
+      - name: Publicar release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create $env:TAG dist/ART_TWEAKING_UTILITY.cmd dist/SHA256SUMS.txt --title "ART Tweaking Utility $env:TAG" --generate-notes

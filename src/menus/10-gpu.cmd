@@ -1,0 +1,122 @@
+:7
+:gpu
+if defined ART_RECO goto reco_next
+cls
+echo.
+echo.
+echo.                                             %p%░█████████╗░                █████████╗░               ██╗░░░░░░██╗
+echo.                                             %p%██╔═══════╝░                ██╔═════██╗               ██║░░░░░░██║
+echo.                                             %p%██║░░░░░██╗░                █████████╔╝               ██║░░░░░░██║
+echo.                                             %p%██║░░░░░╚██╗                ██╔══════╝░               ██║░░░░░░██║
+echo.                                             %p%╚█████████╔╝                ██║░░░░░░░░               ╚█████████╔╝
+echo.                                             %p%░╚════════╝░                ╚═╝░░░░░░░░               ░╚════════╝░
+echo.                                             %b%══════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                          %p%[%w%1%p%]%w% Aplicar Otimizacoes para GPU NVIDIA
+echo.
+echo.                                                          %p%[%w%2%p%]%w% Aplicar Otimizacoes para GPU AMD
+echo.
+echo.                                                          %p%[%w%3%p%]%w% Aplicar Otimizacoes para GPU Intel
+echo.
+echo.                                                          %p%[%w%4%p%]%w% Ajustes de Jogos e Tela (HAGS, MPO, tela cheia)
+echo.
+echo.                                                          %p%[%w%5%p%]%w% Perfil por jogo (prioridade de CPU e GPU de um jogo)
+echo.
+echo.                                                          %p%[%w%6%p%]%w% GPU integrada Intel (plano grafico, efeitos visuais, memoria de video)
+echo.
+echo.
+echo.
+echo.                                                          %p%[%w%M%p%]%w% Voltar ao menu
+echo.
+echo.                                             %b%══════════════════════════════════════════════════════════════════
+echo.                                                           %w%Opcoes 1 a 3: tipo de GPU    4 a 6: jogos e GPU integrada
+echo.
+echo.                                                         %W%Otimiza sua GPU ajustando configuracoes 3D
+echo.                                                        %W%Desativando economia de energia e muito mais
+echo.                                             %b%══════════════════════════════════════════════════════════════════
+echo.
+set /p input=:
+if /i %input% == 1 goto g1
+if /i %input% == 2 goto g2
+if /i %input% == 3 goto g3
+if /i %input% == 4 goto gm_apply
+if /i %input% == 5 goto gm_prof
+if /i %input% == 6 goto gm_igpu
+if /i %input% == M cls & goto menu
+
+) ELSE (
+echo Entrada invalida & goto MisspellRedirect12
+
+:MisspellRedirect12
+cls
+echo Erro de digitacao detectado
+timeout 2
+goto RedirectMenu12
+
+
+:RedirectMenu12
+cls
+goto :7
+
+
+:gm_apply
+cls
+call :artps game_apply
+call :art_done
+goto :7
+
+:gm_igpu
+cls
+call :artps igpu_apply
+call :art_done
+goto :7
+
+:gm_prof
+cls
+call :artps game_profile
+call :art_done
+goto :7
+
+:g3
+cls
+echo.
+echo.
+echo.                                                          %p%██╗███╗░░██╗████████╗███████╗██╗░░░░░   ░██████╗░██████╗░██╗░░░██╗
+echo.                                                          %p%██║████╗░██║╚══██╔══╝██╔════╝██║░░░░░   ██╔════╝░██╔══██╗██║░░░██║
+echo.                                                          %p%██║██╔██╗██║░░░██║░░░█████╗░░██║░░░░░   ██║░░██╗░██████╔╝██║░░░██║
+echo.                                                          %p%██║██║╚████║░░░██║░░░██╔══╝░░██║░░░░░   ██║░░╚██╗██╔═══╝░██║░░░██║
+echo.                                                          %p%██║██║░╚███║░░░██║░░░███████╗███████╗   ╚██████╔╝██║░░░░░╚██████╔╝
+echo.                                                          %p%╚═╝╚═╝░░╚══╝░░░╚═╝░░░╚══════╝╚══════╝   ░╚═════╝░╚═╝░░░░░░╚═════╝░
+echo.
+echo.
+echo %w% - Intel Gpu Tweaks%b%
+set "GPUFOUND="
+for /f "usebackq delims=" %%k in (`powershell -NoProfile -Command "Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}' | Where-Object { $_.PSChildName -match '[0-9]{4}$' -and ((Get-ItemProperty -LiteralPath $_.PSPath).MatchingDeviceId -match 'ven_8086') } | ForEach-Object { $_.Name }"`) do call :intel_class "%%k"
+if not defined GPUFOUND echo %w% - Nenhuma GPU Intel encontrada. Ajustes do driver Intel ignorados.%b%
+
+
+if defined GPUFOUND call :artps igpu_vram
+echo.
+echo.
+echo.
+echo.                                                                                  %b%╔═══════════════════════════════════════════════════════════════╗
+echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
+echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
+echo.
+
+if not defined ART_RECO pause > nul
+cls
+goto menu
+
+:intel_class
+set "GPUFOUND=1"
+Reg.exe add "%~1" /v "Disable_OverlayDSQualityEnhancement" /t REG_DWORD /d "1" /f
+Reg.exe add "%~1" /v "IncreaseFixedSegment" /t REG_DWORD /d "1" /f
+Reg.exe add "%~1" /v "AdaptiveVsyncEnable" /t REG_DWORD /d "0" /f
+Reg.exe add "%~1" /v "DisablePFonDP" /t REG_DWORD /d "1" /f
+exit /b
+
+
+
+
+

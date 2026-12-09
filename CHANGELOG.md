@@ -21,6 +21,10 @@ Versão em desenvolvimento: troca os perfis da tela inicial por **Recomendado** 
 - Tela de perfil: **PC recém-formatado** virou **Recomendado** e **PC em uso** virou **Manual**, com descrições novas.
 - **Mouse e teclado > Tamanho da fila de dados:** a opção de voltar passou de **X** para **M – Voltar ao menu**, que volta ao menu principal como nos demais menus.
 - Título do menu principal, rodapé, telas de abertura e demais referências atualizados para **0.1.4**, com a data de atualização em 6 de dezembro de 2026.
+- **Estrutura do repositório:** o código-fonte foi dividido em `src/menus/`, `src/ps/` e `src/data/`, e o `ART_TWEAKING_UTILITY.cmd` passa a ser gerado por `scripts/build.ps1` (resultado idêntico, byte a byte, ao arquivo anterior). Sem mudança de comportamento.
+- **Automação:** `scripts/lint.ps1` (final de linha, BOM, labels, `goto` e PowerShell embutido), workflow `lint` para PRs e workflow `release` por tag `v*`, com `SHA256SUMS.txt`.
+- **Distribuição e documentação:** `install.ps1` (instalador de uma linha, usa a última release que tenha `SHA256SUMS.txt`), `CODE_OF_CONDUCT.md`.
+- **Documentação:** o README foi dividido em `docs/user/` (primeiros passos, perfis, níveis de risco e uma página por menu), `docs/help/` (como reverter, perguntas frequentes, simulação e registros) e `docs/architecture/` (estrutura e tecnologias). O README ficou resumido, com links para cada parte.
 
 ### Removido
 - Tudo o que o antigo perfil **PC recém-formatado** fazia: instalação de VC++, DirectX e .NET via winget, abertura da página de driver da GPU, bloqueio de drivers no Windows Update, desativação de Delivery Optimization, Inicialização Rápida e apps em segundo plano.

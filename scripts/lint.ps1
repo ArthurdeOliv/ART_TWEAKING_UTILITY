@@ -1,0 +1,100 @@
+<#
+.SYNOPSIS
+  Verificacoes automaticas do ART Tweaking Utility.
+
+.DESCRIPTION
+  1. Arquivos de src\ em CRLF e sem BOM.
+  2. Monta o .cmd em uma pasta temporaria e confere:
+     - nenhum label duplicado;
+     - todo "goto X" / "call :X" aponta para um label que existe
+       (destinos dinamicos, com % ou !, e goto :eof sao ignorados);
+     - marcadores #PS_ART_BEGIN e #PS_ART_END presentes e na ordem certa.
+  3. Faz o parse do bloco PowerShell embutido. Por padrao, problemas aqui
+     sao AVISOS; use -StrictPs para transformar em erro.
+
+  Retorna codigo 1 se houver erro.
+#>
+[CmdletBinding()]
+param([switch]$StrictPs)
+
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$errors = New-Object System.Collections.Generic.List[string]
+$warnings = New-Object System.Collections.Generic.List[string]
+
+# ---- 1. final de linha e BOM -------------------------------------------------
+$latin1 = [System.Text.Encoding]::GetEncoding(28591)
+foreach ($f in (Get-ChildItem -LiteralPath (Join-Path $root 'src') -Recurse -File)) {
+    $rel = $f.FullName.Substring($root.Length + 1)
+    $b = [System.IO.File]::ReadAllBytes($f.FullName)
+    if ($b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF) {
+        $errors.Add("${rel}: tem BOM (UTF-8 com assinatura). Salve como UTF-8 sem BOM.")
+    }
+    $s = $latin1.GetString($b)
+    if ([regex]::IsMatch($s, "(?<!\r)\n")) {
+        $errors.Add("${rel}: tem final de linha LF. Salve com CRLF.")
+    }
+}
+
+# ---- 2. build temporario -----------------------------------------------------
+$tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('art_lint_' + [guid]::NewGuid().ToString('N') + '.cmd')
+try {
+    & (Join-Path $PSScriptRoot 'build.ps1') -Out $tmp | Out-Null
+    $text = [System.IO.File]::ReadAllText($tmp, [System.Text.Encoding]::UTF8)
+}
+finally {
+    if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+}
+
+$iBegin = $text.IndexOf('#PS_ART_BEGIN')
+$iEnd = $text.IndexOf('#PS_ART_END')
+if ($iBegin -lt 0 -or $iEnd -lt 0 -or $iEnd -lt $iBegin) {
+    $errors.Add('Marcadores #PS_ART_BEGIN / #PS_ART_END ausentes ou fora de ordem.')
+    $iBegin = $text.Length
+}
+
+# 2a. labels e saltos (apenas a parte em batch, antes do bloco PowerShell)
+$batchLines = $text.Substring(0, $iBegin) -split "`r`n"
+$labels = New-Object 'System.Collections.Generic.Dictionary[string,int]' ([System.StringComparer]::OrdinalIgnoreCase)
+for ($i = 0; $i -lt $batchLines.Count; $i++) {
+    $m = [regex]::Match($batchLines[$i], '^:([^:\s]\S*)')
+    if ($m.Success) {
+        $name = $m.Groups[1].Value
+        if ($labels.ContainsKey($name)) {
+            $errors.Add("Label duplicado ':$name' (linhas $($labels[$name]) e $($i + 1) do arquivo montado).")
+        }
+        else { $labels[$name] = $i + 1 }
+    }
+}
+for ($i = 0; $i -lt $batchLines.Count; $i++) {
+    foreach ($m in [regex]::Matches($batchLines[$i], '(?i)\b(?:goto|call)\s+:?([^\s&|)>"]+)')) {
+        $t = $m.Groups[1].Value
+        if ($t -ieq 'eof') { continue }
+        if ($t.Contains('%') -or $t.Contains('!')) { continue }
+        if (-not $labels.ContainsKey($t)) {
+            $errors.Add("Linha $($i + 1) do arquivo montado: salta para ':$t', que nao existe.")
+        }
+    }
+}
+
+# ---- 3. parse do PowerShell embutido ----------------------------------------
+if ($iEnd -gt $iBegin) {
+    $ps = $text.Substring($iBegin, $iEnd - $iBegin)
+    $tokens = $null
+    $perr = $null
+    [void][System.Management.Automation.Language.Parser]::ParseInput($ps, [ref]$tokens, [ref]$perr)
+    foreach ($e in $perr) {
+        $msg = "PowerShell embutido, linha $($e.Extent.StartLineNumber) do bloco: $($e.Message)"
+        if ($StrictPs) { $errors.Add($msg) } else { $warnings.Add($msg) }
+    }
+}
+
+# ---- resultado ---------------------------------------------------------------
+foreach ($w in $warnings) { Write-Host "AVISO: $w" -ForegroundColor Yellow }
+foreach ($e in $errors) { Write-Host "ERRO:  $e" -ForegroundColor Red }
+if ($errors.Count -gt 0) {
+    Write-Host "Lint falhou: $($errors.Count) erro(s), $($warnings.Count) aviso(s)." -ForegroundColor Red
+    exit 1
+}
+Write-Host "Lint ok: $($labels.Count) labels, $($warnings.Count) aviso(s)." -ForegroundColor Green
+exit 0

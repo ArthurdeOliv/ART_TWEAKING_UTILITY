@@ -14,3 +14,6 @@ Art_Backups/
 *.reg
 *.log
 *.tmp
+
+# Arquivo montado por scripts/build.ps1
+dist/

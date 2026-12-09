@@ -20,9 +20,11 @@ Ajustes sem efeito comprovado, que reduzam a segurança sem aviso claro ou que s
 
 ## Pull requests
 
-- Mantenha o estilo do arquivo: textos em português do Brasil **sem acentos** nos menus do `.cmd`.
-- Salve o `.cmd` com final de linha **CRLF** (o `.gitattributes` cuida disso).
+- O `ART_TWEAKING_UTILITY.cmd` é montado a partir de `src/`. **Edite os arquivos de `src/`**, não o `.cmd` montado (veja [a estrutura do projeto](docs/architecture/estrutura.md)).
+- Mantenha o estilo do arquivo de `src/` que você está editando: textos em português do Brasil **sem acentos** nos menus.
+- Salve os arquivos de `src/` com final de linha **CRLF** e **UTF-8 sem BOM** (o `.gitattributes` cuida disso).
+- Rode `.\scripts\lint.ps1` e `.\scripts\build.ps1 -UpdateRoot`, e inclua o `.cmd` da raiz no commit. O CI confere se `src/` e a raiz estão iguais.
 - Não inclua código copiado de outros projetos sem licença compatível e sem crédito.
 - Teste em uma máquina virtual ou em um PC com ponto de restauração criado.
 - Quando alterar o Debloat ou suas reversões, confira também o modo de simulação (`-DryRun`); ele não cobre os demais menus.
-- Atualize o `README.md` e acrescente as mudanças à seção **0.1.4** do `CHANGELOG.md`, enquanto esta versão continuar sendo a versão publicada/em desenvolvimento.
+- Atualize a documentação em `docs/` (uma página por menu em `docs/user/menus/`), o `README.md` se o resumo mudar, e acrescente as mudanças à seção **0.1.4** do `CHANGELOG.md`, enquanto esta versão continuar sendo a versão publicada/em desenvolvimento.

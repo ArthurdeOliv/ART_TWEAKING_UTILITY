@@ -1,0 +1,11 @@
+# Níveis de risco
+
+Nem todo ajuste tem o mesmo impacto. Como referência:
+
+| Nível | Exemplos | Observação |
+| --- | --- | --- |
+| Seguro | Relatórios, medidor antes/depois, verificações, gerenciador de inicialização, limpeza de temporários e caches | Não alteram o comportamento do sistema ou são facilmente refeitos. |
+| Moderado | Ajustes do Windows, mouse e teclado, memória, USB, disco, energia, GPU e CPU | Alteram Registro e serviços. Cobertos por backup e reversões. |
+| Avançado | Desativar mitigações de CPU, desativar Inicialização Rápida/hibernação, debloat e desinstalação de apps | Podem reduzir a segurança ou remover recursos. Leia a descrição antes de aplicar. |
+
+Antes de aplicar qualquer ajuste, leia [Como reverter alterações](../help/reverter-alteracoes.md).
