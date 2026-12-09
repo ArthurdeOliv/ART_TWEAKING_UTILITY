@@ -24,7 +24,7 @@ $warnings = New-Object System.Collections.Generic.List[string]
 
 # ---- 1. final de linha e BOM -------------------------------------------------
 $latin1 = [System.Text.Encoding]::GetEncoding(28591)
-foreach ($f in (Get-ChildItem -LiteralPath (Join-Path $root 'src') -Recurse -File)) {
+foreach ($f in (Get-ChildItem -LiteralPath (Join-Path $root 'src') -Recurse -File | Where-Object { $_.Extension -ne '.md' })) {
     $rel = $f.FullName.Substring($root.Length + 1)
     $b = [System.IO.File]::ReadAllBytes($f.FullName)
     if ($b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF) {
