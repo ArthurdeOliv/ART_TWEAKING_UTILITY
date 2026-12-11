@@ -11,11 +11,12 @@
 
 - [Como reverter alterações](help/reverter-alteracoes.md)
 - [Perguntas frequentes](help/perguntas-frequentes.md)
-- [Simulação e registros](help/simulacao-e-registros.md)
+- [Arquivos que o utilitário salva](help/arquivos-salvos.md)
 
 ## Para quem vai mexer no código
 
 - [Estrutura do projeto](architecture/estrutura.md): onde alterar cada coisa, build e releases
+- [Como criar um ajuste novo](architecture/novo-ajuste.md): o modelo que todo ajuste precisa seguir
 - [Tecnologias utilizadas](architecture/tecnologias.md)
 
 O site de documentação fica para o fim do projeto; por enquanto o GitHub já renderiza estes arquivos.
