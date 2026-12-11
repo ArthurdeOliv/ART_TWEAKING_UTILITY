@@ -11,11 +11,19 @@
      - marcadores #PS_ART_BEGIN e #PS_ART_END presentes e na ordem certa.
   3. Faz o parse do bloco PowerShell embutido. Por padrao, problemas aqui
      sao AVISOS; use -StrictPs para transformar em erro.
+  4. Roda o PSScriptAnalyzer (se estiver instalado) no bloco PowerShell
+     embutido e nos .ps1 do projeto. Por padrao, os achados sao AVISOS;
+     -StrictAnalyzer transforma achados de severidade Error em erro e
+     -Details lista cada achado.
 
   Retorna codigo 1 se houver erro.
 #>
 [CmdletBinding()]
-param([switch]$StrictPs)
+param(
+    [switch]$StrictPs,
+    [switch]$StrictAnalyzer,
+    [switch]$Details
+)
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
@@ -87,6 +95,49 @@ if ($iEnd -gt $iBegin) {
         $msg = "PowerShell embutido, linha $($e.Extent.StartLineNumber) do bloco: $($e.Message)"
         if ($StrictPs) { $errors.Add($msg) } else { $warnings.Add($msg) }
     }
+}
+
+# ---- 4. PSScriptAnalyzer (opcional) ------------------------------------------
+# Regras que conflitam com o estilo do projeto (Write-Host nos menus, nomes de
+# funcoes, variaveis globais do utilitario) ficam de fora.
+$excluded = @('PSAvoidUsingWriteHost', 'PSUseApprovedVerbs', 'PSUseSingularNouns',
+    'PSUseShouldProcessForStateChangingFunctions', 'PSAvoidGlobalVars',
+    'PSUseBOMForUnicodeEncodedFile', 'PSAvoidUsingPositionalParameters')
+
+if (Get-Module -ListAvailable -Name PSScriptAnalyzer) {
+    $targets = New-Object System.Collections.Generic.List[object]
+    $embeddedTmp = $null
+    if ($iEnd -gt $iBegin) {
+        $embeddedTmp = Join-Path ([System.IO.Path]::GetTempPath()) ('art_embedded_' + [guid]::NewGuid().ToString('N') + '.ps1')
+        [System.IO.File]::WriteAllText($embeddedTmp, $text.Substring($iBegin, $iEnd - $iBegin), (New-Object System.Text.UTF8Encoding($true)))
+        $targets.Add([pscustomobject]@{ Label = 'bloco PowerShell embutido'; Path = $embeddedTmp })
+    }
+    foreach ($pattern in @('scripts\*.ps1', 'install.ps1')) {
+        foreach ($f in @(Get-ChildItem -Path (Join-Path $root $pattern) -File -ErrorAction SilentlyContinue)) {
+            $targets.Add([pscustomobject]@{ Label = $f.FullName.Substring($root.Length + 1); Path = $f.FullName })
+        }
+    }
+    try {
+        foreach ($t in $targets) {
+            $found = @(Invoke-ScriptAnalyzer -Path $t.Path -Severity Error, Warning -ExcludeRule $excluded -ErrorAction SilentlyContinue)
+            if ($found.Count -eq 0) { continue }
+            $top = (($found | Group-Object RuleName | Sort-Object Count -Descending | Select-Object -First 5 |
+                    ForEach-Object { "$($_.Name) x$($_.Count)" }) -join ', ')
+            $msg = "PSScriptAnalyzer em $($t.Label): $($found.Count) achado(s) ($top)."
+            $errs = @($found | Where-Object { $_.Severity -eq 'Error' })
+            if ($StrictAnalyzer -and $errs.Count -gt 0) { $errors.Add("$msg Erros: $($errs.Count).") }
+            else { $warnings.Add($msg) }
+            if ($Details) {
+                foreach ($x in $found) { Write-Host "        [$($x.Severity)] $($x.RuleName) linha $($x.Line): $($x.Message)" }
+            }
+        }
+    }
+    finally {
+        if ($embeddedTmp -and (Test-Path -LiteralPath $embeddedTmp)) { Remove-Item -LiteralPath $embeddedTmp -Force -ErrorAction SilentlyContinue }
+    }
+}
+else {
+    $warnings.Add('PSScriptAnalyzer nao esta instalado; verificacao pulada. Instale com: Install-Module PSScriptAnalyzer -Scope CurrentUser')
 }
 
 # ---- resultado ---------------------------------------------------------------
