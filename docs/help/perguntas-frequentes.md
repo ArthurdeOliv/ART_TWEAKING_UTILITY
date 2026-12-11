@@ -32,13 +32,13 @@ Não. Os backups incluem chaves do Registro, tipos de inicialização de serviç
 
 Foi removida. O repositório não distribui mais binários de terceiros; baixe cada ferramenta direto da página oficial do autor.
 
-## O modo de simulação testa todos os menus?
+## Existe um modo de simulação (`-DryRun`)?
 
-Não. Ele é limitado à página **Debloat** e às reversões correspondentes. Veja [Simulação e registros](simulacao-e-registros.md).
+Não na versão atual. Para testar uma alteração com segurança, use uma máquina virtual ou crie um ponto de restauração antes. Veja [Arquivos que o utilitário salva](arquivos-salvos.md).
 
-## Onde ficam os backups e os registros?
+## Onde ficam os backups e os arquivos salvos?
 
-Em `ART_Backups`, dentro da sua pasta de usuário. Os registros de sessão ficam em `%USERPROFILE%\ART_Backups\Logs`.
+Em `ART_Backups`, dentro da sua pasta de usuário. O utilitário não grava arquivo de log da sessão. Veja [Arquivos que o utilitário salva](arquivos-salvos.md).
 
 ## Como reportar um problema?
 
