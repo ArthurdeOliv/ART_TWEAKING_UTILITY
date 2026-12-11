@@ -2,7 +2,7 @@
 
 Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e, em seguida, qual é o perfil do seu PC:
 
-- **Recomendado:** aplica sozinho, em sequência e sem pausas nem perguntas, o conjunto recomendado de ajustes de todos os menus. No fim, baixa a pasta `tools` (opção **D**) e pede para reiniciar o PC. O que é aplicado:
+- **Recomendado:** aplica sozinho, em sequência e sem pausas nem perguntas, o conjunto recomendado de ajustes de todos os menus. No fim, pede para reiniciar o PC. O que é aplicado:
   - **1 Otimizações gerais:** opção 1.
   - **2 Mouse e teclado:** opção 1 e fila de dados no perfil 14.
   - **3 Windows:** **A** (aplicar tudo).

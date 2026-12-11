@@ -19,7 +19,6 @@ O menu principal tem as opções numeradas de 1 a 15, mais as letras **D**, **X*
 | **13** | [Corrigir arquivos](13-corrigir-arquivos.md) |
 | **14** | [Ajustes de rede](14-ajustes-de-rede.md) |
 | **15** | [Relatório / Checagens](15-relatorio-e-checagens.md) |
-| **D** | [Baixar pasta Tools](D-baixar-pasta-tools.md) |
 | **P** | [Backup / Restauração](P-backup-e-restauracao.md) |
 | **X** | Sair do utilitário |
 

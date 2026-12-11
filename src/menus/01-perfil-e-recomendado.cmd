@@ -2,7 +2,7 @@
 cls
 echo.
 echo.
-echo.                                                                                           %W%ART TWEAKING UTILITY VERSION 0.1.4
+echo.                                                                                           %W%ART TWEAKING UTILITY VERSION 0.2.0
 echo.
 echo.                                                   %p%███████╗░ ████████╗ ░███████╗ █████████╗ ░██████╗░ ███████╗░ ███████╗     ██████╗░░█████╗░██╗███╗░░██╗█████████╗
 echo.                                                   %p%██╔═══██╗ ██╔═════╝ ██╔═════╝ ╚═══██╔══╝ ██╔═══██╗ ██╔═══██╗ ██╔════╝     ██╔══██╗██╔══██╗██║████╗░██║╚═══██╔══╝
@@ -82,7 +82,7 @@ echo.                                                   %b%║                  
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                                   %b%║   %w%[1] Aplica sozinho os ajustes recomendados de todos os menus (detecta a sua RAM e GPU),                    %b%%b%║
 echo.                                                   %b%║   %w%    sem pausas: Gerais, Mouse/Teclado, Windows, Limpeza, RAM, GPU, CPU, USB, Energia,                      %b%%b%║
-echo.                                                   %b%║   %w%    Debloat, Disco e Rede. No final baixa a pasta Tools. Pode levar alguns minutos.                        %b%%b%║
+echo.                                                   %b%║   %w%    Debloat, Disco e Rede. Pode levar alguns minutos.                                                      %b%%b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[2] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%%b%║
 echo.                                                   %b%║   %w%    Nada e aplicado sem voce pedir.                                                                        %b%%b%║
@@ -251,9 +251,6 @@ goto net_do2
 goto net_do3
 
 :reco_s37
-goto dl_tools
-
-:reco_s38
 set "ART_RECO="
 cls
 echo.

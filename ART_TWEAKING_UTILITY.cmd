@@ -1,5 +1,5 @@
 @echo off
-Set Version=0.1.4
+Set Version=0.2.0
 
 :: Color Codes
 set w=[97m
@@ -26,7 +26,7 @@ chcp 65001 >nul 2>&1
 cls 
 echo.
 echo.
-echo.               %w%ART TWEAKING UTILITY V0.1.4 %B%
+echo.               %w%ART TWEAKING UTILITY V0.2.0 %B%
 echo. %b%╔════════════════════════════════════════════════════╗
 echo. %b%║                                                    ║
 echo. %b%║   %w% Verificando privilegios de administrador... %b%    %b%║
@@ -82,7 +82,7 @@ chcp 65001 >nul 2>&1
 CLS
 echo.
 echo.
-echo.                                                                                                    %W%ART TWEAKING UTILITY VERSION 0.1.4
+echo.                                                                                                    %W%ART TWEAKING UTILITY VERSION 0.2.0
 echo.
 echo.                                          %p%░██╗░░░░░░░██╗            ██████████╗            ██╗░░░░░░░░           ░████████╗░           ░████████╗░           ███╗░░░███╗           ██████████╗
 echo.                                          %p%░██║░░██╗░░██║            ██╔═══════╝            ██║░░░░░░░░           ██╔═════██╗           ██╔═════██╗           ████╗░████║           ██╔═══════╝
@@ -105,7 +105,7 @@ echo.                                                        Digite um NUMERO no
 echo.
 echo.                                                    Voce pode desfazer a maioria das alteracoes com a opcao Reverter de cada menu e com Backup / Restauracao [P] no menu principal.
 echo.
-echo.                                                                      %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.1.4 * Atualizado em 6 de Dezembro de 2026
+echo.                                                                      %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.2.0 * Atualizado em 10 de Dezembro de 2026
 echo.                                          %b%════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════%w%
 echo.
 echo.
@@ -125,7 +125,7 @@ CLS
 cls
 echo.
 echo.
-echo.                                                                                           %W%ART TWEAKING UTILITY VERSION 0.1.4
+echo.                                                                                           %W%ART TWEAKING UTILITY VERSION 0.2.0
 echo.
 echo.                                                   %p%███████╗░ ████████╗ ░███████╗ █████████╗ ░██████╗░ ███████╗░ ███████╗     ██████╗░░█████╗░██╗███╗░░██╗█████████╗
 echo.                                                   %p%██╔═══██╗ ██╔═════╝ ██╔═════╝ ╚═══██╔══╝ ██╔═══██╗ ██╔═══██╗ ██╔════╝     ██╔══██╗██╔══██╗██║████╗░██║╚═══██╔══╝
@@ -205,7 +205,7 @@ echo.                                                   %b%║                  
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                                   %b%║   %w%[1] Aplica sozinho os ajustes recomendados de todos os menus (detecta a sua RAM e GPU),                    %b%%b%║
 echo.                                                   %b%║   %w%    sem pausas: Gerais, Mouse/Teclado, Windows, Limpeza, RAM, GPU, CPU, USB, Energia,                      %b%%b%║
-echo.                                                   %b%║   %w%    Debloat, Disco e Rede. No final baixa a pasta Tools. Pode levar alguns minutos.                        %b%%b%║
+echo.                                                   %b%║   %w%    Debloat, Disco e Rede. Pode levar alguns minutos.                                                      %b%%b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[2] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%%b%║
 echo.                                                   %b%║   %w%    Nada e aplicado sem voce pedir.                                                                        %b%%b%║
@@ -374,9 +374,6 @@ goto net_do2
 goto net_do3
 
 :reco_s37
-goto dl_tools
-
-:reco_s38
 set "ART_RECO="
 cls
 echo.
@@ -518,12 +515,12 @@ echo.
 echo.
 echo.
 echo.                                             %b%╔════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-echo.                                             %b%║%p%░░░░░█████╗░██████╗░████████╗░░░░░░░░░░██╗░░░██╗████████╗██╗██╗░░░░░██╗████████╗██╗░░░██╗░░░░░░░░░░█████╗░░░░░░███╗░░░░░██╗░░██╗░░░░%b%%b%║
-echo.                                             %b%║%p%░░░░██╔══██╗██╔══██╗╚══██╔══╝░░░░░░░░░░██║░░░██║╚══██╔══╝██║██║░░░░░██║╚══██╔══╝╚██╗░██╔╝░░░░░░░░░██╔══██╗░░░░████║░░░░░██║░░██║░░░░%b%%b%║
-echo.                                             %b%║%p%░░░░███████║██████╔╝░░░██║░░░░░░░░░░░░░██║░░░██║░░░██║░░░██║██║░░░░░██║░░░██║░░░░╚████╔╝░░░░░░░░░░██║░░██║░░░██╔██║░░░░░░███████║░░░%b%%b%║
-echo.                                             %b%║%p%░░░░██╔══██║██╔══██╗░░░██║░░░░░░░░░░░░░██║░░░██║░░░██║░░░██║██║░░░░░██║░░░██║░░░░░╚██╔╝░░░░░░░░░░░██║░░██║░░░╚═╝██║░░░░░░╚════██║░░░%b%%b%║
-echo.                                             %b%║%p%░░░░██║░░██║██║░░██║░░░██║░░░░░░░░░░░░░╚██████╔╝░░░██║░░░██║███████╗██║░░░██║░░░░░░██║░░░░░░░░░░░░╚█████╔╝██╗███████╗██╗░░░░░██║░░░░%b%%b%║
-echo.                                             %b%║%p%░░░░╚═╝░░╚═╝╚═╝░░╚═╝░░░╚═╝░░░░░░░░░░░░░░╚═════╝░░░░╚═╝░░░╚═╝╚══════╝╚═╝░░░╚═╝░░░░░░╚═╝░░░░░░░░░░░░░╚════╝░╚═╝╚══════╝╚═╝░░░░░╚═╝░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░░█████╗░██████╗░████████╗░░░░░░░░░░██╗░░░██╗████████╗██╗██╗░░░░░██╗████████╗██╗░░░██╗░░░░░░░░░░█████╗░░░░██████╗░░░░░█████╗░░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░██╔══██╗██╔══██╗╚══██╔══╝░░░░░░░░░░██║░░░██║╚══██╔══╝██║██║░░░░░██║╚══██╔══╝╚██╗░██╔╝░░░░░░░░░██╔══██╗░░░╚════██╗░░░██╔══██╗░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░███████║██████╔╝░░░██║░░░░░░░░░░░░░██║░░░██║░░░██║░░░██║██║░░░░░██║░░░██║░░░░╚████╔╝░░░░░░░░░░██║░░██║░░░░█████╔╝░░░██║░░██║░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░██╔══██║██╔══██╗░░░██║░░░░░░░░░░░░░██║░░░██║░░░██║░░░██║██║░░░░░██║░░░██║░░░░░╚██╔╝░░░░░░░░░░░██║░░██║░░░██╔═══╝░░░░██║░░██║░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░██║░░██║██║░░██║░░░██║░░░░░░░░░░░░░╚██████╔╝░░░██║░░░██║███████╗██║░░░██║░░░░░░██║░░░░░░░░░░░░╚█████╔╝██╗███████╗██╗╚█████╔╝░░░░%b%%b%║
+echo.                                             %b%║%p%░░░░╚═╝░░╚═╝╚═╝░░╚═╝░░░╚═╝░░░░░░░░░░░░░░╚═════╝░░░░╚═╝░░░╚═╝╚══════╝╚═╝░░░╚═╝░░░░░░╚═╝░░░░░░░░░░░░░╚════╝░╚═╝╚══════╝╚═╝░╚════╝░░░░░%b%%b%║
 echo.                                             %b%╠════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║         %p%[%w%1%p%]%w% Otimizacoes Gerais            %p%[%w%2%p%]%w% Otimizacao de Mouse e Teclado      %p%[%w%3%p%]%w% Ajustes do Windows                   %b%         %b%║
@@ -538,12 +535,12 @@ echo.                                             %b%║         %p%[%w%13%p%]%w
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%╠════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║         %p%[%w%D%p%]%w% Baixar pasta Tools            %p%[%w%X%p%]%w% Sair do Utilitario                 %p%[%w%P%p%]%w% Backup / Restauracao                 %b%         %b%║
+echo.                                             %b%║         %p%[%w%P%p%]%w% Backup / Restauracao          %p%[%w%X%p%]%w% Sair do Utilitario                                                          %b%         %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║                   %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.1.4 * Atualizado em 6 de Dezembro de 2026  %b%                   %b%║
+echo.                                             %b%║                   %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.2.0 * Atualizado em 10 de Dezembro de 2026 %b%                   %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%╚════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
@@ -566,7 +563,6 @@ if /i %input% == 13 goto 13
 if /i %input% == 14 goto 15
 if /i %input% == 15 goto 14
 
-if /i %input% == D goto dl_tools
 if /i %input% == P goto backupmenu
 if /i %input% == X goto Exit
 
@@ -4275,31 +4271,6 @@ goto backupmenu
 if not exist "%USERPROFILE%\ART_Backups" md "%USERPROFILE%\ART_Backups"
 start "" explorer "%USERPROFILE%\ART_Backups"
 goto backupmenu
-
-::Opcao D do menu geral: baixa a pasta tools do repositorio no GitHub e salva ao lado deste .cmd
-:dl_tools
-cls
-echo.
-echo %w% - Baixando a pasta tools do GitHub...%b%
-echo %w%   Destino: %~dp0tools%b%
-echo.
-chcp 437 >nul
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; try { [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $z=Join-Path $env:TEMP 'ART_repo.zip'; $x=Join-Path $env:TEMP 'ART_repo_x'; if(Test-Path $x){Remove-Item $x -Recurse -Force}; Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/ArthurdeOliv/ART_TWEAKING_UTILITY/archive/refs/heads/main.zip' -OutFile $z; Expand-Archive -Path $z -DestinationPath $x -Force; $root=Get-ChildItem $x -Directory | Select-Object -First 1; $src=Join-Path $root.FullName 'tools'; if(-not (Test-Path $src)){ throw 'Pasta tools nao encontrada no repositorio' }; $dst=Join-Path '%~dp0' 'tools'; New-Item -ItemType Directory -Path $dst -Force | Out-Null; Copy-Item -Path (Join-Path $src '*') -Destination $dst -Recurse -Force; Remove-Item $z -Force; Remove-Item $x -Recurse -Force; exit 0 } catch { Write-Host $_.Exception.Message; exit 1 }"
-set "dl_err=!errorlevel!"
-chcp 65001 >nul
-echo.
-if not "!dl_err!"=="0" goto dl_tools_fail
-echo %w% - Concluido. Pasta tools atualizada em: %~dp0tools%b%
-start "" explorer "%~dp0tools"
-goto dl_tools_end
-:dl_tools_fail
-echo %w% - Falhou. Verifique sua conexao com a internet e tente novamente.%b%
-:dl_tools_end
-echo.
-echo %w% Pressione qualquer tecla para voltar ao menu...%b%
-if not defined ART_RECO pause > nul
-goto menu
-
 
 :win11menu
 if %WINBUILD% LSS 22000 goto w11_notsupported

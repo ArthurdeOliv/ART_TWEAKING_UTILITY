@@ -3,6 +3,20 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] - 2026-12-10
+
+Reorganização do repositório e remoção da pasta `tools`. Todas as alterações abaixo fazem parte da mesma versão **0.2.0**.
+
+### Alterado
+- Título do menu principal (inclusive o banner em ASCII), rodapé, telas de abertura e demais referências atualizados para **0.2.0**, com a data de atualização em 10 de dezembro de 2026.
+- **Estrutura do repositório:** o código-fonte foi dividido em `src/menus/`, `src/ps/` e `src/data/`, e o `ART_TWEAKING_UTILITY.cmd` passa a ser gerado por `scripts/build.ps1` (resultado idêntico, byte a byte, ao arquivo anterior). Sem mudança de comportamento.
+- **Automação:** `scripts/lint.ps1` (final de linha, BOM, labels, `goto` e PowerShell embutido), workflow `lint` para PRs e workflow `release` por tag `v*`, com `SHA256SUMS.txt`.
+- **Distribuição e documentação:** `install.ps1` (instalador de uma linha, usa a última release que tenha `SHA256SUMS.txt`), `CODE_OF_CONDUCT.md`.
+- **Documentação:** o README foi dividido em `docs/user/` (primeiros passos, perfis, níveis de risco e uma página por menu), `docs/help/` (como reverter, perguntas frequentes, simulação e registros) e `docs/architecture/` (estrutura e tecnologias). O README ficou resumido, com links para cada parte.
+
+### Removido
+- Opção **D – Baixar pasta Tools** do menu principal, o passo final do perfil **Recomendado** que a executava e a pasta `tools/` do repositório (ISLC, MSI util, MeasureSleep, nvidiaProfileInspector e o arquivo de perfis da NVIDIA). O repositório deixa de redistribuir binários de terceiros; baixe cada ferramenta da página oficial do autor.
+
 ## [0.1.4] - 2026-12-06
 
 Versão em desenvolvimento: troca os perfis da tela inicial por **Recomendado** e **Manual**, com aplicação automática dos ajustes recomendados, e passa a pedir confirmação nos menus de CPU e USB. Todas as alterações abaixo fazem parte da mesma versão **0.1.4**.
@@ -21,10 +35,6 @@ Versão em desenvolvimento: troca os perfis da tela inicial por **Recomendado** 
 - Tela de perfil: **PC recém-formatado** virou **Recomendado** e **PC em uso** virou **Manual**, com descrições novas.
 - **Mouse e teclado > Tamanho da fila de dados:** a opção de voltar passou de **X** para **M – Voltar ao menu**, que volta ao menu principal como nos demais menus.
 - Título do menu principal, rodapé, telas de abertura e demais referências atualizados para **0.1.4**, com a data de atualização em 6 de dezembro de 2026.
-- **Estrutura do repositório:** o código-fonte foi dividido em `src/menus/`, `src/ps/` e `src/data/`, e o `ART_TWEAKING_UTILITY.cmd` passa a ser gerado por `scripts/build.ps1` (resultado idêntico, byte a byte, ao arquivo anterior). Sem mudança de comportamento.
-- **Automação:** `scripts/lint.ps1` (final de linha, BOM, labels, `goto` e PowerShell embutido), workflow `lint` para PRs e workflow `release` por tag `v*`, com `SHA256SUMS.txt`.
-- **Distribuição e documentação:** `install.ps1` (instalador de uma linha, usa a última release que tenha `SHA256SUMS.txt`), `CODE_OF_CONDUCT.md`.
-- **Documentação:** o README foi dividido em `docs/user/` (primeiros passos, perfis, níveis de risco e uma página por menu), `docs/help/` (como reverter, perguntas frequentes, simulação e registros) e `docs/architecture/` (estrutura e tecnologias). O README ficou resumido, com links para cada parte.
 
 ### Removido
 - Tudo o que o antigo perfil **PC recém-formatado** fazia: instalação de VC++, DirectX e .NET via winget, abertura da página de driver da GPU, bloqueio de drivers no Windows Update, desativação de Delivery Optimization, Inicialização Rápida e apps em segundo plano.

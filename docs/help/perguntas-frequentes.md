@@ -28,9 +28,9 @@ Ela registra de novo apps que ainda existem no disco, mas não reinstala o que j
 
 Não. Os backups incluem chaves do Registro, tipos de inicialização de serviços e estado de tarefas agendadas. Não cobrem alterações feitas com `bcdedit`, planos de energia ou opções NTFS; para esses casos, use um ponto de restauração.
 
-## A opção D (Baixar pasta Tools) não funcionou.
+## Cadê a opção D (Baixar pasta Tools)?
 
-Ela exige conexão com a internet e o repositório público, e usa só o PowerShell do Windows. Veja [D. Baixar pasta Tools](../user/menus/D-baixar-pasta-tools.md).
+Foi removida. O repositório não distribui mais binários de terceiros; baixe cada ferramenta direto da página oficial do autor.
 
 ## O modo de simulação testa todos os menus?
 

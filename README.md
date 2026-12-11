@@ -54,7 +54,6 @@ O que cada perfil executa está em [Perfis](docs/user/perfis.md).
 | **13** | [Corrigir arquivos](docs/user/menus/13-corrigir-arquivos.md) |
 | **14** | [Ajustes de rede](docs/user/menus/14-ajustes-de-rede.md) |
 | **15** | [Relatório / Checagens](docs/user/menus/15-relatorio-e-checagens.md) |
-| **D** | [Baixar pasta Tools](docs/user/menus/D-baixar-pasta-tools.md) |
 | **P** | [Backup / Restauração](docs/user/menus/P-backup-e-restauracao.md) |
 | **X** | Sair do utilitário |
 
@@ -91,6 +90,6 @@ Este projeto está licenciado sob a licença MIT. Consulte o arquivo [LICENSE](L
 
 ## Status do projeto
 
-**Versão atual: 0.1.4 — Em desenvolvimento.**
+**Versão atual: 0.2.0 — Em desenvolvimento.**
 
-A versão 0.1.4 continua em desenvolvimento e reúne as funcionalidades, melhorias e correções descritas neste README e no CHANGELOG.
+A versão 0.2.0 está em desenvolvimento e reúne as funcionalidades, melhorias e correções descritas neste README e no CHANGELOG.
