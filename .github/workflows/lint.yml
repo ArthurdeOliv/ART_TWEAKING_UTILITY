@@ -12,7 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Lint (CRLF, BOM, labels, goto, PowerShell embutido)
+      - name: Instalar PSScriptAnalyzer (se faltar)
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          if (-not (Get-Module -ListAvailable -Name PSScriptAnalyzer)) {
+            Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+            Install-Module -Name PSScriptAnalyzer -Scope CurrentUser -Force
+          }
+
+      - name: Lint (CRLF, BOM, labels, goto, PowerShell embutido, PSScriptAnalyzer)
         shell: pwsh
         run: ./scripts/lint.ps1
 
