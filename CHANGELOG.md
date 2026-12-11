@@ -7,15 +7,28 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 Reorganização do repositório e remoção da pasta `tools`. Todas as alterações abaixo fazem parte da mesma versão **0.2.0**.
 
+### Adicionado
+- **`.editorconfig`:** final de linha e codificação nos editores (CRLF em `src/`), de acordo com o `.gitattributes` e o `scripts/lint.ps1`.
+- **`docs/architecture/novo-ajuste.md`:** modelo (ficha) que todo ajuste novo precisa preencher e conferir antes do pull request.
+- **Pastas `data/`, `templates/` e `tests/`**, ainda sem conteúdo, cada uma com um README que explica o que vai nela.
+- **README:** comando de instalação de uma linha (`irm ... | iex`).
+- **Formulário de bug:** campos para versão do utilitário, versão e build do Windows, hardware, opção do menu usada e mensagens exibidas na janela.
+- **`scripts/lint.ps1`:** passa a rodar o PSScriptAnalyzer (se instalado) no bloco PowerShell embutido e nos `.ps1` de `scripts/` e no `install.ps1`. Os achados são avisos; `-StrictAnalyzer` falha em erros e `-Details` lista cada achado.
+- **`install.ps1`:** a variável `ART_VERSION` instala uma versão específica em vez da última.
+
 ### Alterado
 - Título do menu principal (inclusive o banner em ASCII), rodapé, telas de abertura e demais referências atualizados para **0.2.0**, com a data de atualização em 10 de dezembro de 2026.
 - **Estrutura do repositório:** o código-fonte foi dividido em `src/menus/`, `src/ps/` e `src/data/`, e o `ART_TWEAKING_UTILITY.cmd` passa a ser gerado por `scripts/build.ps1` (resultado idêntico, byte a byte, ao arquivo anterior). Sem mudança de comportamento.
-- **Automação:** `scripts/lint.ps1` (final de linha, BOM, labels, `goto` e PowerShell embutido), workflow `lint` para PRs e workflow `release` por tag `v*`, com `SHA256SUMS.txt`.
-- **Distribuição e documentação:** `install.ps1` (instalador de uma linha, usa a última release que tenha `SHA256SUMS.txt`), `CODE_OF_CONDUCT.md`.
-- **Documentação:** o README foi dividido em `docs/user/` (primeiros passos, perfis, níveis de risco e uma página por menu), `docs/help/` (como reverter, perguntas frequentes, simulação e registros) e `docs/architecture/` (estrutura e tecnologias). O README ficou resumido, com links para cada parte.
+- **Automação:** `scripts/lint.ps1` (final de linha, BOM, labels, `goto` e PowerShell embutido), workflow `lint` para PRs e workflow `release` por tag `v*`, com `SHA256SUMS.txt`. Se a release da tag já existir, o workflow só envia os arquivos por cima (`--clobber`) e mantém as notas escritas à mão.
+- **Distribuição e documentação:** `install.ps1` (instalador de uma linha: baixa a última release e confere o SHA256 publicado pelo GitHub no anexo ou, se existir, no `SHA256SUMS.txt`) e `CODE_OF_CONDUCT.md`.
+- **Documentação:** o README foi dividido em `docs/user/` (primeiros passos, perfis, níveis de risco e uma página por menu), `docs/help/` (como reverter, perguntas frequentes, arquivos salvos) e `docs/architecture/` (estrutura e tecnologias). O README ficou resumido, com links para cada parte.
 
 ### Removido
 - Opção **D – Baixar pasta Tools** do menu principal, o passo final do perfil **Recomendado** que a executava e a pasta `tools/` do repositório (ISLC, MSI util, MeasureSleep, nvidiaProfileInspector e o arquivo de perfis da NVIDIA). O repositório deixa de redistribuir binários de terceiros; baixe cada ferramenta da página oficial do autor.
+
+### Corrigido
+- A documentação deixa de afirmar que existe o modo de simulação `-DryRun` e arquivos de log da sessão em `ART_Backups\Logs`: o código atual não tem nenhum dos dois. A página `simulacao-e-registros.md` virou `arquivos-salvos.md`, e o formulário de bug pede as mensagens da janela em vez do log.
+- Requisitos, tecnologias e `SECURITY.md` não citam mais o Winget nem o perfil “PC recém-formatado”: o utilitário não usa o Winget desde a 0.1.4 e não baixa nada desde a 0.2.0.
 
 ## [0.1.4] - 2026-12-06
 
