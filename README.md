@@ -23,6 +23,13 @@ irm https://raw.githubusercontent.com/ArthurdeOliv/ART_TWEAKING_UTILITY/main/ins
 
 O comando baixa a última versão publicada, confere o SHA256 e abre o utilitário. Se o hash não bater, o arquivo é descartado. Ele executa o [`install.ps1`](install.ps1) deste repositório, que você pode ler antes.
 
+Para instalar uma versão específica em vez da última, defina `ART_VERSION` na mesma janela antes do comando:
+
+```powershell
+$env:ART_VERSION = '0.2.0'
+irm https://raw.githubusercontent.com/ArthurdeOliv/ART_TWEAKING_UTILITY/main/install.ps1 | iex
+```
+
 ### Download manual
 
 1. Baixe o `ART_TWEAKING_UTILITY.cmd` na [última release](https://github.com/ArthurdeOliv/ART_TWEAKING_UTILITY/releases/latest).
@@ -89,7 +96,7 @@ Para reportar um problema de segurança, veja a [política de segurança](SECURI
 | Para quem | Onde |
 | --- | --- |
 | Usa o utilitário | [Primeiros passos](docs/user/primeiros-passos.md), [Perfis](docs/user/perfis.md), [Menus](docs/user/menus/README.md) |
-| Teve um problema | [Perguntas frequentes](docs/help/perguntas-frequentes.md), [Como reverter](docs/help/reverter-alteracoes.md), [Simulação e registros](docs/help/simulacao-e-registros.md) |
+| Teve um problema | [Perguntas frequentes](docs/help/perguntas-frequentes.md), [Como reverter](docs/help/reverter-alteracoes.md), [Arquivos que o utilitário salva](docs/help/arquivos-salvos.md) |
 | Vai mexer no código | [Estrutura do projeto](docs/architecture/estrutura.md), [Tecnologias](docs/architecture/tecnologias.md) |
 
 ## Contribuindo e licença
