@@ -1,0 +1,34 @@
+# Configuracao dos editores (VS Code, Notepad++, JetBrains etc.).
+# Os finais de linha seguem o que o .gitattributes e o scripts/lint.ps1 exigem.
+root = true
+ 
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+ 
+[*.{yml,yaml,json}]
+indent_size = 2
+ 
+[*.md]
+trim_trailing_whitespace = false
+ 
+# Scripts do Windows: CRLF. Os espacos no fim das linhas de echo fazem parte do desenho dos menus.
+[*.{cmd,bat}]
+end_of_line = crlf
+trim_trailing_whitespace = false
+insert_final_newline = unset
+ 
+# Tudo em src/ e montado byte a byte no .cmd final: CRLF, UTF-8 sem BOM, sem mexer em espacos.
+[src/**]
+end_of_line = crlf
+trim_trailing_whitespace = false
+insert_final_newline = unset
+ 
+# Documentacao dentro de src/ nao entra no .cmd
+[src/**.md]
+end_of_line = lf
+ 
