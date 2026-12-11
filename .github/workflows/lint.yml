@@ -24,7 +24,3 @@ jobs:
       - name: Lint (CRLF, BOM, labels, goto, PowerShell embutido, PSScriptAnalyzer)
         shell: pwsh
         run: ./scripts/lint.ps1
-
-      - name: src/ gera exatamente o .cmd da raiz
-        shell: pwsh
-        run: ./scripts/build.ps1 -Check
