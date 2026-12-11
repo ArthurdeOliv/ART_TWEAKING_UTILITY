@@ -9,6 +9,7 @@ scripts/
   build.ps1           monta dist/ART_TWEAKING_UTILITY.cmd
   lint.ps1            confere CRLF, BOM, labels, goto e o PowerShell embutido
 install.ps1           instalador de uma linha (usa a última release)
+.editorconfig         final de linha e codificação nos editores (CRLF em src/)
 .github/workflows/    lint.yml (PR e main) e release.yml (tags v*)
 docs/                 documentação: user/ (uso), help/ (problemas), architecture/ (código)
 ART_TWEAKING_UTILITY.cmd   arquivo montado (fase de transição; veja abaixo)
@@ -22,7 +23,9 @@ ART_TWEAKING_UTILITY.cmd   arquivo montado (fase de transição; veja abaixo)
 | Mudar o relatório, backup ou debloat em PowerShell | `src/ps/` |
 | Incluir uma chave de registro no backup | `src/data/backup-keys.txt` |
 | Mudar a versão | `Set Version=` em `src/menus/00-cabecalho.cmd` e o `CHANGELOG.md` |
+| Criar um ajuste novo | o modelo em [`novo-ajuste.md`](novo-ajuste.md) |
 | Mudar o build ou o lint | `scripts/` |
+| Mudar final de linha ou codificação no editor | `.editorconfig` (e `.gitattributes` no Git) |
 | Mudar as automações | `.github/workflows/` |
 | Atualizar a documentação de um menu | `docs/user/menus/` |
 | Atualizar perguntas frequentes ou reversões | `docs/help/` |
@@ -36,7 +39,7 @@ ART_TWEAKING_UTILITY.cmd   arquivo montado (fase de transição; veja abaixo)
 
 ## Lançar uma versão
 
-> Crie a release **enviando a tag**, e não pelo botão “Draft a new release” do GitHub. Se a release já existir quando o workflow rodar, o `gh release create` falha.
+> Crie a release **enviando a tag**, e não pelo botão “Draft a new release” do GitHub. Se a release já existir quando o workflow rodar, ele só envia os arquivos por cima (`gh release upload --clobber`) e mantém as notas que você escreveu.
 
 1. Atualize `Set Version=` e o `CHANGELOG.md`.
 2. Faça o merge na `main`.
@@ -45,7 +48,7 @@ ART_TWEAKING_UTILITY.cmd   arquivo montado (fase de transição; veja abaixo)
 
 ## Instalador de uma linha
 
-O `install.ps1` usa a **última release** e exige que ela tenha os arquivos `ART_TWEAKING_UTILITY.cmd` e `SHA256SUMS.txt`. As releases anteriores à automação (como a v0.1.4) não têm o segundo, então o instalador só funciona a partir da primeira release criada pelo workflow.
+O `install.ps1` usa a **última release** e exige que ela tenha o arquivo `ART_TWEAKING_UTILITY.cmd`. O hash esperado vem do campo `sha256` que o próprio GitHub mostra no anexo ou, se não houver, do `SHA256SUMS.txt` da release. Por isso ele também funciona com releases anteriores à automação, como a v0.1.4.
 
 ## Fim da transição
 
