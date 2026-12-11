@@ -51,10 +51,10 @@ body:
     attributes:
       label: O que você esperava que acontecesse
   - type: textarea
-    id: log
+    id: mensagens
     attributes:
-      label: Log da sessão
+      label: Mensagens exibidas na janela
       description: |
-        Anexe ou cole o arquivo mais recente de `%USERPROFILE%\ART_Backups\Logs` (o nome tem data e hora).
+        Copie as mensagens que apareceram na janela do utilitário (selecione o texto e clique com o botão direito) ou anexe uma captura de tela.
         Antes de enviar, apague do texto o que for pessoal, como o nome do usuário nos caminhos.
       render: text
