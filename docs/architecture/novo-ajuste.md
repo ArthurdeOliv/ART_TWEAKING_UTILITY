@@ -22,7 +22,7 @@ Preencha antes de programar (na issue de sugestão ou na descrição do pull req
 ## 2. Regras
 
 - **Todo ajuste nasce com reversão.** Remoções que não voltam (apps, Store, Edge) só entram com aviso claro e pedido de confirmação antes de aplicar.
-- **Registro pelo PowerShell:** use `Set-RegVal` (em `src/ps/05-...ps1`). Ela grava o valor original em `%USERPROFILE%\ART_Backups\ART_Tweaks_State.json` uma única vez, então aplicar de novo não apaga o original. A reversão chama `Restore-ArtState` com o nome do grupo do ajuste.
+- **Registro pelo PowerShell:** use `Set-RegVal` (em `src/ps/05-estado-dos-ajustes.ps1`). Ela grava o valor original em `%USERPROFILE%\ART_Backups\ART_Tweaks_State.json` uma única vez, então aplicar de novo não apaga o original. A reversão chama `Restore-ArtState` com o nome do grupo do ajuste.
 - **Ajustes em Batch:** a reversão vai no menu Reverter (`src/menus/08-reverter.cmd`) ou na opção Reverter do próprio menu.
 - **Versão do Windows:** compare com `%WINBUILD%` (definido em `src/menus/00-cabecalho.cmd`) e não mostre nem aplique o ajuste onde ele não existe.
 - **Perfil Recomendado:** só ajustes Seguros ou Moderados, que funcionem sem perguntas e sem quebrar recursos. Ajustes Avançados ficam só no Manual.

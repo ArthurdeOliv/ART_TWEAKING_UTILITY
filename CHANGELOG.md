@@ -21,6 +21,8 @@ Reorganização do repositório e remoção da pasta `tools`. Todas as alteraç�
 - **Estrutura do repositório:** o código-fonte foi dividido em `src/menus/`, `src/ps/` e `src/data/`, e o `ART_TWEAKING_UTILITY.cmd` passa a ser gerado por `scripts/build.ps1` (resultado idêntico, byte a byte, ao arquivo anterior). Sem mudança de comportamento.
 - **Automação:** `scripts/lint.ps1` (final de linha, BOM, labels, `goto` e PowerShell embutido), workflow `lint` para PRs e workflow `release` por tag `v*`, com `SHA256SUMS.txt`. Se a release da tag já existir, o workflow só envia os arquivos por cima (`--clobber`) e mantém as notas escritas à mão.
 - **Distribuição e documentação:** `install.ps1` (instalador de uma linha: baixa a última release e confere o SHA256 publicado pelo GitHub no anexo ou, se existir, no `SHA256SUMS.txt`) e `CODE_OF_CONDUCT.md`.
+- **PowerShell embutido separado por assunto:** o arquivo único de ajustes (mais de mil linhas) virou um arquivo por assunto em `src/ps/` (estado dos ajustes, rede e Wi-Fi, GPU integrada, jogos, serviços e Modo Jogo, disco e CPU). O `.cmd` montado continua com o mesmo comportamento.
+- **Efeitos visuais do Debloat:** o comando em Base64 que ficava no menu virou a função `Invoke-VfxApply` em `src/ps/12-efeitos-visuais.ps1`, chamada pelo modo `vfx_apply`. Os ajustes aplicados são os mesmos.
 - **Documentação:** o README foi dividido em `docs/user/` (primeiros passos, perfis, níveis de risco e uma página por menu), `docs/help/` (como reverter, perguntas frequentes, arquivos salvos) e `docs/architecture/` (estrutura e tecnologias). O README ficou resumido, com links para cada parte.
 
 ### Removido

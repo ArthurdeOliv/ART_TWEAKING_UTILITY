@@ -17,3 +17,26 @@ Edite os arquivos daqui, nunca o `.cmd` montado.
 4. **`ps/00-inicio.ps1` começa com `#PS_ART_BEGIN` e `ps/99-fim.ps1` é só `#PS_ART_END`.** O script lê a si mesmo procurando esses marcadores. Não renomeie nem mova.
 5. **`data/backup-keys.txt` não termina com quebra de linha**, de propósito, para o resultado continuar idêntico ao original. Ao acrescentar chaves, ponha CRLF no fim da última linha atual.
 6. O arquivo `menus/15-gpu-nvidia-amd.cmd` guarda os menus de GPU NVIDIA e AMD que, no script original, ficavam depois do bloco de RAM. Foram mantidos nessa posição para o build ser idêntico.
+
+## Arquivos de `ps/`
+
+Cada arquivo cobre um assunto. As funções são chamadas pelo `switch ($mode)` que fica no fim de `13-debloat-apps.ps1`, e o `.cmd` as aciona com `call :artps <modo>`.
+
+| Arquivo | Assunto |
+| --- | --- |
+| `00-inicio.ps1` | Abertura do bloco (`#PS_ART_BEGIN`) |
+| `01-gerenciador-inicializacao.ps1` | Gerenciador de inicialização |
+| `02-backup.ps1`, `03-restauracao.ps1` | Backup e restauração |
+| `04-relatorio-pc.ps1` | Relatório do PC e medidor antes/depois |
+| `05-estado-dos-ajustes.ps1` | Registro do valor original dos ajustes (`Set-RegVal`, `Restore-ArtState`) |
+| `06-rede.ps1` | Rede, DNS e Wi-Fi |
+| `07-gpu-integrada.ps1` | GPU integrada Intel |
+| `08-jogos-e-dvr.ps1` | Jogos, tela e Game DVR |
+| `09-servicos-e-modo-jogo.ps1` | Serviços e Modo Jogo |
+| `10-disco.ps1` | Disco |
+| `11-cpu.ps1` | CPU e latência DPC |
+| `12-efeitos-visuais.ps1` | Efeitos visuais (opção Personalizar do menu Windows) |
+| `13-debloat-apps.ps1` | Remoção de apps e o `switch ($mode)` |
+| `99-fim.ps1` | Fechamento do bloco (`#PS_ART_END`) |
+
+Para criar um assunto novo, crie o arquivo com o número da posição em que ele deve entrar (renumere os seguintes, se precisar) e acrescente o modo no `switch`.
