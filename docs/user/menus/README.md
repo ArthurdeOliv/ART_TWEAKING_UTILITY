@@ -1,6 +1,6 @@
 # Menus
 
-O menu principal tem as opções numeradas de 1 a 15, mais as letras **D**, **X** e **P**.
+O menu principal tem as opções numeradas de 1 a 15, mais as letras **P** e **X**.
 
 | Opção | Menu |
 | --- | --- |
