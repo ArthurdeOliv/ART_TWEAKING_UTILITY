@@ -4,4 +4,4 @@
 - **PowerShell:** rotinas administrativas, diagnósticos e gerenciamento do Windows.
 - **Registro do Windows:** personalização de configurações do sistema.
 - **WMI/CIM:** consulta de informações de hardware e software.
-- **Ferramentas nativas do Windows:** DISM, winget, powercfg, entre outras.
+- **Ferramentas nativas do Windows:** DISM, powercfg, entre outras.
