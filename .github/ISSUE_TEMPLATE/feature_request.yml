@@ -1,6 +1,6 @@
 name: Sugerir um ajuste ou melhoria
 description: Ideia de novo ajuste, opção ou correção
-labels: ["enhancement"]
+labels: ["new-feature"]
 body:
   - type: textarea
     id: ideia
