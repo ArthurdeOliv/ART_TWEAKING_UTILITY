@@ -4,23 +4,35 @@
   <strong>Ferramenta para otimização, personalização e diagnóstico do Windows.</strong>
 </p>
 
-<!--
-  Adicione aqui um print do menu principal:
-  <p align="center"><img src="assets/menu.png" alt="Menu principal do ART Tweaking Utility" width="800"></p>
--->
-
 Utilitário desenvolvido em Batch e PowerShell que reúne ferramentas de otimização, manutenção e diagnóstico do Windows em um único lugar.
 
 Permite aplicar ajustes no sistema, gerenciar configurações de hardware e software, fazer limpezas, criar backups e medir o efeito das alterações no desempenho do computador.
 
-> O projeto está em desenvolvimento. Consulte o [CHANGELOG](CHANGELOG.md) para ver o que mudou em cada versão.
+> **Versão atual: 0.2.0 — em desenvolvimento.** Consulte o [CHANGELOG](CHANGELOG.md) para ver o que mudou em cada versão.
 
 ## Como utilizar
 
-1. Execute o arquivo `ART_TWEAKING_UTILITY.cmd`.
-2. Autorize a execução como administrador quando necessário.
-3. Escolha o perfil: **Recomendado** (aplicação automática) ou **Manual** (você escolhe no menu).
-4. Navegue pelos menus e selecione os ajustes desejados.
+### Instalação com uma linha (recomendado)
+
+1. Abra o PowerShell **como administrador** (clique com o botão direito no menu Iniciar e escolha Terminal ou PowerShell (Administrador)).
+2. Cole e execute:
+
+```powershell
+irm https://raw.githubusercontent.com/ArthurdeOliv/ART_TWEAKING_UTILITY/main/install.ps1 | iex
+```
+
+O comando baixa a última versão publicada, confere o SHA256 e abre o utilitário. Se o hash não bater, o arquivo é descartado. Ele executa o [`install.ps1`](install.ps1) deste repositório, que você pode ler antes.
+
+### Download manual
+
+1. Baixe o `ART_TWEAKING_UTILITY.cmd` na [última release](https://github.com/ArthurdeOliv/ART_TWEAKING_UTILITY/releases/latest).
+2. Se quiser, confira o hash e compare com o `sha256` mostrado ao lado do arquivo na release: `Get-FileHash .\ART_TWEAKING_UTILITY.cmd -Algorithm SHA256`
+3. Execute o arquivo e autorize a execução como administrador.
+
+### Dentro do utilitário
+
+1. Escolha o perfil: **Recomendado** (aplicação automática) ou **Manual** (você escolhe no menu).
+2. Navegue pelos menus e selecione os ajustes desejados.
 
 **Recomendação:** leia as descrições e os avisos antes de aplicar qualquer alteração.
 
@@ -80,16 +92,8 @@ Para reportar um problema de segurança, veja a [política de segurança](SECURI
 | Teve um problema | [Perguntas frequentes](docs/help/perguntas-frequentes.md), [Como reverter](docs/help/reverter-alteracoes.md), [Simulação e registros](docs/help/simulacao-e-registros.md) |
 | Vai mexer no código | [Estrutura do projeto](docs/architecture/estrutura.md), [Tecnologias](docs/architecture/tecnologias.md) |
 
-## Contribuindo
+## Contribuindo e licença
 
 Sugestões e correções são bem-vindas. Leia o [guia de contribuição](CONTRIBUTING.md) antes de abrir uma issue ou um pull request. Para mexer no código, veja a [estrutura do projeto](docs/architecture/estrutura.md).
 
-## Licença
-
 Este projeto está licenciado sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
-
-## Status do projeto
-
-**Versão atual: 0.2.0 — Em desenvolvimento.**
-
-A versão 0.2.0 está em desenvolvimento e reúne as funcionalidades, melhorias e correções descritas neste README e no CHANGELOG.

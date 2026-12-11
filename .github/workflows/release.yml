@@ -44,4 +44,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create $env:TAG dist/ART_TWEAKING_UTILITY.cmd dist/SHA256SUMS.txt --title "ART Tweaking Utility $env:TAG" --generate-notes
+        run: |
+          # Se a release da tag ja existe (criada a mao ou por uma execucao anterior),
+          # so envia os arquivos por cima; se nao existe, cria com notas automaticas.
+          gh release view $env:TAG *> $null
+          $exists = ($LASTEXITCODE -eq 0)
+          if ($exists) {
+            gh release upload $env:TAG dist/ART_TWEAKING_UTILITY.cmd dist/SHA256SUMS.txt --clobber
+          }
+          else {
+            gh release create $env:TAG dist/ART_TWEAKING_UTILITY.cmd dist/SHA256SUMS.txt --title "ART Tweaking Utility $env:TAG" --generate-notes
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
