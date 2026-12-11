@@ -26,6 +26,5 @@ Ajustes sem efeito comprovado, que reduzam a segurança sem aviso claro ou que s
 - Rode `.\scripts\lint.ps1` e `.\scripts\build.ps1 -UpdateRoot`, e inclua o `.cmd` da raiz no commit. O CI confere se `src/` e a raiz estão iguais.
 - Não inclua código copiado de outros projetos sem licença compatível e sem crédito.
 - Teste em uma máquina virtual ou em um PC com ponto de restauração criado.
-- Quando alterar o Debloat ou suas reversões, confira também o modo de simulação (`-DryRun`); ele não cobre os demais menus.
 - Para um ajuste novo, siga o [modelo de ajuste novo](docs/architecture/novo-ajuste.md): reversão e risco declarados.
 - Atualize a documentação em `docs/` (uma página por menu em `docs/user/menus/`), o `README.md` se o resumo mudar, e acrescente as mudanças à seção **0.2.0** do `CHANGELOG.md`, enquanto esta versão continuar sendo a versão publicada/em desenvolvimento.
