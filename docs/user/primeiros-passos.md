@@ -5,7 +5,6 @@
 - Windows 10 ou Windows 11.
 - Permissões de administrador para determinadas operações.
 - PowerShell disponível no sistema.
-- Winget para instalação automatizada de alguns componentes opcionais.
 
 Algumas funcionalidades dependem da versão do Windows e do hardware utilizado.
 
