@@ -5,6 +5,9 @@ src/                  código-fonte (veja src/README.md)
   menus/              Batch, um arquivo por menu
   ps/                 PowerShell embutido
   data/               lista de chaves do backup
+data/                 listas e presets (ainda sem conteúdo; veja data/README.md)
+templates/            modelos de arquivos gerados, como o autounattend (ainda sem conteúdo)
+tests/                testes automáticos (ainda sem conteúdo)
 scripts/
   build.ps1           monta dist/ART_TWEAKING_UTILITY.cmd
   lint.ps1            confere CRLF, BOM, labels, goto e o PowerShell embutido
@@ -24,6 +27,9 @@ ART_TWEAKING_UTILITY.cmd   arquivo montado (fase de transição; veja abaixo)
 | Incluir uma chave de registro no backup | `src/data/backup-keys.txt` |
 | Mudar a versão | `Set Version=` em `src/menus/00-cabecalho.cmd` e o `CHANGELOG.md` |
 | Criar um ajuste novo | o modelo em [`novo-ajuste.md`](novo-ajuste.md) |
+| Lista de apps do instalador ou presets (quando existirem) | `data/` |
+| Modelo do autounattend (quando existir) | `templates/` |
+| Testes automáticos (quando existirem) | `tests/` |
 | Mudar o build ou o lint | `scripts/` |
 | Mudar final de linha ou codificação no editor | `.editorconfig` (e `.gitattributes` no Git) |
 | Mudar as automações | `.github/workflows/` |
