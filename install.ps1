@@ -3,6 +3,8 @@
 #   irm https://raw.githubusercontent.com/ArthurdeOliv/ART_TWEAKING_UTILITY/main/install.ps1 | iex
 #
 # Baixa a ultima release publicada e confere o SHA256.
+# Para instalar uma versao especifica, defina ART_VERSION antes:
+#   $env:ART_VERSION = '0.2.0'; irm https://raw.githubusercontent.com/ArthurdeOliv/ART_TWEAKING_UTILITY/main/install.ps1 | iex
 # O hash vem do proprio GitHub (campo "digest" do anexo) ou, se existir,
 # do arquivo SHA256SUMS.txt da release.
 
@@ -19,7 +21,14 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 }
 
 try {
-    $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{ 'User-Agent' = 'ART-installer' }
+    $releaseUrl = "https://api.github.com/repos/$repo/releases/latest"
+    if ($env:ART_VERSION) {
+        $wanted = $env:ART_VERSION.Trim()
+        if ($wanted -notmatch '^v?\d+\.\d+\.\d+$') { throw "ART_VERSION invalida: '$wanted'. Use o formato 0.2.0 ou v0.2.0." }
+        if (-not $wanted.StartsWith('v')) { $wanted = "v$wanted" }
+        $releaseUrl = "https://api.github.com/repos/$repo/releases/tags/$wanted"
+    }
+    $rel = Invoke-RestMethod -Uri $releaseUrl -Headers @{ 'User-Agent' = 'ART-installer' }
     $cmdAsset = $rel.assets | Where-Object { $_.name -eq $fileName } | Select-Object -First 1
     if (-not $cmdAsset) { throw "A release $($rel.tag_name) nao tem o arquivo $fileName." }
 
