@@ -1,0 +1,55 @@
+# Como criar um ajuste novo
+
+Esta página é o **modelo** de cada ajuste do utilitário: o que preencher antes de escrever o código e o que conferir antes de abrir o pull request. Ela não é uma lista de funções planejadas; é a régua que todo ajuste novo precisa passar.
+
+## 1. Ficha do ajuste
+
+Preencha antes de programar (na issue de sugestão ou na descrição do pull request).
+
+| Campo | O que escrever |
+| --- | --- |
+| **id** | Nome curto, minúsculo, sem espaços. Ex.: `ext-arquivos`. |
+| **Nome** | Como aparece no menu (em português **sem acentos**). |
+| **O que altera** | Chave de registro, serviço, tarefa agendada ou comando, com o caminho completo. |
+| **Efeito e como medir** | O que muda de verdade e como foi conferido (use o menu 15 para medir antes e depois). Ajuste sem efeito comprovado é placebo e não é aceito. |
+| **Risco** | Seguro, Moderado ou Avançado, conforme [Níveis de risco](../user/niveis-de-risco.md). |
+| **Build mínimo do Windows** | `0` se vale para Windows 10 e 11, `22000` se for só do Windows 11. |
+| **Aplicar** | O comando ou a chave exata. |
+| **Reverter** | Como voltar ao estado original. Se não tem volta, escreva "sem reversão" e o aviso que aparece antes. |
+| **Reinicia?** | Precisa reiniciar o PC, o Explorer ou nada. |
+| **Perfil** | Entra no **Recomendado** ou só no **Manual**. |
+
+## 2. Regras
+
+- **Todo ajuste nasce com reversão.** Remoções que não voltam (apps, Store, Edge) só entram com aviso claro e pedido de confirmação antes de aplicar.
+- **Registro pelo PowerShell:** use `Set-RegVal` (em `src/ps/05-...ps1`). Ela grava o valor original em `%USERPROFILE%\ART_Backups\ART_Tweaks_State.json` uma única vez, então aplicar de novo não apaga o original. A reversão chama `Restore-ArtState` com o nome do grupo do ajuste.
+- **Ajustes em Batch:** a reversão vai no menu Reverter (`src/menus/08-reverter.cmd`) ou na opção Reverter do próprio menu.
+- **Versão do Windows:** compare com `%WINBUILD%` (definido em `src/menus/00-cabecalho.cmd`) e não mostre nem aplique o ajuste onde ele não existe.
+- **Perfil Recomendado:** só ajustes Seguros ou Moderados, que funcionem sem perguntas e sem quebrar recursos. Ajustes Avançados ficam só no Manual.
+- **Textos de menu sem acentos**, e arquivos de `src/` em CRLF e UTF-8 sem BOM (o `.editorconfig` já configura o editor).
+- **Não copie código de outros projetos.** Escreva o seu a partir da documentação da Microsoft e de testes.
+
+## 3. Exemplo preenchido
+
+| Campo | Valor |
+| --- | --- |
+| id | `ext-arquivos` |
+| Nome | Mostrar extensoes de arquivos |
+| O que altera | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, valor `HideFileExt` (DWord) |
+| Efeito e como medir | Visível: o Explorer passa a mostrar `.exe`, `.pdf` etc. Não é ajuste de desempenho. |
+| Risco | Seguro |
+| Build mínimo | `0` |
+| Aplicar | `Set-RegVal 'ui' 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'HideFileExt' 0 'DWord'` |
+| Reverter | `Restore-ArtState @('ui')` |
+| Reinicia? | Reiniciar o `explorer.exe` |
+| Perfil | Manual |
+
+## 4. Checklist antes do pull request
+
+- [ ] A ficha está preenchida e o risco está declarado.
+- [ ] Aplicar duas vezes não perde o valor original.
+- [ ] Aplicar, reverter e conferir: o sistema voltou ao estado de antes.
+- [ ] Testado em máquina virtual ou em PC com ponto de restauração criado.
+- [ ] A versão mínima do Windows é checada, quando houver.
+- [ ] `.\scripts\lint.ps1` passa e `.\scripts\build.ps1 -UpdateRoot` foi rodado.
+- [ ] A página do menu em `docs/user/menus/` e o `CHANGELOG.md` foram atualizados.
