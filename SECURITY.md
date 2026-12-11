@@ -22,4 +22,4 @@ Você receberá uma resposta assim que possível. Correções serão publicadas 
 
 ## Sobre o que o utilitário faz
 
-O script é texto puro (Batch e PowerShell) e não é ofuscado. Fora os pacotes oficiais instalados via winget no perfil "PC recém-formatado", ele não baixa nem executa código externo. Qualquer pessoa pode ler o arquivo `ART_TWEAKING_UTILITY.cmd` antes de executar. Ele altera Registro, serviços e tarefas agendadas do Windows; veja a seção de segurança e restauração do [README](README.md).
+O script é texto puro (Batch e PowerShell) e não é ofuscado. Ele não baixa nem executa código externo: a única atividade de rede são os testes de DNS e de latência do menu de Rede. O instalador opcional `install.ps1` baixa o `ART_TWEAKING_UTILITY.cmd` da release do GitHub e confere o SHA256 antes de abrir. Qualquer pessoa pode ler o arquivo `ART_TWEAKING_UTILITY.cmd` antes de executar. Ele altera Registro, serviços e tarefas agendadas do Windows; veja a seção de segurança e restauração do [README](README.md).
