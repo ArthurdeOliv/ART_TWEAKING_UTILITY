@@ -80,4 +80,25 @@ echo %w% - Ativando otimizacoes de jogos em janela e desativando VRR em janela, 
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$k='HKCU:\SOFTWARE\Microsoft\DirectX\UserGpuPreferences'; if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }; $v=(Get-ItemProperty -Path $k -ErrorAction SilentlyContinue).DirectXUserGlobalSettings; $h=[ordered]@{}; foreach ($p in ([string]$v -split ';')) { if ($p -match '^(.+?)=(.*)$') { $h[$Matches[1]]=$Matches[2] } }; $h['VRROptimizeEnable']='0'; $h['SwapEffectUpgradeEnable']='1'; $s=(($h.Keys | ForEach-Object { $_ + '=' + $h[$_] }) -join ';') + ';'; Set-ItemProperty -Path $k -Name DirectXUserGlobalSettings -Value $s -Type String" >nul 2>&1
 exit /b
 
+:restart_explorer
+::Fecha o Explorer, espera o Windows reabri-lo sozinho e, se nao voltar, abre de novo
+echo %w% - Reiniciando o Explorer (a barra de tarefas some por alguns segundos)%b%
+taskkill /f /im explorer.exe >nul 2>&1
+set "ART_EXP_N=0"
+:restart_explorer_wait
+timeout /t 2 /nobreak >nul
+tasklist /fi "imagename eq explorer.exe" /nh 2>nul | find /i "explorer.exe" >nul && exit /b
+set /a ART_EXP_N+=1
+if %ART_EXP_N% EQU 2 start "" "%SystemRoot%\explorer.exe"
+if %ART_EXP_N% LSS 5 goto restart_explorer_wait
+echo %w% - O Explorer nao voltou sozinho. Se a barra de tarefas nao aparecer, pressione Ctrl+Shift+Esc, escolha Executar nova tarefa e digite explorer.exe%b%
+exit /b
+
+:ensure_explorer
+::Nao fecha nada: so abre o Explorer se ele nao estiver rodando (barra de tarefas ausente)
+tasklist /fi "imagename eq explorer.exe" /nh 2>nul | find /i "explorer.exe" >nul && exit /b
+echo %w% - O Explorer nao estava aberto. Iniciando a barra de tarefas%b%
+start "" "%SystemRoot%\explorer.exe"
+exit /b
+
 

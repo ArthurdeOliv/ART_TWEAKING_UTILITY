@@ -144,5 +144,8 @@ Reg.exe add "HKCU\SOFTWARE\Microsoft\GameBar" /v "AutoGameModeEnabled" /t REG_DW
 ::Jogos em janela, VRR e Overlay (antiga opcao 14)
 call :gfx_windowed
 
+::Confere se o Explorer (barra de tarefas) continua aberto; se nao estiver, abre
+call :ensure_explorer
+
 timeout 3 > nul
 cls 

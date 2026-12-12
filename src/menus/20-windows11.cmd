@@ -71,6 +71,7 @@ call :w11_ctx
 goto w11_done
 
 :w11_done
+call :ensure_explorer
 echo.
 echo.
 echo.
@@ -109,7 +110,7 @@ exit /b
 :w11_ctx
 echo %w% - Ativando the classic right-click menu%b%
 Reg.exe add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /ve /d "" /f >nul 2>&1
-taskkill /f /im explorer.exe >nul 2>&1
+call :restart_explorer
 exit /b
 
 :r12
@@ -123,7 +124,7 @@ Reg.exe delete "HKCU\Software\Policies\Microsoft\Windows\WindowsAI" /v "DisableA
 Reg.exe delete "HKLM\SOFTWARE\Policies\Microsoft\Dsh" /v "AllowNewsAndInterests" /f >nul 2>&1
 Reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "TaskbarDa" /t REG_DWORD /d "1" /f >nul 2>&1
 Reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f >nul 2>&1
-taskkill /f /im explorer.exe >nul 2>&1
+call :restart_explorer
 echo %w% - O app Copilot e o Recall podem ser reinstalados pela Store e pelos Recursos do Windows%b%
 echo.
 echo.
