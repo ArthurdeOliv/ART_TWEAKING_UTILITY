@@ -14,6 +14,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 - **Explorer fora do ar:** no menu de ajustes do Windows 11, o menu clássico do botão direito (opção 4 e "Aplicar todos") e a reversão fechavam o `explorer.exe` e dependiam de o Windows reabri-lo sozinho. Agora uma rotina espera o Explorer voltar e, se ele não voltar, abre de novo. Ao fim de qualquer opção desse menu, e ao fim das Otimizações Gerais, o utilitário confere se o Explorer está rodando e o abre se a barra de tarefas tiver sumido.
+- **Abertura como administrador:** a verificação deixa de criar e apagar uma pasta em `System32` e passa a checar se o processo está elevado com `whoami /groups`. O resultado do pedido de elevação (UAC) agora é guardado antes do `chcp`, que zerava o código de saída: quem recusava o UAC não via a pergunta “Continuar mesmo assim?”, a janela só fechava. A tela de elevação avisa que é preciso confirmar o pedido do Windows, e as esperas de 1 segundo dessas telas usam `ping` no lugar de `timeout`.
 
 ### Removido
 - O `ART_TWEAKING_UTILITY.cmd` da raiz do repositório e o passo do `lint.yml` que o comparava com `src/`. O arquivo montado agora vem só da release (ou de `scripts/build.ps1`, em `dist/`).
