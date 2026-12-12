@@ -46,7 +46,7 @@ echo. %b%║      %w% Executando como administrador...      %b%       %b%║
 echo. %b%║                                                    ║
 echo. %b%╚════════════════════════════════════════════════════╝
 echo.
-echo.     %w%Confirme o pedido de permissao do Windows (UAC) quando ele aparecer.%b%
+echo.     %w%Confirme o pedido de permissao do Windows quando ele aparecer.%b%
 echo.     %w%Esta janela fecha sozinha assim que o ART abrir como administrador.%b%
 ping -n 2 127.0.0.1 > nul
 chcp 437 >nul 2>&1
