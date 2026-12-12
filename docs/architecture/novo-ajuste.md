@@ -51,5 +51,5 @@ Preencha antes de programar (na issue de sugestão ou na descrição do pull req
 - [ ] Aplicar, reverter e conferir: o sistema voltou ao estado de antes.
 - [ ] Testado em máquina virtual ou em PC com ponto de restauração criado.
 - [ ] A versão mínima do Windows é checada, quando houver.
-- [ ] `.\scripts\lint.ps1` passa e `.\scripts\build.ps1 -UpdateRoot` foi rodado.
+- [ ] `.\scripts\lint.ps1` passa e o `.cmd` gerado por `.\scripts\build.ps1` (em `dist/`) foi testado.
 - [ ] A página do menu em `docs/user/menus/` e o `CHANGELOG.md` foram atualizados.

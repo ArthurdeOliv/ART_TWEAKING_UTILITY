@@ -10,12 +10,12 @@ templates/            modelos de arquivos gerados, como o autounattend (ainda se
 tests/                testes automáticos (ainda sem conteúdo)
 scripts/
   build.ps1           monta dist/ART_TWEAKING_UTILITY.cmd
-  lint.ps1            confere CRLF, BOM, labels, goto e o PowerShell embutido
+  lint.ps1            confere CRLF, BOM, labels, goto, funções duplicadas e o PowerShell embutido
 install.ps1           instalador de uma linha (usa a última release)
 .editorconfig         final de linha e codificação nos editores (CRLF em src/)
 .github/workflows/    lint.yml (PR e main) e release.yml (tags v*)
 docs/                 documentação: user/ (uso), help/ (problemas), architecture/ (código)
-ART_TWEAKING_UTILITY.cmd   arquivo montado (fase de transição; veja abaixo)
+dist/                 arquivo montado pelo build (não vai para o Git; o usuário recebe o da release)
 ```
 
 ## Onde alterar
@@ -41,7 +41,7 @@ ART_TWEAKING_UTILITY.cmd   arquivo montado (fase de transição; veja abaixo)
 1. Edite os arquivos de `src/`.
 2. Rode `.\scripts\lint.ps1`.
 3. Rode `.\scripts\build.ps1` para gerar `dist/ART_TWEAKING_UTILITY.cmd` e teste esse arquivo.
-4. Enquanto o `.cmd` da raiz ainda for versionado, rode `.\scripts\build.ps1 -UpdateRoot` e inclua a raiz no commit. O CI roda `build.ps1 -Check` e falha se a raiz estiver diferente de `src/`.
+4. Faça o commit só dos arquivos de `src/` (e da documentação). O `dist/` está no `.gitignore`.
 
 ## Lançar uma versão
 
@@ -56,6 +56,6 @@ ART_TWEAKING_UTILITY.cmd   arquivo montado (fase de transição; veja abaixo)
 
 O `install.ps1` usa a **última release** e exige que ela tenha o arquivo `ART_TWEAKING_UTILITY.cmd`. O hash esperado vem do campo `sha256` que o próprio GitHub mostra no anexo ou, se não houver, do `SHA256SUMS.txt` da release. Por isso ele também funciona com releases anteriores à automação, como a v0.1.4.
 
-## Fim da transição
+## Onde fica o arquivo montado
 
-Quando existir uma release e o `install.ps1` estiver testado, remova o `ART_TWEAKING_UTILITY.cmd` da raiz, tire o passo `build.ps1 -Check` do `lint.yml` e aponte o README para a release.
+O `ART_TWEAKING_UTILITY.cmd` não é versionado. Ele sai de `scripts/build.ps1` em `dist/` e, a cada tag `v*`, o `release.yml` o anexa à release junto com o `SHA256SUMS.txt`. Quem usa o utilitário recebe o arquivo da release, pelo `install.ps1` ou pelo download manual.

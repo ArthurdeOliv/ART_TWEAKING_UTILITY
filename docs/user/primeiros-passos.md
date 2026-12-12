@@ -10,7 +10,7 @@ Algumas funcionalidades dependem da versão do Windows e do hardware utilizado.
 
 ## Como utilizar
 
-1. Execute o arquivo `ART_TWEAKING_UTILITY.cmd`.
+1. Instale pelo comando de uma linha do [README](../../README.md), ou baixe o `ART_TWEAKING_UTILITY.cmd` na [última release](https://github.com/ArthurdeOliv/ART_TWEAKING_UTILITY/releases/latest) e execute o arquivo.
 2. Autorize a execução como administrador quando necessário.
 3. Escolha o perfil: **Recomendado** (aplicação automática) ou **Manual** (você escolhe no menu).
 4. Navegue pelos menus e selecione os ajustes desejados.

@@ -1,7 +1,7 @@
 # src/
 
-O `ART_TWEAKING_UTILITY.cmd` é **gerado** a partir desta pasta por `scripts/build.ps1`.
-Edite os arquivos daqui, nunca o `.cmd` montado.
+O `ART_TWEAKING_UTILITY.cmd` é **gerado** a partir desta pasta por `scripts/build.ps1`, em `dist/`, e não fica no repositório: o usuário o recebe pela release.
+Edite os arquivos daqui.
 
 | Pasta | Conteúdo | Ordem de montagem |
 | --- | --- | --- |
