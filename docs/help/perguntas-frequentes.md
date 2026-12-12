@@ -2,7 +2,7 @@
 
 ## Preciso executar como administrador?
 
-Sim, para determinadas operações. Ao abrir, o utilitário verifica os privilégios de administrador; autorize a execução quando o Windows pedir.
+Sim, para determinadas operações. Ao abrir, o utilitário verifica os privilégios de administrador. Se você abriu sem eles, aparece o pedido de permissão do Windows (UAC): confirme, e o utilitário reabre sozinho como administrador, fechando a janela antiga. Se você recusar, ele pergunta se quer continuar mesmo assim, sabendo que algumas otimizações não vão funcionar.
 
 ## O que o perfil Recomendado não executa?
 
