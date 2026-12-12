@@ -10,7 +10,8 @@
        (destinos dinamicos, com % ou !, e goto :eof sao ignorados);
      - marcadores #PS_ART_BEGIN e #PS_ART_END presentes e na ordem certa.
   3. Faz o parse do bloco PowerShell embutido. Por padrao, problemas aqui
-     sao AVISOS; use -StrictPs para transformar em erro.
+     sao AVISOS; use -StrictPs para transformar em erro. Funcoes com o mesmo
+     nome em dois lugares do bloco sao sempre ERRO.
   4. Roda o PSScriptAnalyzer (se estiver instalado) no bloco PowerShell
      embutido e nos .ps1 do projeto. Por padrao, os achados sao AVISOS;
      -StrictAnalyzer transforma achados de severidade Error em erro e
@@ -90,10 +91,17 @@ if ($iEnd -gt $iBegin) {
     $ps = $text.Substring($iBegin, $iEnd - $iBegin)
     $tokens = $null
     $perr = $null
-    [void][System.Management.Automation.Language.Parser]::ParseInput($ps, [ref]$tokens, [ref]$perr)
+    $ast = [System.Management.Automation.Language.Parser]::ParseInput($ps, [ref]$tokens, [ref]$perr)
     foreach ($e in $perr) {
         $msg = "PowerShell embutido, linha $($e.Extent.StartLineNumber) do bloco: $($e.Message)"
         if ($StrictPs) { $errors.Add($msg) } else { $warnings.Add($msg) }
+    }
+
+    # Funcao com o mesmo nome em dois lugares: a segunda sobrescreve a primeira sem aviso.
+    # Costuma ser um arquivo antigo esquecido em src\ps depois de renomear ou dividir.
+    $defs = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true)
+    foreach ($g in @($defs | Group-Object Name | Where-Object { $_.Count -gt 1 })) {
+        $errors.Add("Funcao PowerShell duplicada no bloco embutido: $($g.Name) ($($g.Count) definicoes). Confira se sobrou algum arquivo antigo em src\ps.")
     }
 }
 
