@@ -22,6 +22,7 @@ Correções (Explorer e abertura como administrador) e reorganização do PowerS
 - Título do menu principal (inclusive o banner em ASCII), rodapé, telas de abertura e demais referências atualizados para **0.2.1**, com a data de atualização em 12 de dezembro de 2026.
 - **PowerShell embutido separado por assunto:** o arquivo único de ajustes (mais de mil linhas) virou um arquivo por assunto em `src/ps/` (estado dos ajustes, rede e Wi-Fi, GPU integrada, jogos, serviços e Modo Jogo, disco e CPU). O comportamento não muda.
 - **Efeitos visuais do Debloat:** o comando em Base64 que ficava no menu virou a função `Invoke-VfxApply` em `src/ps/12-efeitos-visuais.ps1`, chamada pelo modo `vfx_apply`. Os ajustes aplicados são os mesmos.
+- **Comandos longos de PowerShell fora dos menus:** seis comandos que ficavam em uma linha só dentro de `.cmd` (fonte e janela do console, detecção de GPU, jogos em janela, pergunta de reinício, HPET e plano Ultimate Performance) viraram funções em `src/ps/` e são chamados com `call :artps <modo>`. O `switch ($mode)` foi para `98-modos.ps1`. O uso do utilitário não muda.
 - **`scripts/build.ps1`:** perdeu as opções `-Check` e `-UpdateRoot`, que só serviam enquanto o `.cmd` ficava versionado na raiz.
 - **`scripts/lint.ps1`:** passa a falhar quando o bloco PowerShell embutido tem funções com o mesmo nome (sinal de arquivo antigo esquecido em `src/ps/`).
 - **`CONTRIBUTING.md`, `docs/` e modelo de pull request:** deixam de pedir o `.cmd` da raiz e o `build.ps1 -UpdateRoot`.

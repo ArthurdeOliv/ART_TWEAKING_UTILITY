@@ -20,7 +20,7 @@ Edite os arquivos daqui.
 
 ## Arquivos de `ps/`
 
-Cada arquivo cobre um assunto. As funções são chamadas pelo `switch ($mode)` que fica no fim de `13-debloat-apps.ps1`, e o `.cmd` as aciona com `call :artps <modo>`.
+Cada arquivo cobre um assunto. As funções são chamadas pelo `switch ($mode)` de `98-modos.ps1`, e o `.cmd` as aciona com `call :artps <modo>`.
 
 | Arquivo | Assunto |
 | --- | --- |
@@ -31,12 +31,19 @@ Cada arquivo cobre um assunto. As funções são chamadas pelo `switch ($mode)` 
 | `05-estado-dos-ajustes.ps1` | Registro do valor original dos ajustes (`Set-RegVal`, `Restore-ArtState`) |
 | `06-rede.ps1` | Rede, DNS e Wi-Fi |
 | `07-gpu-integrada.ps1` | GPU integrada Intel |
-| `08-jogos-e-dvr.ps1` | Jogos, tela e Game DVR |
+| `08-jogos-e-dvr.ps1` | Jogos, tela, Game DVR e jogos em janela |
 | `09-servicos-e-modo-jogo.ps1` | Serviços e Modo Jogo |
 | `10-disco.ps1` | Disco |
 | `11-cpu.ps1` | CPU e latência DPC |
 | `12-efeitos-visuais.ps1` | Efeitos visuais (opção Personalizar do menu Windows) |
-| `13-debloat-apps.ps1` | Remoção de apps e o `switch ($mode)` |
+| `13-debloat-apps.ps1` | Remoção de apps |
+| `14-otimizacoes-gerais.ps1` | HPET (menu Otimizações Gerais) |
+| `15-energia.ps1` | Plano de energia Ultimate Performance |
+| `16-deteccao-de-gpu.ps1` | Detecção de GPU do perfil Recomendado |
+| `17-janela-e-avisos.ps1` | Fonte e janela do console, pergunta de reinício ao sair |
+| `98-modos.ps1` | O `switch ($mode)`: liga cada modo à sua função |
 | `99-fim.ps1` | Fechamento do bloco (`#PS_ART_END`) |
 
-Para criar um assunto novo, crie o arquivo com o número da posição em que ele deve entrar (renumere os seguintes, se precisar) e acrescente o modo no `switch`.
+Para criar um assunto novo, crie o arquivo com um número livre (de `18` a `97`, antes do `98-modos.ps1`) e acrescente o modo no `switch` de `98-modos.ps1`.
+
+Nunca coloque comandos de PowerShell longos dentro dos menus `.cmd`: crie uma função em `ps/` e chame com `call :artps <modo>`. Se o `.cmd` precisa de um valor de volta, a função grava o valor em um arquivo (veja `Get-RecoGpu`, que escreve em `%ART_OUT%`) e o `.cmd` lê o arquivo. Se basta um código de saída, use `exit` na função e leia o `errorlevel` logo depois do `call` (veja `Show-RebootPrompt`).
