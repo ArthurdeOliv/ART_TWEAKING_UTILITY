@@ -42,4 +42,4 @@ Em `ART_Backups`, dentro da sua pasta de usuário. O utilitário não grava arqu
 
 ## Como reportar um problema?
 
-Antes de abrir uma issue, confira se já existe uma parecida e informe a versão do utilitário, a versão do Windows (10 ou 11) e o hardware (CPU e GPU). Veja o [guia de contribuição](../../CONTRIBUTING.md). Para problemas de segurança, **não abra uma issue pública**: siga a [política de segurança](../../SECURITY.md).
+Antes de abrir uma issue, confira se já existe uma parecida e informe a versão do utilitário, a versão do Windows (10 ou 11) e o hardware (CPU e GPU). Veja o [guia de contribuição](../../CONTRIBUTING.md). Para problemas de segurança, **não abra uma issue pública**: siga a [política de segurança](../../.github/SECURITY.md).
