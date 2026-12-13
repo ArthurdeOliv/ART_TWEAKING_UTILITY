@@ -15,7 +15,8 @@ setlocal EnabledelayedExpansion > nul
 
 ::Bigger font + maximized window (relaunches once, the argument "big" prevents a loop)
 if /i "%~1"=="big" goto ART_big_done
-powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; $w=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width; $h=[int][math]::Floor($w/195/0.55); if($h -gt 40){$h=40}; if($h -lt 16){$h=16}; $k='HKCU:\Console'; Set-ItemProperty $k FaceName 'Consolas'; Set-ItemProperty $k FontFamily 54 -Type DWord; Set-ItemProperty $k FontWeight 400 -Type DWord; Set-ItemProperty $k FontSize ($h*65536) -Type DWord; Set-ItemProperty $k ScreenBufferSize 0x0BB800D2 -Type DWord; Set-ItemProperty $k WindowSize 0x002800D2 -Type DWord" >nul 2>&1
+set "ART_FILE=%~f0"
+call :artps console_big >nul 2>&1
 start "" /max cmd /c ""%~f0" big"
 exit /b
 :ART_big_done

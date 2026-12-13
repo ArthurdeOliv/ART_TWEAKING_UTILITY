@@ -155,7 +155,11 @@ goto !RECO_RAMGO!
 
 :reco_s7
 set "RECO_GPU=[none]"
-for /f "usebackq delims=" %%g in (`powershell -NoProfile -Command "$v=@(Get-CimInstance Win32_VideoController | Where-Object { $_.PNPDeviceID -like 'PCI\VEN_*' }); $o=''; if (@($v | Where-Object { $_.PNPDeviceID -like '*VEN_10DE*' }).Count) { $o+='[NV]' }; if (@($v | Where-Object { $_.PNPDeviceID -like '*VEN_1002*' }).Count) { $o+='[AMD]' }; $i=@($v | Where-Object { $_.PNPDeviceID -like '*VEN_8086*' }); if ($i.Count) { $o+='[INTEL]'; if (@($i | Where-Object { $_.Name -notmatch 'Arc' }).Count) { $o+='[IGPU]' } }; $o"`) do set "RECO_GPU=%%g"
+set "ART_OUT=%TEMP%\ART_gpu.txt"
+del "%ART_OUT%" >nul 2>&1
+call :artps gpu_detect >nul 2>&1
+if exist "%ART_OUT%" set /p RECO_GPU=<"%ART_OUT%"
+del "%ART_OUT%" >nul 2>&1
 echo %w% - GPU detectada: !RECO_GPU!%b%
 goto reco_next
 

@@ -456,8 +456,8 @@ cls
 echo.
 echo.
 chcp 437 >nul 2>&1
-rem Mensagem sem ponto de exclamacao: com Delayed Expansion o cmd engole o texto entre dois "!"
-powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; $msg = 'Obrigado por usar o ART Utility, %USERNAME%.' + [char]10 + [char]10 + 'Para que todos os ajustes sejam aplicados corretamente, reinicie o PC.' + [char]10 + [char]10 + 'Deseja reiniciar agora?'; $r = [System.Windows.Forms.MessageBox]::Show($msg, 'ART Tweaking Utility', 'YesNo', [System.Windows.Forms.MessageBoxIcon]::Information); if ($r -eq 'Yes') { exit 1 } else { exit 0 }"
+rem A janela de pergunta fica em src\ps\17-janela-e-avisos.ps1 (Show-RebootPrompt). Codigo de saida: 1 = Sim, 0 = Nao
+call :artps reboot_prompt
 set "ART_REBOOT=%errorlevel%"
 chcp 65001 >nul 2>&1
 if "%ART_REBOOT%"=="1" shutdown /r /t 5 /c "ART Utility: reiniciando para aplicar os ajustes"
