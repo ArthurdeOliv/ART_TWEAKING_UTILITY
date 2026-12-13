@@ -24,3 +24,7 @@ jobs:
       - name: Lint (CRLF, BOM, labels, goto, PowerShell embutido, PSScriptAnalyzer)
         shell: pwsh
         run: ./scripts/lint.ps1
+
+      - name: Teste de fumaca (build, menus, modos do PowerShell, parse no PowerShell 5.1)
+        shell: pwsh
+        run: ./tests/smoke.ps1
