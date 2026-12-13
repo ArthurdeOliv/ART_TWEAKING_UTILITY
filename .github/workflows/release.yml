@@ -18,6 +18,10 @@ jobs:
         shell: pwsh
         run: ./scripts/lint.ps1
 
+      - name: Teste de fumaca
+        shell: pwsh
+        run: ./tests/smoke.ps1
+
       - name: Build
         shell: pwsh
         run: ./scripts/build.ps1
