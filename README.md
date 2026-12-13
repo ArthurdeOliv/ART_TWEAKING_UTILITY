@@ -61,7 +61,7 @@ O que cada perfil executa está em [Perfis](docs/user/perfis.md).
 
 O utilitário altera configurações importantes do Windows, incluindo Registro, serviços e recursos do sistema. Antes de aplicar ajustes, leia a descrição de cada opção, crie um ponto de restauração, faça backup das configurações e evite ajustes experimentais que você não conheça.
 
-Nem todas as alterações podem ser desfeitas automaticamente. Algumas exigem restauração manual ou recuperação do Windows. Veja [como reverter alterações](docs/help/reverter-alteracoes.md), os [níveis de risco](docs/user/niveis-de-risco.md) e a [política de segurança](SECURITY.md).
+Nem todas as alterações podem ser desfeitas automaticamente. Algumas exigem restauração manual ou recuperação do Windows. Veja [como reverter alterações](docs/help/reverter-alteracoes.md), os [níveis de risco](docs/user/niveis-de-risco.md) e a [política de segurança](.github/SECURITY.md).
 
 ## Documentação
 
