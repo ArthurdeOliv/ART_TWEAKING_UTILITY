@@ -2,6 +2,16 @@
 
 <!-- Resuma a alteração -->
 
+## Tipo da mudança
+
+<!-- Marque um ou mais. O rótulo correspondente é aplicado ao pull request automaticamente. -->
+
+- [ ] Correção de bug
+- [ ] Novo ajuste ou função
+- [ ] Reorganização do código (sem mudar o comportamento)
+- [ ] Formatação, texto ou aparência (sem mudar o comportamento)
+- [ ] Documentação
+
 ## Checklist
 
 - [ ] Testei em VM ou em um PC com ponto de restauração criado
