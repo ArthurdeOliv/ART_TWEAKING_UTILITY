@@ -1,0 +1,44 @@
+name: labeler
+
+# Rotula o pull request pelos itens marcados em "Tipo da mudanca" do modelo.
+# Usa pull_request_target para ter permissao de escrita tambem em PRs de forks.
+# E seguro porque nao faz checkout nem executa codigo do PR: so le o texto da descricao.
+# So adiciona rotulos; nunca remove os que o mantenedor colocou a mao.
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const tipos = [
+              ['bug', 'Correção de bug'],
+              ['new-feature', 'Novo ajuste ou função'],
+              ['refactoring', 'Reorganização do código'],
+              ['style', 'Formatação, texto ou aparência'],
+              ['documentation', 'Documentação'],
+            ];
+            const linhas = (context.payload.pull_request.body || '').split('\n');
+            const marcados = tipos
+              .filter(([, texto]) => linhas.some(l => /^\s*[-*]\s*\[[xX]\]/.test(l) && l.includes(texto)))
+              .map(([rotulo]) => rotulo);
+            if (marcados.length === 0) {
+              core.info('Nenhum tipo de mudanca marcado.');
+              return;
+            }
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              labels: marcados,
+            });
