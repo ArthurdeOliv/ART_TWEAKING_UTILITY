@@ -6,11 +6,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ## [Não lançado]
 
 ### Adicionado
+- **`tests/smoke.ps1`:** teste de fumaça que roda no `lint.yml` e no `release.yml`. Ele monta o `.cmd` (duas vezes, para provar que o build é reproduzível) e confere: início `@echo off`, sem BOM, só CRLF, marcadores do PowerShell embutido, labels de entrada e a guarda do argumento `big`; versão do script presente no `CHANGELOG.md`; lista os menus e exige que toda opção mostrada na tela tenha tratamento depois do `set /p`; exige que todo `call :artps <modo>` tenha caso no `switch ($mode)`; recusa letras acentuadas nas linhas de batch (regra dos menus sem acentos); e faz o parse do PowerShell embutido no Windows PowerShell 5.1, o mesmo que o `.cmd` usa. Não altera o sistema de quem roda.
 - **`.github/workflows/labeler.yml`:** aplica os rótulos `bug`, `new-feature`, `refactoring`, `style` e `documentation` ao pull request, conforme a seção "Tipo da mudança" marcada no modelo.
 - **`.github/workflows/stale.yml`:** marca como paradas as issues sem resposta há 60 dias e fecha 14 dias depois. Issues com `bug`, `new-feature`, `help wanted`, `good first issue` ou `accessibility` ficam de fora, e pull requests não são afetados.
 - **Modelo de pull request:** nova seção "Tipo da mudança".
 
 ### Alterado
+- **`.github/workflows/lint.yml` e `release.yml`:** passam a rodar o `tests/smoke.ps1` depois do lint. A release não sai se o teste falhar.
+- **`scripts/lint.ps1`:** o PSScriptAnalyzer passa a analisar também os `.ps1` de `tests/`.
+- **`CONTRIBUTING.md`, `docs/architecture/` e modelo de pull request:** pedem o `tests/smoke.ps1` junto com o lint.
 - **`SECURITY.md`:** movido da raiz para `.github/`. Os links do README, do `CODE_OF_CONDUCT.md` e de `docs/help/` foram ajustados.
 - **Versões com suporte (`SECURITY.md`):** a tabela passa de `0.1.x` para `0.2.x`.
 
