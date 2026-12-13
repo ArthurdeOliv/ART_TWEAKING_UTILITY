@@ -1,0 +1,33 @@
+name: stale
+
+# Marca como paradas as issues sem resposta e fecha depois de um prazo.
+# Pull requests nao sao afetados (-1 desliga). Issues com os rotulos abaixo ficam de fora.
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-issue-stale: 60
+          days-before-issue-close: 14
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: stale
+          exempt-issue-labels: bug,new-feature,help wanted,good first issue,accessibility
+          stale-issue-message: >-
+            Esta issue está sem atividade há 60 dias e será fechada em 14 dias
+            se ninguém responder. Se ainda for relevante, comente com mais
+            informações (versão do utilitário, build do Windows e o que aconteceu).
+          close-issue-message: >-
+            Fechada por falta de atividade. Se o problema continuar, abra uma nova
+            issue com a versão do utilitário e os detalhes.
