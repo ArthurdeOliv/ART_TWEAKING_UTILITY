@@ -23,7 +23,7 @@ Ajustes sem efeito comprovado, que reduzam a segurança sem aviso claro ou que s
 - O `ART_TWEAKING_UTILITY.cmd` não fica no repositório: ele é montado a partir de `src/` por `scripts/build.ps1` e publicado nas releases. **Edite os arquivos de `src/`** (veja [a estrutura do projeto](docs/architecture/estrutura.md)).
 - Mantenha o estilo do arquivo de `src/` que você está editando: textos em português do Brasil **sem acentos** nos menus.
 - Salve os arquivos de `src/` com final de linha **CRLF** e **UTF-8 sem BOM**. O `.editorconfig` configura o editor (instale o suporte a EditorConfig, se o seu não tiver) e o `.gitattributes` protege no Git.
-- Rode `.\scripts\lint.ps1` e `.\scripts\build.ps1`, e teste o arquivo gerado em `dist/`. A pasta `dist/` não vai para o commit.
+- Rode `.\scripts\lint.ps1`, `.\tests\smoke.ps1` e `.\scripts\build.ps1`, e teste o arquivo gerado em `dist/`. O lint e o teste de fumaça rodam sozinhos em todo pull request e precisam ficar verdes. A pasta `dist/` não vai para o commit.
 - Não copie código de outros projetos. Veja [Licença e código de outros projetos](#licença-e-código-de-outros-projetos).
 - Teste em uma máquina virtual ou em um PC com ponto de restauração criado.
 - Para um ajuste novo, siga o [modelo de ajuste novo](docs/architecture/novo-ajuste.md): reversão e risco declarados.
