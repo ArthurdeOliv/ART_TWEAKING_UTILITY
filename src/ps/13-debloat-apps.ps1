@@ -123,38 +123,3 @@ function Invoke-AppsRemove {
     Write-Ok 'Remocao de apps concluida. Alguns itens so somem do Menu Iniciar apos reiniciar.'
 }
 
-switch ($mode) {
-    'startup' { Show-StartupManager }
-    'backup'  { Invoke-ARTBackup }
-    'restore' { Invoke-ARTRestore }
-    'report'    { Show-Report }
-    'before'    { Save-Before }
-    'after'     { Save-After }
-    'checks'    { Show-Checks }
-    'gpudrivers' { Open-GpuDrivers }
-    'usedpc'    { Show-UsedPc }
-    'net_apply' { Invoke-NetApply }
-    'wifi_apply' { Invoke-WifiApply }
-    'net_dns' { Invoke-DnsTest }
-    'net_revert' { Invoke-NetRevert }
-    'game_apply' { Invoke-GameApply }
-    'igpu_apply' { Invoke-IgpuApply }
-    'igpu_vram' { Invoke-IgpuVram }
-    'igpu_revert' { Invoke-IgpuRevert }
-    'dvr_apply' { Invoke-DvrApply }
-    'dvr_revert' { Invoke-DvrRevert }
-    'game_profile' { Invoke-GameProfile }
-    'game_revert' { Invoke-GameRevert }
-    'svc_apply' { Invoke-SvcApply }
-    'svc_revert' { Invoke-SvcRevert }
-    'gm_on' { Invoke-GameModeOn }
-    'gm_off' { Invoke-GameModeOff }
-    'disk_check' { Invoke-DiskCheck }
-    'disk_ssd' { Invoke-DiskSsdOpt }
-    'disk_temp' { Invoke-DiskTemp }
-    'disk_revert' { Invoke-DiskRevert }
-    'cpu_extra' { Invoke-CpuExtra }
-    'cpu_revert' { Invoke-CpuRevert }
-    'vfx_apply' { Invoke-VfxApply }
-    'apps_remove' { Invoke-AppsRemove }
-}
