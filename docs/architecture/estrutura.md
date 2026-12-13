@@ -5,7 +5,7 @@ src/                  código-fonte (veja src/README.md)
   menus/              Batch, um arquivo por menu
   ps/                 PowerShell embutido
   data/               lista de chaves do backup
-data/                 listas e presets (ainda sem conteúdo; veja data/README.md)
+data/                 preset Recomendado e ids dos ajustes (veja data/README.md)
 templates/            modelos de arquivos gerados, como o autounattend (ainda sem conteúdo)
 tests/
   smoke.ps1           teste de fumaça: monta o .cmd, lista os menus e confere opções, modos e PowerShell embutido
@@ -29,7 +29,8 @@ dist/                 arquivo montado pelo build (não vai para o Git; o usuári
 | Incluir uma chave de registro no backup | `src/data/backup-keys.txt` |
 | Mudar a versão | `Set Version=` em `src/menus/00-cabecalho.cmd` e o `CHANGELOG.md` |
 | Criar um ajuste novo | o modelo em [`novo-ajuste.md`](novo-ajuste.md) |
-| Lista de apps do instalador ou presets (quando existirem) | `data/` |
+| Mudar o que o preset Recomendado lista | `data/presets/recomendado.json` e `data/tweaks/ajustes.json` (junto com o `.cmd`) |
+| Lista de apps do instalador (quando existir) | `data/` |
 | Modelo do autounattend (quando existir) | `templates/` |
 | Testes automáticos | `tests/` (veja [`tests/README.md`](../../tests/README.md)) |
 | Mudar o build ou o lint | `scripts/` |
