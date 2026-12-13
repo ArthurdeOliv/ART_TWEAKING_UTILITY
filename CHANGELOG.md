@@ -3,6 +3,17 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+- **`.github/workflows/labeler.yml`:** aplica os rótulos `bug`, `new-feature`, `refactoring`, `style` e `documentation` ao pull request, conforme a seção "Tipo da mudança" marcada no modelo.
+- **`.github/workflows/stale.yml`:** marca como paradas as issues sem resposta há 60 dias e fecha 14 dias depois. Issues com `bug`, `new-feature`, `help wanted`, `good first issue` ou `accessibility` ficam de fora, e pull requests não são afetados.
+- **Modelo de pull request:** nova seção "Tipo da mudança".
+
+### Alterado
+- **`SECURITY.md`:** movido da raiz para `.github/`. Os links do README, do `CODE_OF_CONDUCT.md` e de `docs/help/` foram ajustados.
+- **Versões com suporte (`SECURITY.md`):** a tabela passa de `0.1.x` para `0.2.x`.
+
 ## [0.2.1] - 2026-12-12
 
 Correções (Explorer e abertura como administrador) e reorganização do PowerShell embutido. Todas as alterações abaixo fazem parte da mesma versão **0.2.1**.
