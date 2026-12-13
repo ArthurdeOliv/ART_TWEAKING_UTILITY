@@ -13,7 +13,7 @@
      sao AVISOS; use -StrictPs para transformar em erro. Funcoes com o mesmo
      nome em dois lugares do bloco sao sempre ERRO.
   4. Roda o PSScriptAnalyzer (se estiver instalado) no bloco PowerShell
-     embutido e nos .ps1 do projeto. Por padrao, os achados sao AVISOS;
+     embutido e nos .ps1 do projeto (scripts\, tests\ e install.ps1). Por padrao, os achados sao AVISOS;
      -StrictAnalyzer transforma achados de severidade Error em erro e
      -Details lista cada achado.
 
@@ -120,7 +120,7 @@ if (Get-Module -ListAvailable -Name PSScriptAnalyzer) {
         [System.IO.File]::WriteAllText($embeddedTmp, $text.Substring($iBegin, $iEnd - $iBegin), (New-Object System.Text.UTF8Encoding($true)))
         $targets.Add([pscustomobject]@{ Label = 'bloco PowerShell embutido'; Path = $embeddedTmp })
     }
-    foreach ($pattern in @('scripts\*.ps1', 'install.ps1')) {
+    foreach ($pattern in @('scripts\*.ps1', 'tests\*.ps1', 'install.ps1')) {
         foreach ($f in @(Get-ChildItem -Path (Join-Path $root $pattern) -File -ErrorAction SilentlyContinue)) {
             $targets.Add([pscustomobject]@{ Label = $f.FullName.Substring($root.Length + 1); Path = $f.FullName })
         }
