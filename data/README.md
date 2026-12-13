@@ -1,6 +1,6 @@
 # data/
 
-Pasta reservada para **listas e configurações**, ou seja, dados e não lógica. Ainda está sem conteúdo; ela existe para deixar o lugar definido antes de as funções chegarem.
+Pasta reservada para **listas e configurações**, ou seja, dados e não lógica. Hoje tem o preset Recomendado e o catálogo de ids dele. Nada daqui é lido pelo `build.ps1` ainda: mudar estes arquivos não muda o `.cmd`.
 
 > Não confunda com `src/data/`. Aquela pasta guarda arquivos que o `build.ps1` já cola dentro do `.cmd` (hoje, `backup-keys.txt`). Esta aqui é para dados novos, que ainda não são lidos pelo build.
 
@@ -9,8 +9,14 @@ Pasta reservada para **listas e configurações**, ou seja, dados e não lógica
 | Arquivo ou pasta | Para quê |
 | --- | --- |
 | `apps.json` | Lista do instalador de apps. Uma entrada por app: nome, categoria, ID do Winget e nome do Chocolatey (deixe vazio o gerenciador em que o app não existe). Acrescentar um app é acrescentar uma linha. |
-| `presets/` | Um arquivo por preset (`recomendado`, `basico`, `rigoroso`, `extremo`), cada um com a lista de ids de ajustes que ele marca. |
-| `tweaks/*.json` | Opcional: a ficha de cada ajuste (id, nome, descrição, risco, build mínimo), conforme o [modelo de ajuste novo](../docs/architecture/novo-ajuste.md). |
+| `presets/` | Um arquivo por preset, com a lista de ids de ajustes que ele marca. Hoje só existe `recomendado.json`; `basico`, `rigoroso` e `extremo` ainda não foram feitos. |
+| `tweaks/ajustes.json` | Um id por opção de menu usada no preset, com nome, menu, opção, label no `.cmd` e a condição (`quando`) de RAM ou GPU. Descrição, risco e build mínimo, do [modelo de ajuste novo](../docs/architecture/novo-ajuste.md), ainda não estão preenchidos. |
+
+## Como ler o preset
+
+- A ordem de `ajustes` é a mesma do perfil no `.cmd` (`:reco_s1` em diante, em `src/menus/01-perfil-e-recomendado.cmd`).
+- Um id com `quando` só vale se o PC atender à condição. `ramGB` é a faixa de RAM (só uma se aplica) e `gpu` é a marca detectada (pode haver mais de uma).
+- Ao mudar o perfil Recomendado no `.cmd`, atualize `recomendado.json` e `ajustes.json` junto.
 
 ## Exemplo de uma entrada de `apps.json`
 
