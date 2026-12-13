@@ -1,5 +1,5 @@
 @echo off
-Set Version=0.2.0
+Set Version=0.2.1
 
 :: Color Codes
 set w=[97m
@@ -26,7 +26,7 @@ chcp 65001 >nul 2>&1
 cls 
 echo.
 echo.
-echo.               %w%ART TWEAKING UTILITY V0.2.0 %B%
+echo.               %w%ART TWEAKING UTILITY V0.2.1 %B%
 echo. %b%╔════════════════════════════════════════════════════╗
 echo. %b%║                                                    ║
 echo. %b%║   %w% Verificando privilegios de administrador... %b%    %b%║
@@ -86,7 +86,7 @@ chcp 65001 >nul 2>&1
 CLS
 echo.
 echo.
-echo.                                                                                                    %W%ART TWEAKING UTILITY VERSION 0.2.0
+echo.                                                                                                    %W%ART TWEAKING UTILITY VERSION 0.2.1
 echo.
 echo.                                          %p%░██╗░░░░░░░██╗            ██████████╗            ██╗░░░░░░░░           ░████████╗░           ░████████╗░           ███╗░░░███╗           ██████████╗
 echo.                                          %p%░██║░░██╗░░██║            ██╔═══════╝            ██║░░░░░░░░           ██╔═════██╗           ██╔═════██╗           ████╗░████║           ██╔═══════╝
@@ -109,7 +109,7 @@ echo.                                                        Digite um NUMERO no
 echo.
 echo.                                                    Voce pode desfazer a maioria das alteracoes com a opcao Reverter de cada menu e com Backup / Restauracao [P] no menu principal.
 echo.
-echo.                                                                      %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.2.0 * Atualizado em 10 de Dezembro de 2026
+echo.                                                                      %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.2.1 * Atualizado em 12 de Dezembro de 2026
 echo.                                          %b%════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════%w%
 echo.
 echo.
