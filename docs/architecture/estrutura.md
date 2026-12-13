@@ -13,7 +13,8 @@ scripts/
   lint.ps1            confere CRLF, BOM, labels, goto, funções duplicadas e o PowerShell embutido
 install.ps1           instalador de uma linha (usa a última release)
 .editorconfig         final de linha e codificação nos editores (CRLF em src/)
-.github/workflows/    lint.yml (PR e main) e release.yml (tags v*)
+.github/workflows/    lint.yml (PR e main), release.yml (tags v*), labeler.yml (rotula PRs) e stale.yml (issues paradas)
+.github/SECURITY.md   política de segurança
 docs/                 documentação: user/ (uso), help/ (problemas), architecture/ (código)
 dist/                 arquivo montado pelo build (não vai para o Git; o usuário recebe o da release)
 ```
