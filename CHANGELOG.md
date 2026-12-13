@@ -3,9 +3,12 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [0.2.1] - 2026-12-12
+
+Correções (Explorer e abertura como administrador) e reorganização do PowerShell embutido. Todas as alterações abaixo fazem parte da mesma versão **0.2.1**.
 
 ### Alterado
+- Título do menu principal (inclusive o banner em ASCII), rodapé, telas de abertura e demais referências atualizados para **0.2.1**, com a data de atualização em 12 de dezembro de 2026.
 - **PowerShell embutido separado por assunto:** o arquivo único de ajustes (mais de mil linhas) virou um arquivo por assunto em `src/ps/` (estado dos ajustes, rede e Wi-Fi, GPU integrada, jogos, serviços e Modo Jogo, disco e CPU). O comportamento não muda.
 - **Efeitos visuais do Debloat:** o comando em Base64 que ficava no menu virou a função `Invoke-VfxApply` em `src/ps/12-efeitos-visuais.ps1`, chamada pelo modo `vfx_apply`. Os ajustes aplicados são os mesmos.
 - **`scripts/build.ps1`:** perdeu as opções `-Check` e `-UpdateRoot`, que só serviam enquanto o `.cmd` ficava versionado na raiz.
