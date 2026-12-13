@@ -196,3 +196,19 @@ function Invoke-GameRevert {
     Write-Ok ('Itens restaurados: ' + $n + '. Reinicie o PC.')
 }
 
+# Ativa as otimizacoes de jogos em janela e desativa o VRR em janela, sem apagar as outras opcoes de graficos:
+# le o valor atual de DirectXUserGlobalSettings, troca so as duas chaves e grava de volta.
+function Set-GfxWindowed {
+    $k = 'HKCU:\SOFTWARE\Microsoft\DirectX\UserGpuPreferences'
+    if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }
+    $v = (Get-ItemProperty -Path $k -ErrorAction SilentlyContinue).DirectXUserGlobalSettings
+    $h = [ordered]@{}
+    foreach ($p in ([string]$v -split ';')) {
+        if ($p -match '^(.+?)=(.*)$') { $h[$Matches[1]] = $Matches[2] }
+    }
+    $h['VRROptimizeEnable'] = '0'
+    $h['SwapEffectUpgradeEnable'] = '1'
+    $s = (($h.Keys | ForEach-Object { $_ + '=' + $h[$_] }) -join ';') + ';'
+    Set-ItemProperty -Path $k -Name DirectXUserGlobalSettings -Value $s -Type String
+}
+
