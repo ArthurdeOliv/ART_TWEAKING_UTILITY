@@ -7,13 +7,14 @@ src/                  código-fonte (veja src/README.md)
   data/               lista de chaves do backup
 data/                 listas e presets (ainda sem conteúdo; veja data/README.md)
 templates/            modelos de arquivos gerados, como o autounattend (ainda sem conteúdo)
-tests/                testes automáticos (ainda sem conteúdo)
+tests/
+  smoke.ps1           teste de fumaça: monta o .cmd, lista os menus e confere opções, modos e PowerShell embutido
 scripts/
   build.ps1           monta dist/ART_TWEAKING_UTILITY.cmd
   lint.ps1            confere CRLF, BOM, labels, goto, funções duplicadas e o PowerShell embutido
 install.ps1           instalador de uma linha (usa a última release)
 .editorconfig         final de linha e codificação nos editores (CRLF em src/)
-.github/workflows/    lint.yml (PR e main), release.yml (tags v*), labeler.yml (rotula PRs) e stale.yml (issues paradas)
+.github/workflows/    lint.yml (PR e main: lint e teste de fumaça), release.yml (tags v*), labeler.yml (rotula PRs) e stale.yml (issues paradas)
 .github/SECURITY.md   política de segurança
 docs/                 documentação: user/ (uso), help/ (problemas), architecture/ (código)
 dist/                 arquivo montado pelo build (não vai para o Git; o usuário recebe o da release)
@@ -30,7 +31,7 @@ dist/                 arquivo montado pelo build (não vai para o Git; o usuári
 | Criar um ajuste novo | o modelo em [`novo-ajuste.md`](novo-ajuste.md) |
 | Lista de apps do instalador ou presets (quando existirem) | `data/` |
 | Modelo do autounattend (quando existir) | `templates/` |
-| Testes automáticos (quando existirem) | `tests/` |
+| Testes automáticos | `tests/` (veja [`tests/README.md`](../../tests/README.md)) |
 | Mudar o build ou o lint | `scripts/` |
 | Mudar final de linha ou codificação no editor | `.editorconfig` (e `.gitattributes` no Git) |
 | Mudar as automações | `.github/workflows/` |
@@ -40,7 +41,7 @@ dist/                 arquivo montado pelo build (não vai para o Git; o usuári
 ## Fluxo de trabalho
 
 1. Edite os arquivos de `src/`.
-2. Rode `.\scripts\lint.ps1`.
+2. Rode `.\scripts\lint.ps1` e `.\tests\smoke.ps1`.
 3. Rode `.\scripts\build.ps1` para gerar `dist/ART_TWEAKING_UTILITY.cmd` e teste esse arquivo.
 4. Faça o commit só dos arquivos de `src/` (e da documentação). O `dist/` está no `.gitignore`.
 
@@ -51,7 +52,7 @@ dist/                 arquivo montado pelo build (não vai para o Git; o usuári
 1. Atualize `Set Version=` e o `CHANGELOG.md`.
 2. Faça o merge na `main`.
 3. Crie e envie a tag: `git tag vX.Y.Z` e `git push --tags`.
-4. O workflow `release.yml` roda o lint, monta o arquivo, confere se a versão do script é a da tag, gera o `SHA256SUMS.txt` e cria a release.
+4. O workflow `release.yml` roda o lint e o teste de fumaça, monta o arquivo, confere se a versão do script é a da tag, gera o `SHA256SUMS.txt` e cria a release.
 
 ## Instalador de uma linha
 
