@@ -59,7 +59,7 @@ dist/                 arquivo montado pelo build (não vai para o Git; o usuári
 
 ## Instalador de uma linha
 
-O `install.ps1` usa a **última release** e exige que ela tenha o arquivo `ART_TWEAKING_UTILITY.cmd`. O hash esperado vem do campo `sha256` que o próprio GitHub mostra no anexo ou, se não houver, do `SHA256SUMS.txt` da release. Por isso ele também funciona com releases anteriores à automação, como a v0.1.4.
+O `install.ps1` usa a **última release** e exige que ela tenha o arquivo `ART_TWEAKING_UTILITY.cmd`. O hash esperado vem do `SHA256SUMS.txt` da release ou, se ela não tiver esse arquivo, do campo `sha256` que o próprio GitHub publica no anexo. Por isso ele também funciona com releases anteriores à automação, como a v0.1.4.
 
 ## Onde fica o arquivo montado
 
