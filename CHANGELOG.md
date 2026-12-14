@@ -5,6 +5,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [0.2.2] - 2026-12-13
+
+### Corrigido
+- Documentação da ordem em que o `install.ps1` busca o hash.
+- O lint passa a validar os arquivos `.json` de `data/`.
+
+### Adicionado
+- `data/apps.json` com a lista inicial de apps.
+
 ### Alterado
 - `src/main.cmd` e `src/lib/` substituem os menus 00 a 02.
 - `ajustes.json` ganhou descrição, risco e build mínimo.
