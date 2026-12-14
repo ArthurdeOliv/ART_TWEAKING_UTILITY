@@ -5,7 +5,9 @@ Edite os arquivos daqui.
 
 | Pasta | Conteúdo | Ordem de montagem |
 | --- | --- | --- |
-| `menus/` | Código em Batch, um arquivo por menu | 1º |
+| `main.cmd` | Cabeçalho, perfil, perfil Recomendado e menu principal | 1º |
+| `lib/` | Sub-rotinas chamadas com `call` (PowerShell, aviso de concluído, Explorer) | 2º |
+| `menus/` | Código em Batch, um arquivo por menu | 3º |
 | `ps/` | Bloco PowerShell embutido (entre `#PS_ART_BEGIN` e `#PS_ART_END`) | 2º |
 | `data/` | Lista `#BKEY` das chaves de registro do backup | 3º |
 
