@@ -283,14 +283,6 @@ function Show-Checks {
     Write-Host ''
 }
 
-function Open-GpuDrivers {
-    $names = (@(Get-CimInstance Win32_VideoController) | ForEach-Object { $_.Name }) -join ' '
-    $opened = $false
-    if ($names -match 'NVIDIA|GeForce|RTX|GTX') { Start-Process 'https://www.nvidia.com/Download/index.aspx'; $opened = $true }
-    if ($names -match 'AMD|Radeon') { Start-Process 'https://www.amd.com/en/support/download/drivers.html'; $opened = $true }
-    if (-not $opened) { Start-Process 'https://www.nvidia.com/Download/index.aspx'; Start-Process 'https://www.amd.com/en/support/download/drivers.html' }
-}
-
 function Show-UsedPc {
     Write-Title 'PC EM USO: o que esta pesando no seu sistema'
     Write-Host '   Top 15 processos por RAM privada (agrupados por nome, memoria compartilhada nao e contada em dobro):' -ForegroundColor Cyan
