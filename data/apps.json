@@ -13,7 +13,7 @@
   {"nome": ".NET SDK", "categoria": ".NET SDKs e Runtimes", "winget": "", "choco": ""},
   {"nome": ".NET Runtime", "categoria": ".NET SDKs e Runtimes", "winget": "", "choco": ""},
   {"nome": ".NET Desktop Runtime", "categoria": ".NET SDKs e Runtimes", "winget": "", "choco": ""},
-  {"nome": ".NET ASP.NET Core Runtime", "categoria": ".NET SDKs e Runtimes", "winget": "", "choco": ""}
+  {"nome": ".NET ASP.NET Core Runtime", "categoria": ".NET SDKs e Runtimes", "winget": "", "choco": ""},
   {"nome": "Steam", "categoria": "Jogos", "winget": "Valve.Steam", "choco": "steam"},
   {"nome": "Discord", "categoria": "Comunicação", "winget": "Discord.Discord", "choco": "discord"},
   {"nome": "Visual Studio Code", "categoria": "Desenvolvimento", "winget": "Microsoft.VisualStudioCode", "choco": "vscode"},
