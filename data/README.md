@@ -1,6 +1,6 @@
 # data/
 
-Pasta reservada para **listas e configurações**, ou seja, dados e não lógica. Hoje tem o preset Recomendado e o catálogo de ids dele. Nada daqui é lido pelo `build.ps1` ainda: mudar estes arquivos não muda o `.cmd`.
+Pasta reservada para **listas e configurações**, ou seja, dados e não lógica. Hoje tem o preset Recomendado, o catálogo de ids dele e a lista de apps. Nada daqui é lido pelo `build.ps1` ainda: mudar estes arquivos não muda o `.cmd`.
 
 > Não confunda com `src/data/`. Aquela pasta guarda arquivos que o `build.ps1` já cola dentro do `.cmd` (hoje, `backup-keys.txt`). Esta aqui é para dados novos, que ainda não são lidos pelo build.
 
@@ -20,7 +20,7 @@ Pasta reservada para **listas e configurações**, ou seja, dados e não lógica
 
 ## Exemplo de uma entrada de `apps.json`
 
-Só para mostrar o formato; o arquivo ainda não existe.
+O arquivo começa com poucos apps; o instalador que vai lê-lo ainda não existe.
 
 ```json
 { "nome": "7-Zip", "categoria": "Compressão", "winget": "7zip.7zip", "choco": "7zip" }
