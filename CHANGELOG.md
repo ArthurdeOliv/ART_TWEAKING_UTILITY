@@ -5,6 +5,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Alterado
+- `src/main.cmd` e `src/lib/` substituem os menus 00 a 02.
+- `ajustes.json` ganhou descrição, risco e build mínimo.
+- Novos `scripts/release.ps1` e `templates/autounattend.xml.tpl`.
+- Removido o modo `gpudrivers`, que nenhum menu chamava.
+
 ### Adicionado
 - **`data/presets/recomendado.json`:** lista dos ids de ajustes que o perfil Recomendado marca, na ordem em que o `.cmd` os aplica. Os presets Básico, Rigoroso e Extremo ainda não existem.
 - **`data/tweaks/ajustes.json`:** nome, menu, opção, label no `.cmd` e condição de RAM ou GPU de cada id do preset. O `build.ps1` ainda não lê os arquivos de `data/`, então o comportamento do utilitário não muda.
