@@ -3,7 +3,7 @@
   Monta dist\ART_TWEAKING_UTILITY.cmd juntando, em ordem, os arquivos de src\.
 
 .DESCRIPTION
-  Ordem: src\menus\*.cmd, depois src\ps\*.ps1, depois src\data\*.txt
+  Ordem: src\main.cmd, src\lib\*.cmd, src\menus\*.cmd, depois src\ps\*.ps1, depois src\data\*.txt
   (cada pasta em ordem alfabetica ordinal, por isso os nomes comecam com NN-).
   A juncao e feita em BYTES, sem recodificar: final de linha CRLF e UTF-8 sem BOM
   chegam ao arquivo final exatamente como estao em src\.
@@ -36,6 +36,8 @@ function Get-Sha256([byte[]]$bytes) {
 }
 
 $parts = @()
+$parts += @(Join-Path $root 'src\main.cmd')
+$parts += @(Get-Parts 'src\lib'   '*.cmd')
 $parts += @(Get-Parts 'src\menus' '*.cmd')
 $parts += @(Get-Parts 'src\ps'    '*.ps1')
 $parts += @(Get-Parts 'src\data'  '*.txt')
