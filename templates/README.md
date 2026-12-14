@@ -1,6 +1,12 @@
 # templates/
 
-Pasta reservada para modelos fixos de arquivos que o utilitário gera. Ainda está sem conteúdo.
+Modelos fixos de arquivos que o utilitário vai gerar. O gerador ainda não existe.
+
+Marcadores do `autounattend.xml.tpl`:
+
+- `{{WINPE_EXTRA}}`: vazio, ou um bloco `<RunSynchronous>` (ex.: pular requisitos).
+- `{{OOBE_OPCOES}}`: vazio, ou um bloco `<OOBE>`.
+- `{{SCRIPT}}`: o PowerShell do primeiro logon, com escape de XML.
 
 ## O que vai ficar aqui
 
