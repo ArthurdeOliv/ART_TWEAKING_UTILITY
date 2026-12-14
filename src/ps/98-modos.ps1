@@ -9,7 +9,6 @@ switch ($mode) {
     'before'    { Save-Before }
     'after'     { Save-After }
     'checks'    { Show-Checks }
-    'gpudrivers' { Open-GpuDrivers }
     'usedpc'    { Show-UsedPc }
     'net_apply' { Invoke-NetApply }
     'wifi_apply' { Invoke-WifiApply }
