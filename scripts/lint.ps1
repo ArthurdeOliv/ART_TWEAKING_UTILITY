@@ -45,6 +45,12 @@ foreach ($f in (Get-ChildItem -LiteralPath (Join-Path $root 'src') -Recurse -Fil
     }
 }
 
+# JSON de data/ precisa ser valido (o build nao le esses arquivos, entao nada mais avisaria).
+foreach ($json in (Get-ChildItem -LiteralPath (Join-Path $root 'data') -Recurse -Filter '*.json' -File)) {
+    try { Get-Content -LiteralPath $json.FullName -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop | Out-Null }
+    catch { $errors.Add("JSON invalido: data\...\$($json.Name): $($_.Exception.Message)") }
+}
+
 # ---- 2. build temporario -----------------------------------------------------
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('art_lint_' + [guid]::NewGuid().ToString('N') + '.cmd')
 try {
