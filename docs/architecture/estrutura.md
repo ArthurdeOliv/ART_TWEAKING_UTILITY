@@ -2,6 +2,8 @@
 
 ```
 src/                  código-fonte (veja src/README.md)
+  main.cmd            cabeçalho, perfil e menu principal
+  lib/                sub-rotinas usadas por vários menus
   menus/              Batch, um arquivo por menu
   ps/                 PowerShell embutido
   data/               lista de chaves do backup
@@ -27,7 +29,7 @@ dist/                 arquivo montado pelo build (não vai para o Git; o usuári
 | Mudar um ajuste de um menu | o arquivo do menu em `src/menus/` |
 | Mudar o relatório, backup, rede, GPU, jogos, disco, CPU, efeitos visuais ou debloat em PowerShell | `src/ps/` (um arquivo por assunto; a lista está em [`src/README.md`](../../src/README.md)) |
 | Incluir uma chave de registro no backup | `src/data/backup-keys.txt` |
-| Mudar a versão | `Set Version=` em `src/menus/00-cabecalho.cmd` e o `CHANGELOG.md` |
+| Mudar a versão | `Set Version=` em `src/main.cmd` e o `CHANGELOG.md` |
 | Criar um ajuste novo | o modelo em [`novo-ajuste.md`](novo-ajuste.md) |
 | Mudar o que o preset Recomendado lista | `data/presets/recomendado.json` e `data/tweaks/ajustes.json` (junto com o `.cmd`) |
 | Lista de apps do instalador (quando existir) | `data/` |
