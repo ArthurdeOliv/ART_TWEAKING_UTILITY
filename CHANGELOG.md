@@ -5,6 +5,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Adicionado
+- **Perfil Escritório:** terceira opção na tela de perfis (`[3]`), para PC de trabalho, estudo e uso leve. Aplica sozinho, sem pausas: Windows (opções 2, 5, 8, 9, 10, 12, 13, 15 e 16), Limpeza (1 e 2), RAM (detecta e aplica a equivalente), USB (1), Energia (3 e 4), Debloat (1, 2, 3, 5, 6, 7, 8 e 10, mais desativar o Modo Jogo), Disco (2, 3, 5, 6 e 4, e o Trim/desfragmentar só se o TRIM for seguro) e Rede (2 e 3). Usa o mesmo mecanismo do Recomendado (`ART_RECO` e `reco_next`), com os passos `:off_s1` a `:off_s33` em `src/main.cmd`.
+- **`disk_trim_safe`:** modo do PowerShell embutido (`Get-DiskTrimSafe`, em `src/ps/10-disco.ps1`) que só lê informações do sistema e diz se o Trim/desfragmentar é seguro: TRIM ativo e pelo menos um SSD/NVMe. Na dúvida, devolve "não seguro".
+- **`data/presets/escritorio.json`** e 13 novos ids em `data/tweaks/ajustes.json` (opções do Windows, Limpeza de Disco, Game DVR, Modo Jogo retomar e Trim condicional).
+- **Documentação:** `docs/user/perfis.md`, `primeiros-passos.md` e `data/README.md` descrevem o perfil Escritório.
+
 ## [0.2.2] - 2026-12-13
 
 ### Corrigido
