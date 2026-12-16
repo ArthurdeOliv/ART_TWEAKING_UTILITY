@@ -9,14 +9,14 @@ Pasta reservada para **listas e configurações**, ou seja, dados e não lógica
 | Arquivo ou pasta | Para quê |
 | --- | --- |
 | `apps.json` | Lista do instalador de apps. Uma entrada por app: nome, categoria, ID do Winget e nome do Chocolatey (deixe vazio o gerenciador em que o app não existe). Acrescentar um app é acrescentar uma linha. |
-| `presets/` | Um arquivo por preset, com a lista de ids de ajustes que ele marca. Hoje só existe `recomendado.json`; `basico`, `rigoroso` e `extremo` ainda não foram feitos. |
+| `presets/` | Um arquivo por preset, com a lista de ids de ajustes que ele marca. Hoje existem `recomendado.json` e `escritorio.json`; `basico`, `rigoroso` e `extremo` ainda não foram feitos. |
 | `tweaks/ajustes.json` | Um id por opção de menu usada no preset, com nome, menu, opção, label no `.cmd` e a condição (`quando`) de RAM ou GPU. Tem também `descricao`, `risco` e `build_minimo`, do [modelo de ajuste novo](../docs/architecture/novo-ajuste.md). |
 
 ## Como ler o preset
 
-- A ordem de `ajustes` é a mesma do perfil no `.cmd` (`:reco_s1` em diante, em `src/main.cmd`).
-- Um id com `quando` só vale se o PC atender à condição. `ramGB` é a faixa de RAM (só uma se aplica) e `gpu` é a marca detectada (pode haver mais de uma).
-- Ao mudar o perfil Recomendado no `.cmd`, atualize `recomendado.json` e `ajustes.json` junto.
+- A ordem de `ajustes` é a mesma do perfil no `.cmd`: `:reco_s1` em diante para o Recomendado e `:off_s1` em diante para o Escritório, ambos em `src/main.cmd`.
+- Um id com `quando` só vale se o PC atender à condição. `ramGB` é a faixa de RAM (só uma se aplica) e `gpu` é a marca detectada (pode haver mais de uma) e `trimSeguro` vale quando o TRIM está ativo e há SSD/NVMe (o `.cmd` decide com o modo `disk_trim_safe`).
+- Ao mudar um perfil no `.cmd`, atualize o JSON dele e o `ajustes.json` junto.
 
 ## Exemplo de uma entrada de `apps.json`
 
