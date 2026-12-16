@@ -208,9 +208,9 @@ echo.                                                   %b%║                  
 echo.                                                   %b%║               %p%[%w%1%p%]%w% Recomendado          %p%[%w%2%p%]%w% Escritorio          %p%[%w%3%p%]%w% Manual                                    %b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-echo.                                                   %b%║   %w%[1] Aplica sozinho os ajustes recomendados de todos os menus (detecta a sua RAM e GPU),                    %b%%b%║
-echo.                                                   %b%║   %w%    sem pausas: Gerais, Mouse/Teclado, Windows, Limpeza, RAM, GPU, CPU, USB, Energia,                      %b%%b%║
-echo.                                                   %b%║   %w%    Debloat, Disco e Rede. Pode levar alguns minutos.                                                      %b%%b%║
+echo.                                                   %b%║   %w%[1] Aplica sozinho os ajustes recomendados de todos os menus, com foco em desempenho para jogos            %b%%b%║
+echo.                                                   %b%║   %w%    (detecta a sua RAM e GPU), sem pausas: Gerais, Mouse/Teclado, Windows, Limpeza, RAM, GPU,              %b%%b%║
+echo.                                                   %b%║   %w%    CPU, USB, Energia, Debloat, Disco e Rede. Pode levar alguns minutos.                                   %b%%b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[2] Aplica sozinho os ajustes de um PC de escritorio (trabalho, estudo e uso leve), sem pausas:            %b%%b%║
 echo.                                                   %b%║   %w%    Windows, Limpeza, RAM (detecta a sua), USB, Energia, Debloat, Disco e Rede. Nao mexe em GPU,           %b%%b%║
@@ -777,4 +777,3 @@ if %WINBUILD% LSS 22000 exit /b
 echo %w% - Ativando otimizacoes de jogos em janela e desativando VRR em janela, sem apagar as outras opcoes de graficos%b%
 call :artps gfx_windowed >nul 2>&1
 exit /b
-
