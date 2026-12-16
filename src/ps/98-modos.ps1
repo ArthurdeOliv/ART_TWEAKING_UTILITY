@@ -29,6 +29,7 @@ switch ($mode) {
     'disk_check' { Invoke-DiskCheck }
     'disk_ssd' { Invoke-DiskSsdOpt }
     'disk_temp' { Invoke-DiskTemp }
+    'disk_trim_safe' { Get-DiskTrimSafe }
     'disk_revert' { Invoke-DiskRevert }
     'cpu_extra' { Invoke-CpuExtra }
     'cpu_revert' { Invoke-CpuRevert }
