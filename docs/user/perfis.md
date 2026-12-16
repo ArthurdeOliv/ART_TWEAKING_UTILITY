@@ -1,6 +1,6 @@
 # Perfis: Recomendado, Escritório e Manual
 
-Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e, em seguida, qual é o perfil do seu PC (**1** Recomendado, **2** Manual, **3** Escritório):
+Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e, em seguida, qual é o perfil do seu PC (**1** Recomendado, **2** Escritório, **3** Manual):
 
 - **Recomendado:** aplica sozinho, em sequência e sem pausas nem perguntas, o conjunto recomendado de ajustes de todos os menus. No fim, pede para reiniciar o PC. O que é aplicado:
   - **1 Otimizações gerais:** opção 1.
