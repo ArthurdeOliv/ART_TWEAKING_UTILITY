@@ -205,7 +205,7 @@ echo.                                                   %p%╚═╝░░░░
 echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 echo.                                                   %b%║                   %w% Qual perfil descreve o seu PC?                                         %b%                   %b%║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║               %p%[%w%1%p%]%w% Recomendado                     %p%[%w%2%p%]%w% Manual                                  %b%               %b%║
+echo.                                                   %b%║               %p%[%w%1%p%]%w% Recomendado          %p%[%w%2%p%]%w% Manual          %p%[%w%3%p%]%w% Escritorio                                    %b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                                   %b%║   %w%[1] Aplica sozinho os ajustes recomendados de todos os menus (detecta a sua RAM e GPU),                    %b%%b%║
@@ -214,12 +214,17 @@ echo.                                                   %b%║   %w%    Debloat,
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[2] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%%b%║
 echo.                                                   %b%║   %w%    Nada e aplicado sem voce pedir.                                                                        %b%%b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%[3] Aplica sozinho os ajustes de um PC de escritorio (trabalho, estudo e uso leve), sem pausas:            %b%%b%║
+echo.                                                   %b%║   %w%    Windows, Limpeza, RAM (detecta a sua), USB, Energia, Debloat, Disco e Rede. Nao mexe em GPU,           %b%%b%║
+echo.                                                   %b%║   %w%    CPU, Mouse/Teclado nem Gerais. A Limpeza de Disco do Windows abre uma janela: feche-a para seguir.     %b%%b%║
 echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 echo. 
 set "input="
 set /p input=:
 if "!input!"=="1" goto pf_reco
 if "!input!"=="2" goto pf_used
+if "!input!"=="3" goto pf_office
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
@@ -247,6 +252,7 @@ goto reco_next
 
 :reco_next
 set /a RECO_STEP+=1
+if /i "!PROFILE!"=="office" goto off_s!RECO_STEP!
 goto reco_s!RECO_STEP!
 
 :reco_s1
@@ -401,6 +407,187 @@ goto menu
 :reco_gm
 cls
 call :artps gm_on
+call :art_done
+goto :11
+
+
+::Perfil Escritorio: mesmo mecanismo do Recomendado (ART_RECO=1 e reco_next), com os passos abaixo.
+:pf_office
+set "PROFILE=office"
+set "ART_RECO=1"
+set "RECO_STEP=0"
+cls
+echo.
+echo.
+echo.
+echo.                                                                  %p%██████╗░██████╗░░█████╗░███████╗██╗██╗░░░░░███████╗
+echo.                                                                  %p%██╔══██╗██╔══██╗██╔══██╗██╔════╝██║██║░░░░░██╔════╝
+echo.                                                                  %p%██████╔╝██████╔╝██║░░██║█████╗░░██║██║░░░░░█████╗░░
+echo.                                                                  %p%██╔═══╝░██╔══██╗██║░░██║██╔══╝░░██║██║░░░░░██╔══╝░░
+echo.                                                                  %p%██║░░░░░██║░░██║╚█████╔╝██║░░░░░██║███████╗███████╗
+echo.                                                                  %p%╚═╝░░░░░╚═╝░░╚═╝░╚════╝░╚═╝░░░░░╚═╝╚══════╝╚══════╝
+echo.
+echo. %w% Perfil: Escritorio    %b%
+echo.
+echo %w% - Aplicando os ajustes de escritorio automaticamente. Nao feche esta janela, pode levar alguns minutos.%b%
+echo.
+goto reco_next
+
+::Windows 2
+:off_s1
+goto w3
+
+::Windows 5
+:off_s2
+goto w1
+
+::Windows 8
+:off_s3
+goto w9
+
+::Windows 9
+:off_s4
+goto w10
+
+::Windows 10
+:off_s5
+goto w11
+
+::Windows 12
+:off_s6
+goto w15
+
+::Windows 13
+:off_s7
+goto w16
+
+::Windows 15
+:off_s8
+goto w18
+
+::Windows 16
+:off_s9
+goto w19
+
+::Limpeza 1
+:off_s10
+goto c1
+
+::Limpeza 2
+:off_s11
+goto c2
+
+::RAM (detecta e aplica a equivalente)
+:off_s12
+goto reco_s6
+
+::USB 1
+:off_s13
+goto usb1
+
+::Energia 3
+:off_s14
+goto p3
+
+::Energia 4
+:off_s15
+goto p5
+
+::Debloat 1
+:off_s16
+goto d2
+
+::Debloat 2
+:off_s17
+goto d4
+
+::Debloat 3
+:off_s18
+goto d5
+
+::Debloat 5
+:off_s19
+goto d7
+
+::Debloat 6
+:off_s20
+goto d9
+
+::Debloat 7
+:off_s21
+goto d10
+
+::Debloat 8
+:off_s22
+goto d11
+
+::Debloat 10
+:off_s23
+goto d13
+
+::Debloat: desativar Modo Jogo (retomar servicos)
+:off_s24
+goto off_gm
+
+::Disco 2
+:off_s25
+goto s2
+
+::Disco 3
+:off_s26
+goto s3
+
+::Disco 5
+:off_s27
+goto s5
+
+::Disco 6
+:off_s28
+goto s6
+
+::Disco 4
+:off_s29
+goto s4
+
+::Disco 1 (Trim/Desfragmentar) se o TRIM for seguro
+:off_s30
+set "OFF_TRIM=0"
+set "ART_OUT=%TEMP%\ART_trim.txt"
+del "%ART_OUT%" >nul 2>&1
+call :artps disk_trim_safe >nul 2>&1
+if exist "%ART_OUT%" set /p OFF_TRIM=<"%ART_OUT%"
+del "%ART_OUT%" >nul 2>&1
+if "!OFF_TRIM!"=="1" goto s1
+echo %w% - TRIM nao confirmado como seguro neste PC, pulando o Trim/Desfragmentar%b%
+goto reco_next
+
+::Rede 2
+:off_s31
+goto net_do2
+
+::Rede 3
+:off_s32
+goto net_do3
+
+:off_s33
+set "ART_RECO="
+cls
+echo.
+echo.
+echo.
+echo %w% - Ajustes do perfil Escritorio aplicados. Reinicie o PC para finalizar.%b%
+echo.
+echo.                                                                                  %b%╔═══════════════════════════════════════════════════════════════╗
+echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
+echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
+pause > nul
+cls
+goto menu
+
+::Debloat, Modo Jogo: desativa (retoma os servicos pausados), sem perguntar
+:off_gm
+cls
+call :artps gm_off
 call :art_done
 goto :11
 
