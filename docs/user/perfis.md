@@ -1,6 +1,6 @@
-# Perfis: Recomendado e Manual
+# Perfis: Recomendado, Escritório e Manual
 
-Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e, em seguida, qual é o perfil do seu PC:
+Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e, em seguida, qual é o perfil do seu PC (**1** Recomendado, **2** Manual, **3** Escritório):
 
 - **Recomendado:** aplica sozinho, em sequência e sem pausas nem perguntas, o conjunto recomendado de ajustes de todos os menus. No fim, pede para reiniciar o PC. O que é aplicado:
   - **1 Otimizações gerais:** opção 1.
@@ -16,4 +16,14 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e
   - **14 Rede:** opções 1 a 3.
   - **6 Gerenciador de inicialização e 13 Corrigir arquivos** não são executados, e o submenu de mitigações de CPU é ignorado.
   - Nas etapas que pediam confirmação (teste de DNS e mover a pasta Temp), o Recomendado confirma sozinho. O DNS só muda se um servidor for mais rápido e sem falhas, e a pasta Temp só muda se houver outra unidade mais rápida com 20 GB livres.
+- **Escritório:** para PC de trabalho, estudo e uso leve. Também aplica sozinho, em sequência e sem pausas nem perguntas, e no fim pede para reiniciar o PC. Não mexe em GPU, CPU, Mouse e teclado nem Otimizações gerais. O que é aplicado, na ordem:
+  - **3 Windows:** opções 2, 5, 8, 9, 10, 12, 13, 15 e 16 (animações, transparência, diagnósticos, apps em segundo plano, experimentos, pop-ups, feed de atividades, reinstalação de apps pré-instalados e experiências compartilhadas).
+  - **4 Limpeza:** opções 1 e 2. A opção 2 abre a **Limpeza de Disco do Windows** e espera você fechar a janela; o perfil só segue depois disso.
+  - **5 RAM:** detecta a memória instalada e aplica o perfil equivalente (4, 8, 12, 16, 24, 32, 48, 64 ou 128 GB).
+  - **9 USB:** opção 1.
+  - **10 Energia:** opções 3 e 4 (não troca o plano de energia).
+  - **11 Debloat:** opções 1, 2, 3, 5, 6, 7, 8 e 10, e depois **desativa o Modo Jogo** (retoma os serviços pesados, se estiverem pausados).
+  - **12 Disco:** opções 2, 3, 5, 6 e 4, nessa ordem, e por último a opção 1 (Trim/desfragmentar), **só se o TRIM for seguro**: TRIM ativo no Windows e pelo menos um SSD/NVMe. A opção 4 vem antes porque ela ativa o TRIM quando está desativado e há SSD.
+  - **14 Rede:** opções 2 e 3.
+  - Os menus **1, 2, 6, 7, 8 e 13** não são executados. Como no Recomendado, o teste de DNS e o mover a pasta Temp confirmam sozinhos.
 - **Manual:** segue direto para o menu principal, para você escolher o que aplicar, categoria por categoria. O relatório do que está pesando no sistema fica na opção 15.
