@@ -205,26 +205,26 @@ echo.                                                   %p%╚═╝░░░░
 echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 echo.                                                   %b%║                   %w% Qual perfil descreve o seu PC?                                         %b%                   %b%║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║               %p%[%w%1%p%]%w% Recomendado          %p%[%w%2%p%]%w% Manual          %p%[%w%3%p%]%w% Escritorio                                    %b%║
+echo.                                                   %b%║               %p%[%w%1%p%]%w% Recomendado          %p%[%w%2%p%]%w% Escritorio          %p%[%w%3%p%]%w% Manual                                    %b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                                   %b%║   %w%[1] Aplica sozinho os ajustes recomendados de todos os menus (detecta a sua RAM e GPU),                    %b%%b%║
 echo.                                                   %b%║   %w%    sem pausas: Gerais, Mouse/Teclado, Windows, Limpeza, RAM, GPU, CPU, USB, Energia,                      %b%%b%║
 echo.                                                   %b%║   %w%    Debloat, Disco e Rede. Pode levar alguns minutos.                                                      %b%%b%║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%[2] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%%b%║
-echo.                                                   %b%║   %w%    Nada e aplicado sem voce pedir.                                                                        %b%%b%║
-echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%[3] Aplica sozinho os ajustes de um PC de escritorio (trabalho, estudo e uso leve), sem pausas:            %b%%b%║
+echo.                                                   %b%║   %w%[2] Aplica sozinho os ajustes de um PC de escritorio (trabalho, estudo e uso leve), sem pausas:            %b%%b%║
 echo.                                                   %b%║   %w%    Windows, Limpeza, RAM (detecta a sua), USB, Energia, Debloat, Disco e Rede. Nao mexe em GPU,           %b%%b%║
 echo.                                                   %b%║   %w%    CPU, Mouse/Teclado nem Gerais. A Limpeza de Disco do Windows abre uma janela: feche-a para seguir.     %b%%b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%[3] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%%b%║
+echo.                                                   %b%║   %w%    Nada e aplicado sem voce pedir.                                                                        %b%%b%║
 echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 echo. 
 set "input="
 set /p input=:
 if "!input!"=="1" goto pf_reco
-if "!input!"=="2" goto pf_used
-if "!input!"=="3" goto pf_office
+if "!input!"=="2" goto pf_office
+if "!input!"=="3" goto pf_used
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
