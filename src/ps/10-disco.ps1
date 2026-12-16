@@ -52,6 +52,20 @@ function Invoke-DiskCheck {
     if ((-not $isIde) -and (-not $isAhci) -and (-not $isNvme) -and (-not $isRaid)) { Write-Host '   Nao foi possivel identificar o modo do controlador.' -ForegroundColor Gray }
 }
 
+# Usado pelo perfil Escritorio, depois da verificacao de TRIM (opcao 4): diz se e seguro rodar o
+# Trim/Desfragmentar (opcao 1). Grava 1 (seguro) ou 0 em $env:ART_OUT.
+# Seguro = TRIM ativo no Windows (DisableDeleteNotify = 0) e pelo menos um SSD/NVMe.
+# So le informacoes do sistema; nao altera nada.
+function Get-DiskTrimSafe {
+    $safe = '0'
+    $map = @(Get-DiskMap)
+    $hasSsd = @($map | Where-Object { $_.Kind -in @('SSD', 'NVMe') }).Count -gt 0
+    $out = (& fsutil behavior query DisableDeleteNotify) | Out-String
+    $m = [regex]::Match($out, '=\s*(\d)')
+    if ($hasSsd -and $m.Success -and ($m.Groups[1].Value -eq '0')) { $safe = '1' }
+    [IO.File]::WriteAllText($env:ART_OUT, $safe, [Text.Encoding]::ASCII)
+}
+
 function Invoke-DiskSsdOpt {
     Write-Title 'DISCO: otimizacoes para SSD'
     $map = @(Get-DiskMap)
