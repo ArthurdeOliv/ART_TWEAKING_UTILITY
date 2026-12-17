@@ -15,7 +15,7 @@ Teste de fumaça: monta o `.cmd` e confere que ele está inteiro, lista os menus
 | --- | --- | --- |
 | 1 | `scripts/build.ps1`, duas vezes seguidas | o build quebra ou os dois arquivos têm SHA256 diferente |
 | 2 | Estrutura do `.cmd` montado | não começa com `@echo off`, tem BOM, LF ou CR soltos, menos de 100 KB, marcadores `#PS_ART_BEGIN`/`#PS_ART_END` fora de 1 de cada, falta `:artps`, `:Menu` ou `:ART_big_done`, ou falta a guarda do argumento `big` (sem ela a janela reabre em loop) |
-| 3 | Versão | `Set Version=` não existe ou não tem a seção `## [versão]` no `CHANGELOG.md` |
+| 3 | Versão | `Set Version=` não existe, não tem a seção `## [versão]` no `CHANGELOG.md`, ou o número desenhado em blocos no banner do menu principal é diferente dele |
 | 4 | Menus | uma opção aparece na tela (`[%w%N%p%]`) e não tem `if ... %input% == N` depois do `set /p`. A opção tratada e não exibida é só aviso |
 | 5 | Modos do PowerShell | um `call :artps <modo>` não tem caso no `switch ($mode)` (o menu chamaria e nada aconteceria). Caso sem chamada é só aviso |
 | 6 | Acentos | letra acentuada em linha de batch que não seja comentário (os menus são sem acentos) |
