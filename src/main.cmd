@@ -213,7 +213,7 @@ echo.                                                   %b%║   %w%    (detecta
 echo.                                                   %b%║   %w%    CPU, USB, Energia, Debloat, Disco e Rede. Pode levar alguns minutos.                                   %b%%b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[2] Aplica sozinho os ajustes de um PC de escritorio (trabalho, estudo e uso leve), sem pausas:            %b%%b%║
-echo.                                                   %b%║   %w%    Windows, Limpeza, RAM (detecta a sua), USB, Energia, Debloat, Disco e Rede. Nao mexe em GPU,           %b%%b%║
+echo.                                                   %b%║   %w%    Windows, Limpeza, RAM (detecta a sua), USB, Energia, Debloat e Disco.       Nao mexe em GPU,           %b%%b%║
 echo.                                                   %b%║   %w%    CPU, Mouse/Teclado nem Gerais. A Limpeza de Disco do Windows abre uma janela: feche-a para seguir.     %b%%b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[3] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%%b%║
@@ -489,68 +489,48 @@ goto usb1
 :off_s14
 goto p3
 
-::Energia 4
-:off_s15
-goto p5
-
 ::Debloat 1
-:off_s16
+:off_s15
 goto d2
 
-::Debloat 2
-:off_s17
-goto d4
-
 ::Debloat 3
-:off_s18
+:off_s16
 goto d5
 
 ::Debloat 5
-:off_s19
+:off_s17
 goto d7
 
 ::Debloat 6
-:off_s20
+:off_s18
 goto d9
 
 ::Debloat 7
-:off_s21
+:off_s19
 goto d10
 
 ::Debloat 8
-:off_s22
+:off_s20
 goto d11
 
 ::Debloat 10
-:off_s23
+:off_s21
 goto d13
 
 ::Debloat: desativar Modo Jogo (retomar servicos)
-:off_s24
+:off_s22
 goto off_gm
 
-::Disco 2
-:off_s25
-goto s2
-
 ::Disco 3
-:off_s26
+:off_s23
 goto s3
 
-::Disco 5
-:off_s27
-goto s5
-
-::Disco 6
-:off_s28
-goto s6
-
 ::Disco 4
-:off_s29
+:off_s24
 goto s4
 
 ::Disco 1 (Trim/Desfragmentar) se o TRIM for seguro
-:off_s30
+:off_s25
 set "OFF_TRIM=0"
 set "ART_OUT=%TEMP%\ART_trim.txt"
 del "%ART_OUT%" >nul 2>&1
@@ -561,15 +541,7 @@ if "!OFF_TRIM!"=="1" goto s1
 echo %w% - TRIM nao confirmado como seguro neste PC, pulando o Trim/Desfragmentar%b%
 goto reco_next
 
-::Rede 2
-:off_s31
-goto net_do2
-
-::Rede 3
-:off_s32
-goto net_do3
-
-:off_s33
+:off_s26
 set "ART_RECO="
 cls
 echo.
