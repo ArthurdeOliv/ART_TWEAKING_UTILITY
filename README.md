@@ -31,7 +31,7 @@ Requisitos: Windows 10 ou 11, permissões de administrador e PowerShell. Veja [P
 Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e, em seguida, qual perfil usar:
 
 - **Recomendado:** aplica sozinho, em sequência e sem pausas nem perguntas, o conjunto recomendado de ajustes de todos os menus.
-- **Escritório:** também aplica sozinho, sem pausas, mas só o que faz sentido num PC de trabalho, estudo e uso leve (Windows, Limpeza, RAM, USB, Energia, Debloat, Disco e Rede).
+- **Escritório:** também aplica sozinho, sem pausas, mas só o que faz sentido num PC de trabalho, estudo e uso leve (Windows, Limpeza, RAM, USB, Energia, Debloat e Disco).
 - **Manual:** segue direto para o menu principal, para você escolher o que aplicar, categoria por categoria.
 
 O que cada perfil executa está em [Perfis](docs/user/perfis.md).
