@@ -26,3 +26,14 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e
   - **12 Disco:** opções 3 e 4, nessa ordem, e por último a opção 1 (Trim/desfragmentar), **só se o TRIM for seguro**: TRIM ativo no Windows e pelo menos um SSD/NVMe. A opção 4 vem antes porque ela ativa o TRIM quando está desativado e há SSD.
   - Os menus **1, 2, 6, 7, 8, 13 e 14** não são executados. Ficam de fora de propósito: remover apps (Teams, Outlook, OneNote, OneDrive), DNS e Wi-Fi, cache de gravação, mover a pasta Temp, desativar a indexação do SSD e desativar a hibernação.
 - **Manual:** segue direto para o menu principal, para você escolher o que aplicar, categoria por categoria. O relatório do que está pesando no sistema fica na opção 15.
+
+## Resumo antes de aplicar e reverter
+
+Ao escolher **Recomendado** ou **Escritório**, o utilitário mostra um resumo do que o perfil faz e três opções:
+
+- **A, Aplicar:** salva um backup (registro, serviços e tarefas agendadas) e aplica o perfil. Se o perfil já tiver um backup, ele continua sendo o ponto de volta.
+- **R, Reverter:** restaura esse backup, desfaz os ajustes que o ART registrou (rede, jogos, serviços, disco, CPU e GPU integrada) e reverte as opções de Debloat que o perfil aplicou. No Recomendado também volta os planos de energia ao padrão.
+- **V, Voltar:** volta à escolha de perfil.
+
+Limites da reversão: apps apagados pelo Debloat não voltam por aqui, e valores de registro que não existiam antes do perfil podem continuar no PC. Para um retorno completo, use também o ponto de restauração do Windows.
+
