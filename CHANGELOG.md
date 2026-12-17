@@ -5,6 +5,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Adicionado
+- **Aviso de PC de empresa:** os resumos dos perfis Recomendado e Escritório detectam se o PC faz parte de um domínio ou de uma conta de trabalho (Entra ID). Nesse caso mostram um aviso e, ao aplicar, perguntam se a TI autorizou (S aplica, N volta).
+- `scripts/banner-versao.ps1` e `scripts/banner-digitos.txt`: desenho dos dígitos do número da versão no banner do menu principal.
+
+### Alterado
+- **Regra de novos ajustes:** `docs/architecture/novo-ajuste.md` agora descreve o que cada perfil aceita. O Recomendado continua com todas as suas opções, inclusive as de risco Avançado que o resumo já mostra; o Escritório só aceita Seguro e Moderado.
+- `scripts/release.ps1` passa a trocar também o número da versão desenhado em blocos no banner do menu principal, e o `tests/smoke.ps1` confere que ele bate com `Set Version=`.
+
+### Corrigido
+- **Perfil Escritório:** escolher o Escritório no resumo rodava o fluxo do Recomendado (e a reversão também), porque o perfil escolhido não era guardado. Agora cada resumo define o perfil antes de aplicar ou reverter.
+
 ## [0.2.3] - 2026-12-16
 
 ### Alterado
