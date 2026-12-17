@@ -222,12 +222,137 @@ echo.                                                   %b%╚══════
 echo. 
 set "input="
 set /p input=:
-if "!input!"=="1" goto pf_reco
-if "!input!"=="2" goto pf_office
+if "!input!"=="1" goto pf_sum_reco
+if "!input!"=="2" goto pf_sum_office
 if "!input!"=="3" goto pf_used
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
+goto profile
+
+::Resumo antes de aplicar: Recomendado e Escritorio, com opcao de reverter
+:pf_sum_reco
+cls
+echo.
+echo.
+echo.
+echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+echo.                                                   %b%║   %w%Perfil Recomendado: resumo antes de aplicar                                                                %b%║
+echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
+echo.                                                   %b%║   %w%Foco: desempenho para jogos. Aplica sozinho, sem pausas, e detecta a sua RAM e a sua GPU.                  %b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%Vai aplicar: Gerais, Mouse/Teclado, Windows, Limpeza, RAM, GPU, CPU, USB, Energia, Debloat, Disco e Rede.  %b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%Atencao: inclui remover apps pre-instalados, plano de energia Desempenho Maximo, desativar a hibernacao,   %b%║
+echo.                                                   %b%║   %w%trocar o DNS e ajustes de Wi-Fi e de rede. Nao e indicado para PC de empresa.                              %b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%Antes de aplicar, o ART salva um backup do registro, dos servicos e das tarefas agendadas.                 %b%║
+echo.                                                   %b%║   %w%Reverter restaura esse backup e desfaz os ajustes que o ART registrou.                                     %b%║
+echo.                                                   %b%║   %w%Apps apagados pelo Debloat nao voltam por aqui.                                                            %b%║
+echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
+echo.                                                   %b%║   %w%[A] Aplicar este perfil agora                                                                              %b%║
+echo.                                                   %b%║   %w%[R] Reverter tudo que este perfil fez                                                                      %b%║
+echo.                                                   %b%║   %w%[V] Voltar e escolher outro perfil                                                                         %b%║
+echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+echo. 
+set "input="
+set /p input=:
+if /i "!input!"=="A" goto pf_go
+if /i "!input!"=="R" goto pf_revert
+if /i "!input!"=="V" cls & goto profile
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto pf_sum_reco
+
+:pf_sum_office
+cls
+echo.
+echo.
+echo.
+echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+echo.                                                   %b%║   %w%Perfil Escritorio: resumo antes de aplicar                                                                 %b%║
+echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
+echo.                                                   %b%║   %w%Foco: PC de trabalho, estudo e uso leve. Aplica sozinho, sem pausas.                                       %b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%Vai aplicar: Windows, Limpeza, RAM, USB, Energia, Debloat e Disco. A Limpeza de Disco do Windows abre      %b%║
+echo.                                                   %b%║   %w%uma janela: feche-a para o perfil seguir.                                                                  %b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%Nao mexe em: GPU, CPU, Mouse/Teclado, Gerais, DNS, Wi-Fi, hibernacao, cache de gravacao nem na lista       %b%║
+echo.                                                   %b%║   %w%de apps instalados (Teams, Outlook, OneNote e OneDrive continuam).                                         %b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%Antes de aplicar, o ART salva um backup do registro, dos servicos e das tarefas agendadas.                 %b%║
+echo.                                                   %b%║   %w%Reverter restaura esse backup e desfaz os ajustes que o ART registrou.                                     %b%║
+echo.                                                   %b%║   %w%Apps apagados pelo Debloat nao voltam por aqui.                                                            %b%║
+echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
+echo.                                                   %b%║   %w%[A] Aplicar este perfil agora                                                                              %b%║
+echo.                                                   %b%║   %w%[R] Reverter tudo que este perfil fez                                                                      %b%║
+echo.                                                   %b%║   %w%[V] Voltar e escolher outro perfil                                                                         %b%║
+echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+echo. 
+set "input="
+set /p input=:
+if /i "!input!"=="A" goto pf_go
+if /i "!input!"=="R" goto pf_revert
+if /i "!input!"=="V" cls & goto profile
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto pf_sum_office
+
+:pf_go
+cls
+echo %w% - Salvando um backup antes de aplicar o perfil%b%
+call :artps perfil_backup
+if "!ART_PERFIL!"=="office" goto pf_office
+goto pf_reco
+
+:pf_revert
+cls
+set "ART_OUT=%TEMP%\ART_perfil.txt"
+del "%ART_OUT%" >nul 2>&1
+call :artps perfil_revert
+set "PF_OK="
+if exist "%ART_OUT%" set /p PF_OK=<"%ART_OUT%"
+del "%ART_OUT%" >nul 2>&1
+if "!PF_OK!"=="1" goto pf_rev_run
+echo.
+pause > nul
+cls
+goto profile
+
+:pf_rev_run
+echo %w% - Desfazendo os ajustes do Debloat e da Energia%b%
+if "!ART_PERFIL!"=="office" goto pf_rev_office
+call :rvd_tasks
+call :rvd_apps
+call :rvd_office
+call :rvd_print
+call :rvd_cortana
+call :rvd_autolog
+call :rvd_exp
+call :rvd_svc
+call :rvd_gm
+powercfg -restoredefaultschemes >nul 2>&1
+goto pf_rev_end
+
+:pf_rev_office
+call :rvd_tasks
+call :rvd_office
+call :rvd_cortana
+call :rvd_autolog
+call :rvd_exp
+call :rvd_svc
+call :rvd_dvr
+call :rvd_gm
+
+:pf_rev_end
+call :art_done
+cls
+echo.
+echo %w% - Perfil revertido. Reinicie o PC para finalizar.%b%
+echo.
+timeout 3 >nul
 goto profile
 
 :pf_reco
