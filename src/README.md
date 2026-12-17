@@ -43,6 +43,7 @@ Cada arquivo cobre um assunto. As funções são chamadas pelo `switch ($mode)` 
 | `15-energia.ps1` | Plano de energia Ultimate Performance |
 | `16-deteccao-de-gpu.ps1` | Detecção de GPU do perfil Recomendado |
 | `17-janela-e-avisos.ps1` | Fonte e janela do console, pergunta de reinício ao sair |
+| `18-perfis.ps1` | Backup antes de aplicar um perfil e reversão (`perfil_backup`, `perfil_revert`) |
 | `98-modos.ps1` | O `switch ($mode)`: liga cada modo à sua função |
 | `99-fim.ps1` | Fechamento do bloco (`#PS_ART_END`) |
 
