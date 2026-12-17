@@ -25,9 +25,7 @@
     "ram-128gb",
     "usb-ajustes",
     "energia-telemetria",
-    "energia-hibernacao",
     "debloat-telemetria",
-    "debloat-apps-remover",
     "debloat-office-telemetria",
     "debloat-cortana",
     "debloat-autologgers",
@@ -35,13 +33,8 @@
     "debloat-servicos-otimizar",
     "debloat-game-dvr",
     "debloat-modo-jogo-retomar",
-    "disco-cache-gravacao",
     "disco-economia-energia",
-    "disco-ssd-otimizar",
-    "disco-mover-temp",
     "disco-verificar-trim",
-    "disco-trim-seguro",
-    "rede-dns",
-    "rede-wifi"
+    "disco-trim-seguro"
   ]
 }
