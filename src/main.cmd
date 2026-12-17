@@ -232,12 +232,18 @@ goto profile
 
 ::Resumo antes de aplicar: Recomendado e Escritorio, com opcao de reverter
 :pf_sum_reco
+set "ART_PERFIL=reco"
+if not defined PF_DOM call :pf_dom_check
 cls
 echo.
 echo.
 echo.
 echo.                                                             %p%██████╗░███████╗░█████╗░░█████╗░███╗░░░███╗███████╗███╗░░██╗██████╗░░█████╗░██████╗░░█████╗░
 echo.                                                             %p%██╔══██╗██╔════╝██╔══██╗██╔══██╗████╗░████║██╔════╝████╗░██║██╔══██╗██╔══██╗██╔══██╗██╔══██╗
+if "!PF_DOM!"=="1" echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
+if "!PF_DOM!"=="1" echo.                                                   %b%║   %w%[AVISO] Este PC parece fazer parte de uma empresa, com dominio ou conta de trabalho.%b%                       ║
+if "!PF_DOM!"=="1" echo.                                                   %b%║   %w%    As politicas da empresa podem desfazer estes ajustes ou ir contra as regras da TI.%b%                     ║
+if "!PF_DOM!"=="1" echo.                                                   %b%║   %w%    Ao escolher [1], o ART pergunta se a TI autorizou antes de aplicar.%b%                                    ║
 echo.                                                             %p%██████╔╝█████╗░░██║░░╚═╝██║░░██║██╔████╔██║█████╗░░██╔██╗██║██║░░██║███████║██║░░██║██║░░██║
 echo.                                                             %p%██╔══██╗██╔══╝░░██║░░██╗██║░░██║██║╚██╔╝██║██╔══╝░░██║╚████║██║░░██║██╔══██║██║░░██║██║░░██║
 echo.                                                             %p%██║░░██║███████╗╚█████╔╝╚█████╔╝██║░╚═╝░██║███████╗██║░╚███║██████╔╝██║░░██║██████╔╝╚█████╔╝
@@ -262,7 +268,7 @@ echo.                                                   %b%╚══════
 echo. 
 set "input="
 set /p input=:
-if /i "!input!"=="1" goto pf_go
+if /i "!input!"=="1" goto pf_confirm
 if /i "!input!"=="R" goto pf_revert
 if /i "!input!"=="M" cls & goto profile
 cls
@@ -271,11 +277,17 @@ timeout 1 >nul
 goto pf_sum_reco
 
 :pf_sum_office
+set "ART_PERFIL=office"
+if not defined PF_DOM call :pf_dom_check
 cls
 echo.
 echo.
 echo.
 echo.                                                                       %p%███████╗░██████╗░█████╗░██████╗░██╗████████╗░█████╗░██████╗░██╗░█████╗░
+if "!PF_DOM!"=="1" echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
+if "!PF_DOM!"=="1" echo.                                                   %b%║   %w%[AVISO] Este PC parece fazer parte de uma empresa, com dominio ou conta de trabalho.%b%                       ║
+if "!PF_DOM!"=="1" echo.                                                   %b%║   %w%    As politicas da empresa podem desfazer estes ajustes ou ir contra as regras da TI.%b%                     ║
+if "!PF_DOM!"=="1" echo.                                                   %b%║   %w%    Ao escolher [1], o ART pergunta se a TI autorizou antes de aplicar.%b%                                    ║
 echo.                                                                       %p%██╔════╝██╔════╝██╔══██╗██╔══██╗██║╚══██╔══╝██╔══██╗██╔══██╗██║██╔══██╗
 echo.                                                                       %p%█████╗░░╚█████╗░██║░░╚═╝██████╔╝██║░░░██║░░░██║░░██║██████╔╝██║██║░░██║
 echo.                                                                       %p%██╔══╝░░░╚═══██╗██║░░██╗██╔══██╗██║░░░██║░░░██║░░██║██╔══██╗██║██║░░██║
@@ -301,13 +313,39 @@ echo.                                                   %b%╚══════
 echo. 
 set "input="
 set /p input=:
-if /i "!input!"=="1" goto pf_go
+if /i "!input!"=="1" goto pf_confirm
 if /i "!input!"=="R" goto pf_revert
 if /i "!input!"=="M" cls & goto profile
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
 goto pf_sum_office
+
+:pf_dom_check
+set "PF_DOM=0"
+set "ART_OUT=%TEMP%\ART_dominio.txt"
+del "%ART_OUT%" >nul 2>&1
+call :artps domain_check >nul 2>&1
+if exist "%ART_OUT%" set /p PF_DOM=<"%ART_OUT%"
+del "%ART_OUT%" >nul 2>&1
+exit /b
+
+::Se o PC for de empresa (dominio ou conta de trabalho), pede o aval da TI antes de aplicar o perfil
+:pf_confirm
+if not "!PF_DOM!"=="1" goto pf_go
+cls
+echo.
+echo.
+echo %w% - Este PC parece fazer parte de uma empresa, com dominio ou conta de trabalho.%b%
+echo %w%   As politicas da empresa podem desfazer estes ajustes ou ir contra as regras da TI.%b%
+echo.
+choice /c:"SN" /n /m "   A TI autorizou? [S] Sim, aplicar  [N] Nao, voltar "
+if !errorlevel! equ 2 goto pf_confirm_back
+goto pf_go
+
+:pf_confirm_back
+if "!ART_PERFIL!"=="office" goto pf_sum_office
+goto pf_sum_reco
 
 :pf_go
 cls
