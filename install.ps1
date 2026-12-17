@@ -4,7 +4,7 @@
 #
 # Baixa a ultima release publicada e confere o SHA256.
 # Para instalar uma versao especifica, defina ART_VERSION antes:
-#   $env:ART_VERSION = '0.2.3'; irm https://raw.githubusercontent.com/ArthurdeOliv/ART_TWEAKING_UTILITY/main/install.ps1 | iex
+#   $env:ART_VERSION = '0.2.4'; irm https://raw.githubusercontent.com/ArthurdeOliv/ART_TWEAKING_UTILITY/main/install.ps1 | iex
 #
 # Os arquivos vem direto dos links da release (github.com/.../releases/latest/download/...),
 # que nao usam a API do GitHub e por isso nao sofrem o limite de requisicoes por IP.
@@ -37,7 +37,7 @@ function Get-RemoteText([string]$url) {
 try {
     if ($env:ART_VERSION) {
         $wanted = $env:ART_VERSION.Trim()
-        if ($wanted -notmatch '^v?\d+\.\d+\.\d+$') { throw "ART_VERSION invalida: '$wanted'. Use o formato 0.2.3 ou v0.2.1." }
+        if ($wanted -notmatch '^v?\d+\.\d+\.\d+$') { throw "ART_VERSION invalida: '$wanted'. Use o formato 0.2.4 ou v0.2.3." }
         if (-not $wanted.StartsWith('v')) { $wanted = "v$wanted" }
         $base = "https://github.com/$repo/releases/download/$wanted"
     }
