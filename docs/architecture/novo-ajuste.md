@@ -17,7 +17,7 @@ Preencha antes de programar (na issue de sugestão ou na descrição do pull req
 | **Aplicar** | O comando ou a chave exata. |
 | **Reverter** | Como voltar ao estado original. Se não tem volta, escreva "sem reversão" e o aviso que aparece antes. |
 | **Reinicia?** | Precisa reiniciar o PC, o Explorer ou nada. |
-| **Perfil** | Entra no **Recomendado** ou só no **Manual**. |
+| **Perfil** | Entra no **Recomendado**, no **Escritório** ou só no **Manual**. |
 
 ## 2. Regras
 
@@ -25,7 +25,11 @@ Preencha antes de programar (na issue de sugestão ou na descrição do pull req
 - **Registro pelo PowerShell:** use `Set-RegVal` (em `src/ps/05-estado-dos-ajustes.ps1`). Ela grava o valor original em `%USERPROFILE%\ART_Backups\ART_Tweaks_State.json` uma única vez, então aplicar de novo não apaga o original. A reversão chama `Restore-ArtState` com o nome do grupo do ajuste.
 - **Ajustes em Batch:** a reversão vai no menu Reverter (`src/menus/08-reverter.cmd`) ou na opção Reverter do próprio menu.
 - **Versão do Windows:** compare com `%WINBUILD%` (definido em `src/main.cmd`) e não mostre nem aplique o ajuste onde ele não existe.
-- **Perfil Recomendado:** só ajustes Seguros ou Moderados, que funcionem sem perguntas e sem quebrar recursos. Ajustes Avançados ficam só no Manual.
+- **Perfis Recomendado e Escritório:** aplicam sozinhos, sem perguntas, e mostram um resumo antes de aplicar. Qual risco cada um aceita:
+  - **Recomendado** (PC pessoal e de jogos): aceita Seguro e Moderado e também os ajustes Avançados que **já constam no resumo do perfil** (hoje: remover apps pré-instalados, plano Desempenho Máximo, desativar a hibernação, trocar o DNS e ajustes de Wi-Fi e de rede), desde que tenham reversão. Um ajuste Avançado novo só entra no Recomendado se o texto do resumo passar a avisar dele.
+  - **Escritório** (PC de trabalho): só Seguro ou Moderado. Nunca remove apps, mexe em impressão, DNS, Wi-Fi, hibernação, cache de gravação ou indexação do SSD.
+  - Os dois avisam e pedem o aval da TI quando o PC faz parte de um domínio ou de uma conta de trabalho.
+  - Ajustes Avançados que não se encaixam nisso ficam só no **Manual**.
 - **Textos de menu sem acentos**, e arquivos de `src/` em CRLF e UTF-8 sem BOM (o `.editorconfig` já configura o editor).
 - **Não copie código de outros projetos.** Escreva o seu a partir da documentação da Microsoft e de testes.
 
