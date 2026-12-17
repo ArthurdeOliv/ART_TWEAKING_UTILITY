@@ -5,6 +5,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Alterado
+- **Perfil Escritório:** saíram do perfil Debloat 2 (remover apps), Energia 4 (hibernação), Disco 2, 5 e 6 (cache de gravação, indexação do SSD e mover a pasta Temp) e Rede 2 e 3 (DNS e Wi-Fi). Eles removem apps de trabalho, desativam a busca, mudam a rede da empresa ou arriscam dados. Os passos agora vão de `:off_s1` a `:off_s26`, e `data/presets/escritorio.json` foi atualizado.
+
 ### Adicionado
 - **Perfil Escritório:** segunda opção na tela de perfis (`[2]`; o Manual passa a ser o `[3]`), para PC de trabalho, estudo e uso leve. Aplica sozinho, sem pausas: Windows (opções 2, 5, 8, 9, 10, 12, 13, 15 e 16), Limpeza (1 e 2), RAM (detecta e aplica a equivalente), USB (1), Energia (3 e 4), Debloat (1, 2, 3, 5, 6, 7, 8 e 10, mais desativar o Modo Jogo), Disco (2, 3, 5, 6 e 4, e o Trim/desfragmentar só se o TRIM for seguro) e Rede (2 e 3). Usa o mesmo mecanismo do Recomendado (`ART_RECO` e `reco_next`), com os passos `:off_s1` a `:off_s33` em `src/main.cmd`.
 - **`disk_trim_safe`:** modo do PowerShell embutido (`Get-DiskTrimSafe`, em `src/ps/10-disco.ps1`) que só lê informações do sistema e diz se o Trim/desfragmentar é seguro: TRIM ativo e pelo menos um SSD/NVMe. Na dúvida, devolve "não seguro".
