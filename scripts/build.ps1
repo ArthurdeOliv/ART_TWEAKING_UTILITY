@@ -46,6 +46,7 @@ $ms = New-Object System.IO.MemoryStream
 foreach ($p in $parts) {
     $b = [System.IO.File]::ReadAllBytes($p)
     $ms.Write($b, 0, $b.Length)
+    # Cada peca precisa terminar em quebra de linha; senao o primeiro label da peca seguinte gruda na ultima linha.
     if (($b.Length -gt 0) -and ($b[$b.Length - 1] -ne 10) -and ($p -notlike '*.txt')) { $ms.Write([byte[]](13, 10), 0, 2) }
 }
 $bytes = $ms.ToArray()
