@@ -35,5 +35,7 @@ Ao escolher **Recomendado** ou **Escritório**, o utilitário mostra um resumo d
 - **R, Reverter:** restaura esse backup, desfaz os ajustes que o ART registrou (rede, jogos, serviços, disco, CPU e GPU integrada) e reverte as opções de Debloat que o perfil aplicou. No Recomendado também volta os planos de energia ao padrão.
 - **M, Voltar:** volta à escolha de perfil.
 
+**PC de empresa:** se o PC fizer parte de um domínio ou de uma conta de trabalho (Entra ID/Azure AD), o resumo mostra um aviso e, ao escolher **1**, o utilitário pergunta se a TI autorizou (**S** aplica, **N** volta ao resumo). As políticas da empresa podem desfazer os ajustes ou ir contra as regras da TI. Reverter não pergunta. O aviso não aparece em PC gerenciado de outra forma, como só por Intune sem ingresso na conta.
+
 Limites da reversão: apps apagados pelo Debloat não voltam por aqui, e valores de registro que não existiam antes do perfil podem continuar no PC. Para um retorno completo, use também o ponto de restauração do Windows.
 
