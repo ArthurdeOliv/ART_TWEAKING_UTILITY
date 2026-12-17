@@ -41,3 +41,18 @@ function Invoke-PerfilRevert {
     Set-Content -LiteralPath $env:ART_OUT -Value '1' -Encoding ASCII
 }
 
+
+# Escreve 1 em $env:ART_OUT se o PC faz parte de um dominio ou de uma conta de trabalho (Entra ID), senao 0.
+function Get-PcDomain {
+    $r = '0'
+    try {
+        if ((Get-CimInstance Win32_ComputerSystem).PartOfDomain) { $r = '1' }
+    } catch { $r = '0' }
+    if ($r -eq '0') {
+        try {
+            $ds = (& (Join-Path $env:SystemRoot 'System32\dsregcmd.exe') /status 2>$null | Out-String)
+            if ($ds -match 'AzureAdJoined\s*:\s*YES') { $r = '1' }
+        } catch { $r = '0' }
+    }
+    [IO.File]::WriteAllText($env:ART_OUT, $r, [Text.Encoding]::ASCII)
+}
