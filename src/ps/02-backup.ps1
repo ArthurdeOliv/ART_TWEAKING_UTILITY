@@ -19,6 +19,7 @@ function Invoke-ARTBackup {
     Get-CimInstance Win32_Service | Select-Object Name, StartMode | Export-Csv -LiteralPath (Join-Path $dir 'services.csv') -NoTypeInformation
     Write-Host '   Salvando o estado das tarefas agendadas...' -ForegroundColor Cyan
     Get-ScheduledTask | Select-Object TaskPath, TaskName, State | Export-Csv -LiteralPath (Join-Path $dir 'tasks.csv') -NoTypeInformation
+    $global:ArtLastBackup = $dir
     Write-Host ''
     Write-Host ('   Backup salvo em: ' + $dir) -ForegroundColor Green
     Write-Host ('   Chaves de registro salvas: {0} de {1} (chaves que nao existem neste PC sao ignoradas)' -f $saved, $keys.Count) -ForegroundColor Green
