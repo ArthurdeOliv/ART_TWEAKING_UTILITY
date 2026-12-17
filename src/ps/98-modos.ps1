@@ -33,6 +33,8 @@ switch ($mode) {
     'disk_revert' { Invoke-DiskRevert }
     'cpu_extra' { Invoke-CpuExtra }
     'cpu_revert' { Invoke-CpuRevert }
+    'perfil_backup' { Invoke-PerfilBackup }
+    'perfil_revert' { Invoke-PerfilRevert }
     'vfx_apply' { Invoke-VfxApply }
     'apps_remove' { Invoke-AppsRemove }
     'console_big' { Set-ConsoleWindow }
