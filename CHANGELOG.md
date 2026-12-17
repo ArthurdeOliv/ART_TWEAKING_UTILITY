@@ -5,6 +5,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [0.2.4] - 2026-12-17
+
 ### Adicionado
 - **Aviso de PC de empresa:** os resumos dos perfis Recomendado e Escritório detectam se o PC faz parte de um domínio ou de uma conta de trabalho (Entra ID). Nesse caso mostram um aviso e, ao aplicar, perguntam se a TI autorizou (S aplica, N volta).
 - `scripts/banner-versao.ps1` e `scripts/banner-digitos.txt`: desenho dos dígitos do número da versão no banner do menu principal.
