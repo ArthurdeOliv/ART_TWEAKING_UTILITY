@@ -5,7 +5,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [0.2.3] - 2026-12-16
+
 ### Alterado
+- **Resumo dos perfis:** o banner em ASCII agora mostra **RECOMENDADO** e **ESCRITORIO** (antes os dois mostravam o mesmo título). Título do menu principal (inclusive o banner em ASCII), rodapé, telas de abertura e demais referências atualizados para **0.2.3**, com a data de atualização em 16 de dezembro de 2026.
 - **Perfil Escritório:** saíram do perfil Debloat 2 (remover apps), Energia 4 (hibernação), Disco 2, 5 e 6 (cache de gravação, indexação do SSD e mover a pasta Temp) e Rede 2 e 3 (DNS e Wi-Fi). Eles removem apps de trabalho, desativam a busca, mudam a rede da empresa ou arriscam dados. Os passos agora vão de `:off_s1` a `:off_s26`, e `data/presets/escritorio.json` foi atualizado.
 
 ### Adicionado
