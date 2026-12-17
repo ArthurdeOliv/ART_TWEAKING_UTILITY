@@ -3,7 +3,7 @@
   Prepara uma release: opcionalmente troca a versao, roda lint e smoke, monta o .cmd e gera o SHA256SUMS.txt.
   Nao faz commit, tag nem push.
 .EXAMPLE
-  .\scripts\release.ps1 -Version 0.2.2
+  .\scripts\release.ps1 -Version 0.2.3
 #>
 [CmdletBinding()]
 param([ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version)
