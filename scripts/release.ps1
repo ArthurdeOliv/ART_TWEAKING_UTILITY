@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-  Prepara uma release: opcionalmente troca a versao, roda lint e smoke, monta o .cmd e gera o SHA256SUMS.txt.
+  Prepara uma release: opcionalmente troca a versao (inclusive o numero desenhado em blocos no banner
+  do menu principal), roda lint e smoke, monta o .cmd e gera o SHA256SUMS.txt.
   Nao faz commit, tag nem push.
 .EXAMPLE
   .\scripts\release.ps1 -Version 0.2.3
@@ -12,10 +13,21 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $main = Join-Path $root 'src\main.cmd'
+. (Join-Path $PSScriptRoot 'banner-versao.ps1')
 $old = [regex]::Match([IO.File]::ReadAllText($main), '(?m)^Set Version=(\d+\.\d+\.\d+)').Groups[1].Value
 if (-not $old) { throw 'Nao achei "Set Version=" em src\main.cmd.' }
 
 if ($Version -and $Version -ne $old) {
+    # Antes de mexer em qualquer arquivo: o banner precisa mostrar a versao atual e saber desenhar a nova.
+    $digits = Get-BannerDigits $root
+    $bannerLines = [IO.File]::ReadAllText($main) -split "`r`n"
+    $bad = Test-BannerVersion $bannerLines $old $digits
+    if ($bad) { throw $bad }
+    if (-not (Split-BannerVersion $Version)) { throw "A versao '$Version' nao cabe no banner do menu principal (um digito em cada parte). Redesenhe o banner a mao." }
+    foreach ($d in (Split-BannerVersion $Version)) {
+        if (-not $digits[$d]) { throw "Falta o desenho do digito $d em scripts\banner-digitos.txt." }
+    }
+
     $log = Join-Path $root 'CHANGELOG.md'
     $text = [IO.File]::ReadAllText($log)
     $head = [regex]'## \[N.o lan.ado\]'
@@ -32,6 +44,11 @@ if ($Version -and $Version -ne $old) {
         $c = [regex]::Replace($c, 'Atualizado em \d{1,2} de \w+ de \d{4}', "Atualizado em $date")
         [IO.File]::WriteAllText($file, $c, $utf8)
     }
+
+    # Numero da versao desenhado em blocos no banner do menu principal
+    $lines = [IO.File]::ReadAllText($main) -split "`r`n"
+    $lines = Set-BannerVersion $lines $old $Version $digits
+    [IO.File]::WriteAllText($main, ($lines -join "`r`n"), $utf8)
 }
 
 foreach ($step in 'scripts\lint.ps1', 'tests\smoke.ps1', 'scripts\build.ps1') {
