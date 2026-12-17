@@ -7,7 +7,7 @@ body:
     attributes:
       label: Versão do utilitário
       description: Aparece no título do menu principal.
-      placeholder: "0.2.3"
+      placeholder: "0.2.4"
     validations:
       required: true
   - type: dropdown
