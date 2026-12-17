@@ -13,7 +13,8 @@
    2. Arquivo montado: comeca com "@echo off", sem BOM, so CRLF, tamanho minimo,
       #PS_ART_BEGIN e #PS_ART_END uma vez cada, labels de entrada (:artps, :Menu,
       :ART_big_done) e a guarda "big" que evita a janela abrir em loop.
-   3. "Set Version=" existe e tem uma secao [versao] no CHANGELOG.md.
+   3. "Set Version=" existe e tem uma secao [versao] no CHANGELOG.md, e o numero
+      da versao desenhado em blocos no banner do menu principal bate com ele.
    4. Lista os menus (label, linha, opcoes). Toda opcao mostrada na tela
       ("[%w%N%p%]") precisa ter um "if ... %input% == N" logo depois do "set /p".
       Opcao tratada que nao aparece na tela vira AVISO.
@@ -37,6 +38,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+. (Join-Path (Join-Path $root 'scripts') 'banner-versao.ps1')
 $errors = New-Object System.Collections.Generic.List[string]
 $warnings = New-Object System.Collections.Generic.List[string]
 
@@ -139,6 +141,10 @@ try {
                     $errors.Add("A versao do script ($version) nao tem uma secao '## [$version]' no CHANGELOG.md.")
                 }
             }
+
+            # Numero da versao desenhado em blocos no banner do menu principal
+            $bannerErr = Test-BannerVersion ($text -split "`r`n") $version (Get-BannerDigits $root)
+            if ($bannerErr) { $errors.Add($bannerErr) }
         }
 
         if ($valid) {
