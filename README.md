@@ -6,7 +6,7 @@
 
 Utilitário desenvolvido em Batch e PowerShell que reúne ferramentas de otimização, manutenção e diagnóstico do Windows em um único lugar. Permite aplicar ajustes no sistema, gerenciar configurações de hardware e software, fazer limpezas, criar backups e medir o efeito das alterações no desempenho do computador.
 
-> **Versão atual: 0.2.3.** Consulte o [CHANGELOG](CHANGELOG.md) para ver o que mudou em cada versão.
+> **Versão atual: 0.2.4.** Consulte o [CHANGELOG](CHANGELOG.md) para ver o que mudou em cada versão.
 
 ## Como utilizar
 
@@ -19,7 +19,7 @@ irm https://raw.githubusercontent.com/ArthurdeOliv/ART_TWEAKING_UTILITY/main/ins
 O comando baixa a última versão publicada, confere o SHA256 e abre o utilitário. Se o hash não bater, o arquivo é descartado. Ele executa o [`install.ps1`](install.ps1) deste repositório, que você pode ler antes. Para instalar uma versão específica, defina `ART_VERSION` na mesma janela antes do comando:
 
 ```powershell
-$env:ART_VERSION = '0.2.3'
+$env:ART_VERSION = '0.2.4'
 ```
 
 **Download manual.** Baixe o `ART_TWEAKING_UTILITY.cmd` na [última release](https://github.com/ArthurdeOliv/ART_TWEAKING_UTILITY/releases/latest), confira o hash (`Get-FileHash .\ART_TWEAKING_UTILITY.cmd -Algorithm SHA256`) com o `sha256` mostrado na release e execute o arquivo como administrador.
