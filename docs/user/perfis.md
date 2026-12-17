@@ -21,9 +21,8 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e
   - **4 Limpeza:** opções 1 e 2. A opção 2 abre a **Limpeza de Disco do Windows** e espera você fechar a janela; o perfil só segue depois disso.
   - **5 RAM:** detecta a memória instalada e aplica o perfil equivalente (4, 8, 12, 16, 24, 32, 48, 64 ou 128 GB).
   - **9 USB:** opção 1.
-  - **10 Energia:** opções 3 e 4 (não troca o plano de energia).
-  - **11 Debloat:** opções 1, 2, 3, 5, 6, 7, 8 e 10, e depois **desativa o Modo Jogo** (retoma os serviços pesados, se estiverem pausados).
-  - **12 Disco:** opções 2, 3, 5, 6 e 4, nessa ordem, e por último a opção 1 (Trim/desfragmentar), **só se o TRIM for seguro**: TRIM ativo no Windows e pelo menos um SSD/NVMe. A opção 4 vem antes porque ela ativa o TRIM quando está desativado e há SSD.
-  - **14 Rede:** opções 2 e 3.
-  - Os menus **1, 2, 6, 7, 8 e 13** não são executados. Como no Recomendado, o teste de DNS e o mover a pasta Temp confirmam sozinhos.
+  - **10 Energia:** opção 3 (não troca o plano de energia e não desativa a hibernação).
+  - **11 Debloat:** opções 1, 3, 5, 6, 7, 8 e 10 (não remove apps), e depois **desativa o Modo Jogo** (retoma os serviços pesados, se estiverem pausados).
+  - **12 Disco:** opções 3 e 4, nessa ordem, e por último a opção 1 (Trim/desfragmentar), **só se o TRIM for seguro**: TRIM ativo no Windows e pelo menos um SSD/NVMe. A opção 4 vem antes porque ela ativa o TRIM quando está desativado e há SSD.
+  - Os menus **1, 2, 6, 7, 8, 13 e 14** não são executados. Ficam de fora de propósito: remover apps (Teams, Outlook, OneNote, OneDrive), DNS e Wi-Fi, cache de gravação, mover a pasta Temp, desativar a indexação do SSD e desativar a hibernação.
 - **Manual:** segue direto para o menu principal, para você escolher o que aplicar, categoria por categoria. O relatório do que está pesando no sistema fica na opção 15.
