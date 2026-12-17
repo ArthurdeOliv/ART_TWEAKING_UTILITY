@@ -31,9 +31,9 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e
 
 Ao escolher **Recomendado** ou **Escritório**, o utilitário mostra um resumo do que o perfil faz e três opções:
 
-- **A, Aplicar:** salva um backup (registro, serviços e tarefas agendadas) e aplica o perfil. Se o perfil já tiver um backup, ele continua sendo o ponto de volta.
+- **1, Aplicar:** salva um backup (registro, serviços e tarefas agendadas) e aplica o perfil. Se o perfil já tiver um backup, ele continua sendo o ponto de volta.
 - **R, Reverter:** restaura esse backup, desfaz os ajustes que o ART registrou (rede, jogos, serviços, disco, CPU e GPU integrada) e reverte as opções de Debloat que o perfil aplicou. No Recomendado também volta os planos de energia ao padrão.
-- **V, Voltar:** volta à escolha de perfil.
+- **M, Voltar:** volta à escolha de perfil.
 
 Limites da reversão: apps apagados pelo Debloat não voltam por aqui, e valores de registro que não existiam antes do perfil podem continuar no PC. Para um retorno completo, use também o ponto de restauração do Windows.
 

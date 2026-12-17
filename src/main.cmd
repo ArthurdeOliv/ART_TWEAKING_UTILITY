@@ -236,30 +236,35 @@ cls
 echo.
 echo.
 echo.
+echo.                                                   %p%█████████╗░        █████████╗░       ░████████╗░       ██████████╗       ██╗       ██╗░░░░░░░░       ██████████╗
+echo.                                                   %p%██╔═════██╗        ██╔═════██╗       ██╔═════██╗       ██╔═══════╝       ██║       ██║░░░░░░░░       ██╔═══════╝
+echo.                                                   %p%█████████╔╝        █████████╔╝       ██║░░░░░██║       ████████╗░░       ██║       ██║░░░░░░░░       ████████╗░░
+echo.                                                   %p%██╔══════╝░        ██╔═════██╗       ██║░░░░░██║       ██╔═════╝░░       ██║       ██║░░░░░░░░       ██╔═════╝░░
+echo.                                                   %p%██║░░░░░░░░        ██║░░░░░██║       ╚████████╔╝       ██║░░░░░░░░       ██║       ██████████╗       ██████████╗
+echo.                                                   %p%╚═╝░░░░░░░░        ╚═╝░░░░░╚═╝       ░╚═══════╝░       ╚═╝░░░░░░░░       ╚═╝       ╚═════════╝       ╚═════════╝
 echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-echo.                                                   %b%║   %w%Perfil Recomendado: resumo antes de aplicar                                                                %b%║
+echo.                                                   %b%║               %w%Perfil Recomendado: resumo antes de aplicar%b%                                                    ║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║               %p%[%w%1%p%]%w% Aplicar este perfil        %p%[%w%R%p%]%w% Reverter tudo que o perfil fez        %p%[%w%M%p%]%w% Voltar            ║
+echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-echo.                                                   %b%║   %w%Foco: desempenho para jogos. Aplica sozinho, sem pausas, e detecta a sua RAM e a sua GPU.                  %b%║
+echo.                                                   %b%║   %w%[1] Salva um backup e aplica sozinho, sem pausas: Gerais, Mouse/Teclado, Windows, Limpeza, RAM,%b%            ║
+echo.                                                   %b%║   %w%    GPU, CPU, USB, Energia, Debloat, Disco e Rede. Detecta a sua RAM e a sua GPU. Foco em jogos.%b%           ║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%Vai aplicar: Gerais, Mouse/Teclado, Windows, Limpeza, RAM, GPU, CPU, USB, Energia, Debloat, Disco e Rede.  %b%║
+echo.                                                   %b%║   %w%    Inclui remover apps pre-instalados, plano Desempenho Maximo, desativar a hibernacao, trocar o DNS%b%      ║
+echo.                                                   %b%║   %w%    e ajustes de Wi-Fi e de rede. Nao e indicado para PC de empresa.%b%                                       ║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%Atencao: inclui remover apps pre-instalados, plano de energia Desempenho Maximo, desativar a hibernacao,   %b%║
-echo.                                                   %b%║   %w%trocar o DNS e ajustes de Wi-Fi e de rede. Nao e indicado para PC de empresa.                              %b%║
+echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
+echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%Antes de aplicar, o ART salva um backup do registro, dos servicos e das tarefas agendadas.                 %b%║
-echo.                                                   %b%║   %w%Reverter restaura esse backup e desfaz os ajustes que o ART registrou.                                     %b%║
-echo.                                                   %b%║   %w%Apps apagados pelo Debloat nao voltam por aqui.                                                            %b%║
-echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-echo.                                                   %b%║   %w%[A] Aplicar este perfil agora                                                                              %b%║
-echo.                                                   %b%║   %w%[R] Reverter tudo que este perfil fez                                                                      %b%║
-echo.                                                   %b%║   %w%[V] Voltar e escolher outro perfil                                                                         %b%║
+echo.                                                   %b%║   %w%[M] Volta para a escolha de perfil.%b%                                                                        ║
 echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 echo. 
 set "input="
 set /p input=:
-if /i "!input!"=="A" goto pf_go
+if /i "!input!"=="1" goto pf_go
 if /i "!input!"=="R" goto pf_revert
-if /i "!input!"=="V" cls & goto profile
+if /i "!input!"=="M" cls & goto profile
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
@@ -270,31 +275,35 @@ cls
 echo.
 echo.
 echo.
+echo.                                                   %p%█████████╗░        █████████╗░       ░████████╗░       ██████████╗       ██╗       ██╗░░░░░░░░       ██████████╗
+echo.                                                   %p%██╔═════██╗        ██╔═════██╗       ██╔═════██╗       ██╔═══════╝       ██║       ██║░░░░░░░░       ██╔═══════╝
+echo.                                                   %p%█████████╔╝        █████████╔╝       ██║░░░░░██║       ████████╗░░       ██║       ██║░░░░░░░░       ████████╗░░
+echo.                                                   %p%██╔══════╝░        ██╔═════██╗       ██║░░░░░██║       ██╔═════╝░░       ██║       ██║░░░░░░░░       ██╔═════╝░░
+echo.                                                   %p%██║░░░░░░░░        ██║░░░░░██║       ╚████████╔╝       ██║░░░░░░░░       ██║       ██████████╗       ██████████╗
+echo.                                                   %p%╚═╝░░░░░░░░        ╚═╝░░░░░╚═╝       ░╚═══════╝░       ╚═╝░░░░░░░░       ╚═╝       ╚═════════╝       ╚═════════╝
 echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-echo.                                                   %b%║   %w%Perfil Escritorio: resumo antes de aplicar                                                                 %b%║
+echo.                                                   %b%║               %w%Perfil Escritorio: resumo antes de aplicar%b%                                                     ║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║               %p%[%w%1%p%]%w% Aplicar este perfil        %p%[%w%R%p%]%w% Reverter tudo que o perfil fez        %p%[%w%M%p%]%w% Voltar            ║
+echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-echo.                                                   %b%║   %w%Foco: PC de trabalho, estudo e uso leve. Aplica sozinho, sem pausas.                                       %b%║
+echo.                                                   %b%║   %w%[1] Salva um backup e aplica sozinho, sem pausas: Windows, Limpeza, RAM, USB, Energia, Debloat e Disco.%b%    ║
+echo.                                                   %b%║   %w%    Foco em PC de trabalho, estudo e uso leve. A Limpeza de Disco do Windows abre uma janela: feche-a.%b%     ║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%Vai aplicar: Windows, Limpeza, RAM, USB, Energia, Debloat e Disco. A Limpeza de Disco do Windows abre      %b%║
-echo.                                                   %b%║   %w%uma janela: feche-a para o perfil seguir.                                                                  %b%║
+echo.                                                   %b%║   %w%    Nao mexe em GPU, CPU, Mouse/Teclado, Gerais, DNS, Wi-Fi, hibernacao nem cache de gravacao.%b%             ║
+echo.                                                   %b%║   %w%    Teams, Outlook, OneNote e OneDrive continuam instalados.%b%                                               ║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%Nao mexe em: GPU, CPU, Mouse/Teclado, Gerais, DNS, Wi-Fi, hibernacao, cache de gravacao nem na lista       %b%║
-echo.                                                   %b%║   %w%de apps instalados (Teams, Outlook, OneNote e OneDrive continuam).                                         %b%║
+echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
+echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%Antes de aplicar, o ART salva um backup do registro, dos servicos e das tarefas agendadas.                 %b%║
-echo.                                                   %b%║   %w%Reverter restaura esse backup e desfaz os ajustes que o ART registrou.                                     %b%║
-echo.                                                   %b%║   %w%Apps apagados pelo Debloat nao voltam por aqui.                                                            %b%║
-echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-echo.                                                   %b%║   %w%[A] Aplicar este perfil agora                                                                              %b%║
-echo.                                                   %b%║   %w%[R] Reverter tudo que este perfil fez                                                                      %b%║
-echo.                                                   %b%║   %w%[V] Voltar e escolher outro perfil                                                                         %b%║
+echo.                                                   %b%║   %w%[M] Volta para a escolha de perfil.%b%                                                                        ║
 echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 echo. 
 set "input="
 set /p input=:
-if /i "!input!"=="A" goto pf_go
+if /i "!input!"=="1" goto pf_go
 if /i "!input!"=="R" goto pf_revert
-if /i "!input!"=="V" cls & goto profile
+if /i "!input!"=="M" cls & goto profile
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
