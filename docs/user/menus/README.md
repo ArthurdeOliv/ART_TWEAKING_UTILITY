@@ -1,6 +1,6 @@
 # Menus
 
-O menu principal tem as opções numeradas de 1 a 15, mais as letras **P** e **X**.
+O menu principal tem as opções numeradas de 1 a 16, mais as letras **P** e **X**.
 
 | Opção | Menu |
 | --- | --- |
@@ -19,6 +19,7 @@ O menu principal tem as opções numeradas de 1 a 15, mais as letras **P** e **X
 | **13** | [Corrigir arquivos](13-corrigir-arquivos.md) |
 | **14** | [Ajustes de rede](14-ajustes-de-rede.md) |
 | **15** | [Relatório / Checagens](15-relatorio-e-checagens.md) |
+| **16** | [Windows Update](16-windows-update.md) |
 | **P** | [Backup / Restauração](P-backup-e-restauracao.md) |
 | **X** | Sair do utilitário |
 
