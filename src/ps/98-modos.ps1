@@ -38,6 +38,8 @@ switch ($mode) {
     'domain_check' { Get-PcDomain }
     'ui_apply' { Invoke-UiApply }
     'ui_revert' { Invoke-UiRevert }
+    'wu_apply' { Invoke-WuApply }
+    'wu_revert' { Invoke-WuRevert }
     'vfx_apply' { Invoke-VfxApply }
     'apps_remove' { Invoke-AppsRemove }
     'console_big' { Set-ConsoleWindow }
