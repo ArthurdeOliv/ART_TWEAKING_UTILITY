@@ -5,6 +5,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Adicionado
+- **Interface do Windows no menu 3 (opções 18 a 24):** mostrar extensões de arquivos, remover Home e Galeria do painel lateral do Explorer, "Finalizar tarefa" no botão direito da barra, barra de tarefas à esquerda, ocultar apps recentes no Iniciar, ocultar a Home das Configurações e desativar o Snap Layout. Cada uma guarda o valor original (grupo `ui`) e volta pelo menu Reverter (item 22) ou pelo **R** do resumo do perfil. Os itens exclusivos do Windows 11 são pulados, com aviso, em builds sem o recurso.
+- **Perfil Recomendado:** a opção **A** do menu 3, que o perfil aplica, passa a incluir essas sete opções, e o resumo do perfil avisa da mudança de interface. O Escritório não muda.
+- `Remove-RegKey` em `src/ps/05-estado-dos-ajustes.ps1`: apaga uma chave simples e a recria na reversão.
+
 ## [0.2.4] - 2026-12-17
 
 ### Adicionado
