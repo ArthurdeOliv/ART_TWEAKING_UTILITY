@@ -36,6 +36,8 @@ switch ($mode) {
     'perfil_backup' { Invoke-PerfilBackup }
     'perfil_revert' { Invoke-PerfilRevert }
     'domain_check' { Get-PcDomain }
+    'ui_apply' { Invoke-UiApply }
+    'ui_revert' { Invoke-UiRevert }
     'vfx_apply' { Invoke-VfxApply }
     'apps_remove' { Invoke-AppsRemove }
     'console_big' { Set-ConsoleWindow }
