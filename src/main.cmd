@@ -867,6 +867,8 @@ echo.                                             %b%║         %p%[%w%10%p%]%w
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║         %p%[%w%13%p%]%w% Corrigir Arquivos            %p%[%w%14%p%]%w% Ajustes de Rede                   %p%[%w%15%p%]%w% Relatorio / Checagens               %b%         %b%║
 echo.                                             %b%║                                                                                                                                    ║
+echo.                                             %b%║         %p%[%w%16%p%]%w% Windows Update                                                                                                        %b%║
+echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%╠════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║         %p%[%w%P%p%]%w% Backup / Restauracao          %p%[%w%X%p%]%w% Sair do Utilitario                                                          %b%         %b%║
@@ -896,6 +898,7 @@ if /i %input% == 12 goto 12
 if /i %input% == 13 goto 13
 if /i %input% == 14 goto 15
 if /i %input% == 15 goto 14
+if /i %input% == 16 goto 16
 
 if /i %input% == P goto backupmenu
 if /i %input% == X goto Exit
