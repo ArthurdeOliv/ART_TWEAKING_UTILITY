@@ -17,6 +17,7 @@
 
 - [Estrutura do projeto](architecture/estrutura.md): onde alterar cada coisa, build e releases
 - [Como criar um ajuste novo](architecture/novo-ajuste.md): o modelo que todo ajuste precisa seguir
+- [Reversão por menu](architecture/reversao-por-menu.md): como é o menu de reversão de cada menu e o que ainda falta
 - [Tecnologias utilizadas](architecture/tecnologias.md)
 
 O site de documentação fica para o fim do projeto; por enquanto o GitHub já renderiza estes arquivos.
