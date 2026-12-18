@@ -6,10 +6,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ## [Não lançado]
 
 ### Adicionado
-- **Menu 16, Windows Update:** Otimização de Entrega sem compartilhar com outros PCs, conexão limitada (não baixar em rede com franquia), não instalar drivers pelo Windows Update, só segurança (adia as atualizações de recursos por 365 dias) e estender o limite de pausa. Tudo por política ou registro, no grupo `wu`, e desfeito pela opção **R** ou pelo item 23 do menu Reverter. Fica só no Manual, fora dos perfis. "Desativar atualizações" ainda não existe.
+- **Menu 15, Windows Update:** não enviar atualizações a outros PCs (Otimização de Entrega), não baixar atualizações em rede limitada, não instalar drivers pelo Windows Update, adiar atualizações de recursos por 1 ano e permitir pausar atualizações por mais tempo. Tudo por política ou registro. Fica só no Manual, fora dos perfis. "Desativar atualizações" ainda não existe.
+- **Menu de reversão por menu:** a opção **R** do Windows Update abre um menu igual ao dele, em que cada item desfaz o item de mesmo número e **A** reverte tudo, como já era no Debloat. Cada função guarda o estado em um grupo próprio (`wu-entrega`, `wu-limitada`, `wu-drivers`, `wu-seguranca`, `wu-pausa`). A regra, e o que falta nos outros menus, está em `docs/architecture/reversao-por-menu.md`.
 - **Interface do Windows no menu 3 (opções 18 a 24):** mostrar extensões de arquivos, remover Home e Galeria do painel lateral do Explorer, "Finalizar tarefa" no botão direito da barra, barra de tarefas à esquerda, ocultar apps recentes no Iniciar, ocultar a Home das Configurações e desativar o Snap Layout. Cada uma guarda o valor original (grupo `ui`) e volta pelo menu Reverter (item 22) ou pelo **R** do resumo do perfil. Os itens exclusivos do Windows 11 são pulados, com aviso, em builds sem o recurso.
 - **Perfil Recomendado:** a opção **A** do menu 3, que o perfil aplica, passa a incluir essas sete opções, e o resumo do perfil avisa da mudança de interface. O Escritório não muda.
 - `Remove-RegKey` em `src/ps/05-estado-dos-ajustes.ps1`: apaga uma chave simples e a recria na reversão.
+
+### Alterado
+- **Numeração do menu principal:** **Windows Update** é a opção **15** e **Relatório / Checagens** passa para a **16**, que fica sempre como o último número.
+- **Regra de novos ajustes:** `docs/architecture/novo-ajuste.md` passa a exigir o menu de reversão em cada menu (**R**, com um item por função) e o Relatório sempre como último número.
 
 ## [0.2.4] - 2026-12-17
 
