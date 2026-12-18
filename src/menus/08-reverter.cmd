@@ -57,7 +57,7 @@ echo.                                               %p%[%w%21%p%]%w% Reverter GP
 echo.
 echo.                                               %p%[%w%22%p%]%w% Reverter Interface do Windows (extensoes, Home e Galeria, barra, Iniciar, Snap)
 echo.
-echo.                                               %p%[%w%23%p%]%w% Reverter Windows Update (entrega, conexao limitada, drivers, so seguranca, pausa)
+echo.                                               %p%[%w%23%p%]%w% Reverter Windows Update (todos os ajustes)
 echo.
 echo.
 echo.                                               %p%[%w%M%p%]%w% Voltar ao menu
@@ -135,7 +135,9 @@ goto :e
 
 :r_wu
 cls
+set "ART_WU=all"
 call :artps wu_revert
+set "ART_WU="
 call :art_done
 goto :e
 
