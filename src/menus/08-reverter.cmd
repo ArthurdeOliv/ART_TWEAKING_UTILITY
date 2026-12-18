@@ -57,6 +57,8 @@ echo.                                               %p%[%w%21%p%]%w% Reverter GP
 echo.
 echo.                                               %p%[%w%22%p%]%w% Reverter Interface do Windows (extensoes, Home e Galeria, barra, Iniciar, Snap)
 echo.
+echo.                                               %p%[%w%23%p%]%w% Reverter Windows Update (entrega, conexao limitada, drivers, so seguranca, pausa)
+echo.
 echo.
 echo.                                               %p%[%w%M%p%]%w% Voltar ao menu
 echo.
@@ -89,6 +91,7 @@ if /i %input% == 19 goto r_disk
 if /i %input% == 20 goto r_cpu
 if /i %input% == 21 goto r_igpu
 if /i %input% == 22 goto r_ui
+if /i %input% == 23 goto r_wu
 if /i %input% == M cls & goto menu
 
 ) ELSE (
@@ -127,6 +130,12 @@ goto :e
 cls
 call :artps ui_revert
 call :restart_explorer
+call :art_done
+goto :e
+
+:r_wu
+cls
+call :artps wu_revert
 call :art_done
 goto :e
 
