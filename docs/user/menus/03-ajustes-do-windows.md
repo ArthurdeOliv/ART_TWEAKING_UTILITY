@@ -16,7 +16,7 @@
   | 24 | Desativar o menu de Snap Layout do botão maximizar | 11 |
 
   Em uma build que não tem o recurso, o ajuste é pulado com um aviso. A opção **A** (aplicar tudo) também aplica as opções 18 a 24. Para desfazer, use a opção **R** e escolha **22** (Reverter Interface do Windows).
-- Opção **R** (Reverter Categoria): abre o menu **Reversões / Correções**, que desfaz ajustes específicos de várias abas (planos de energia, apps, Xbox, GameDVR, notificações, Bluetooth, hibernação, manutenção, impressão e mapas, SmartScreen, diagnósticos, relatório de erros, ajustes do Windows 11, interface do Windows e de energia, Idle Power Management do StorPort, Rede, Jogos e Tela, Disco, CPU extra e GPU integrada Intel).
+- Opção **R** (Reverter Categoria): abre o menu **Reversões / Correções**, que desfaz ajustes específicos de várias abas (planos de energia, apps, Xbox, GameDVR, notificações, Bluetooth, hibernação, manutenção, impressão e mapas, SmartScreen, diagnósticos, relatório de erros, ajustes do Windows 11, interface do Windows, Windows Update e de energia, Idle Power Management do StorPort, Rede, Jogos e Tela, Disco, CPU extra e GPU integrada Intel).
 
 ---
 
