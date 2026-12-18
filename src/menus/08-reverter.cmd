@@ -55,6 +55,8 @@ echo.                                               %p%[%w%20%p%]%w% Reverter CP
 echo.
 echo.                                               %p%[%w%21%p%]%w% Reverter GPU integrada Intel (plano grafico, efeitos visuais, memoria de video)
 echo.
+echo.                                               %p%[%w%22%p%]%w% Reverter Interface do Windows (extensoes, Home e Galeria, barra, Iniciar, Snap)
+echo.
 echo.
 echo.                                               %p%[%w%M%p%]%w% Voltar ao menu
 echo.
@@ -86,6 +88,7 @@ if /i %input% == 18 goto r_game
 if /i %input% == 19 goto r_disk
 if /i %input% == 20 goto r_cpu
 if /i %input% == 21 goto r_igpu
+if /i %input% == 22 goto r_ui
 if /i %input% == M cls & goto menu
 
 ) ELSE (
@@ -117,6 +120,13 @@ goto :e
 :r_disk
 cls
 call :artps disk_revert
+call :art_done
+goto :e
+
+:r_ui
+cls
+call :artps ui_revert
+call :restart_explorer
 call :art_done
 goto :e
 
