@@ -53,6 +53,18 @@ function Remove-EmptyKey($path) {
     }
 }
 
+# Apaga uma chave simples (so com o valor padrao) e guarda esse valor para recria-la na reversao.
+# Devolve $true se apagou. Chave com subchaves ou outros valores nao e apagada (nao daria para desfazer).
+function Remove-RegKey($g, $path) {
+    if (-not (Test-Path -LiteralPath $path)) { return $false }
+    $it = Get-Item -LiteralPath $path
+    $outros = @($it.GetValueNames() | Where-Object { $_ -ne '' })
+    if (($it.SubKeyCount -gt 0) -or ($outros.Count -gt 0)) { return $false }
+    Add-ArtState $g 'key' $path '(chave)' $true ([string]$it.GetValue('')) 'String'
+    Remove-Item -LiteralPath $path -Force
+    return $true
+}
+
 function Restore-ArtState($groups) {
     $all = @(Get-ArtState)
     $keep = @()
@@ -77,6 +89,11 @@ function Restore-ArtState($groups) {
                         Remove-EmptyKey (Split-Path -Parent $x.P)
                     }
                 }
+                $n++
+            }
+            'key' {
+                if (-not (Test-Path -LiteralPath $x.P)) { New-Item -Path $x.P -Force | Out-Null }
+                if (-not [string]::IsNullOrEmpty([string]$x.V)) { Set-Item -LiteralPath $x.P -Value ([string]$x.V) }
                 $n++
             }
             'adv' {
