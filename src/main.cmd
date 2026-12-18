@@ -259,6 +259,7 @@ echo.                                                   %b%║   %w%    GPU, CPU
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%    Inclui remover apps pre-instalados, plano Desempenho Maximo, desativar a hibernacao, trocar o DNS%b%      ║
 echo.                                                   %b%║   %w%    e ajustes de Wi-Fi e de rede. Nao e indicado para PC de empresa.%b%                                       ║
+echo.                                                   %b%║   %w%    Tambem muda a interface do Windows: barra de tarefas a esquerda e extensoes de arquivos visiveis.%b%      ║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
 echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
