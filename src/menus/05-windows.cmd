@@ -30,7 +30,13 @@ echo.                                                      %p%[%w%13%p%]%w% Desa
 echo.
 echo.                                                      %p%[%w%15%p%]%w% Impedir Reinstalar Apps Pre-inst.      %p%[%w%16%p%]%w% Desativar Exp. Compart.
 echo.
-echo.                                                      %p%[%w%17%p%]%w% Registrar So Falhas Importantes
+echo.                                                      %p%[%w%17%p%]%w% Registrar So Falhas Importantes        %p%[%w%18%p%]%w% Mostrar Extensoes de Arquivos
+echo.
+echo.                                                      %p%[%w%19%p%]%w% Remover Home e Galeria do Explorer     %p%[%w%20%p%]%w% Finalizar Tarefa no Botao Direito
+echo.
+echo.                                                      %p%[%w%21%p%]%w% Barra de Tarefas a Esquerda            %p%[%w%22%p%]%w% Ocultar Apps Recentes no Iniciar
+echo.
+echo.                                                      %p%[%w%23%p%]%w% Ocultar Home das Configuracoes         %p%[%w%24%p%]%w% Desativar Snap Layout
 echo.
 echo.
 echo.                                                      %p%[%w%R%p%]%w% Reverter Categoria
@@ -61,6 +67,13 @@ if /i %input% == 14 goto w17
 if /i %input% == 15 goto w18
 if /i %input% == 16 goto w19
 if /i %input% == 17 goto w20
+if /i %input% == 18 goto ui1
+if /i %input% == 19 goto ui2
+if /i %input% == 20 goto ui3
+if /i %input% == 21 goto ui4
+if /i %input% == 22 goto ui5
+if /i %input% == 23 goto ui6
+if /i %input% == 24 goto ui7
 if /i %input% == M cls & goto menu
 if /i %input% == R cls & goto :revert
 ) ELSE (
@@ -279,6 +292,11 @@ cls
 
 call :vfx_apply
 
+set "ART_UI=all"
+call :artps ui_apply
+set "ART_UI="
+if not defined ART_RECO call :restart_explorer
+
 chcp 65001 >nul 
 echo.
 echo.
@@ -411,6 +429,50 @@ echo.                                                                           
 echo.
 
 if not defined ART_RECO pause > nul
+cls
+goto :windows
+
+:ui1
+cls
+set "ART_UI=ext"
+goto ui_run
+
+:ui2
+cls
+set "ART_UI=homegal"
+goto ui_run
+
+:ui3
+cls
+set "ART_UI=endtask"
+goto ui_run
+
+:ui4
+cls
+set "ART_UI=left"
+goto ui_run
+
+:ui5
+cls
+set "ART_UI=recent"
+goto ui_run
+
+:ui6
+cls
+set "ART_UI=sethome"
+goto ui_run
+
+:ui7
+cls
+set "ART_UI=snap"
+goto ui_run
+
+::Aplica o ajuste escolhido da interface do Windows (ART_UI) e reinicia o Explorer, que e quem mostra a mudanca
+:ui_run
+call :artps ui_apply
+if not "!ART_UI!"=="sethome" call :restart_explorer
+set "ART_UI="
+call :art_done
 cls
 goto :windows
 
