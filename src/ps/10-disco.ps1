@@ -75,13 +75,13 @@ function Invoke-DiskSsdOpt {
     foreach ($d in $ssds) {
         $vol = Get-CimInstance Win32_Volume -Filter ("DriveLetter='" + $d.Letter + ":'")
         if ($vol -and $vol.IndexingEnabled) {
-            Add-ArtState 'disk' 'idx' $d.Letter 'IndexingEnabled' $true 'True' ''
+            Add-ArtState 'disk-ssd' 'idx' $d.Letter 'IndexingEnabled' $true 'True' ''
             Set-CimInstance -InputObject $vol -Property @{ IndexingEnabled = $false }
             Write-Ok ('Indexacao desativada na unidade ' + $d.Letter + ': (' + $d.Kind + ')')
         }
     }
     if (Test-SystemSsd) {
-        Set-RegVal 'disk' 'HKLM:\SYSTEM\CurrentControlSet\Services\WSearch' 'Start' 4 'DWord'
+        Set-RegVal 'disk-ssd' 'HKLM:\SYSTEM\CurrentControlSet\Services\WSearch' 'Start' 4 'DWord'
         Stop-Service -Name 'WSearch' -Force
         Write-Ok 'Servico de indexacao (WSearch) desativado. A busca do Explorer fica um pouco mais lenta'
     }
@@ -89,7 +89,7 @@ function Invoke-DiskSsdOpt {
     if ($hdds.Count -gt 0) {
         Write-Host '   Desfragmentacao agendada mantida: voce tem HD, ele precisa dela.' -ForegroundColor Gray
     } elseif ($t -and ($t.State -ne 'Disabled')) {
-        Add-ArtState 'disk' 'task' '\Microsoft\Windows\Defrag\' 'ScheduledDefrag' $true ([string]$t.State) ''
+        Add-ArtState 'disk-ssd' 'task' '\Microsoft\Windows\Defrag\' 'ScheduledDefrag' $true ([string]$t.State) ''
         Disable-ScheduledTask -TaskPath '\Microsoft\Windows\Defrag\' -TaskName 'ScheduledDefrag' | Out-Null
         Write-Ok 'Desfragmentacao agendada desativada (so tem SSD). O TRIM continua automatico'
     }
@@ -116,15 +116,16 @@ function Invoke-DiskTemp {
     $dir = $best.Letter + ':\ART_Temp'
     New-Item -ItemType Directory -Path $dir -Force | Out-Null
     & icacls $dir /grant '*S-1-5-32-545:(OI)(CI)M' | Out-Null
-    Set-RegVal 'disk' 'HKCU:\Environment' 'TEMP' $dir 'ExpandString'
-    Set-RegVal 'disk' 'HKCU:\Environment' 'TMP' $dir 'ExpandString'
+    Set-RegVal 'disk-temp' 'HKCU:\Environment' 'TEMP' $dir 'ExpandString'
+    Set-RegVal 'disk-temp' 'HKCU:\Environment' 'TMP' $dir 'ExpandString'
     Write-Ok ('Temp e TMP agora apontam para ' + $dir)
     Write-Host '   Faca logoff ou reinicie o PC para valer. Para desfazer: Reversoes (R) > Disco.' -ForegroundColor Yellow
 }
 
 function Invoke-DiskRevert {
     Write-Title 'DISCO: revertendo ajustes'
-    $n = @(Restore-ArtState @('disk'))[-1]
+    # 'disk' e o grupo antigo (antes da reversao por item); continua sendo restaurado aqui.
+    $n = @(Restore-ArtState @('disk', 'disk-ssd', 'disk-temp', 'disk-cache', 'disk-storport'))[-1]
     Write-Ok ('Itens restaurados: ' + $n + '. Se o Temp foi movido, faca logoff ou reinicie.')
 }
 
