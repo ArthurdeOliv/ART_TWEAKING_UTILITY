@@ -68,8 +68,8 @@ function Invoke-CpuExtra {
 }
 
 function Invoke-CpuRevert {
-    Write-Title 'CPU: revertendo boost, EPP e afinidade'
-    $n = @(Restore-ArtState @('cpu'))[-1]
+    Write-Title 'CPU: revertendo os ajustes'
+    $n = @(Restore-ArtState @('cpu', 'cpu-base'))[-1]
     Write-Ok ('Itens restaurados: ' + $n + '. Reinicie o PC.')
 }
 
