@@ -48,4 +48,26 @@ switch ($mode) {
     'reboot_prompt' { Show-RebootPrompt }
     'hpet_off' { Disable-HpetDevice }
     'ultimate_plan' { Set-UltimatePlan }
+    'snap_geral' { Save-GeralSnap }
+    'geral_revert' { Invoke-GeralRevert }
+    'snap_ram' { Save-RamSnap }
+    'ram_revert' { Invoke-RamRevert }
+    'snap_gpu_nvidia' { Save-GpuNvidiaSnap }
+    'snap_gpu_amd' { Save-GpuAmdSnap }
+    'snap_gpu_intel' { Save-GpuIntelSnap }
+    'gpu_rev_nvidia' { Invoke-GpuNvidiaRevert }
+    'gpu_rev_amd' { Invoke-GpuAmdRevert }
+    'gpu_rev_intel' { Invoke-GpuIntelRevert }
+    'game_rev_tela' { Invoke-GameTelaRevert }
+    'game_rev_perfil' { Invoke-GamePerfilRevert }
+    'gpu_rev_all' { Invoke-GpuAllRevert }
+    'snap_cpu' { Save-CpuBaseSnap }
+    'snap_usb' { Save-UsbSnap }
+    'usb_revert' { Invoke-UsbRevert }
+    'snap_cache' { Save-DiskCacheSnap }
+    'snap_storport' { Save-DiskStorportSnap }
+    'disk_rev_cache' { Invoke-DiskCacheRevert }
+    'disk_rev_storport' { Invoke-DiskStorportRevert }
+    'disk_rev_ssd' { Invoke-DiskSsdRevert }
+    'disk_rev_temp' { Invoke-DiskTempRevert }
 }
