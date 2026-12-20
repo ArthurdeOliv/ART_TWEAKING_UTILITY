@@ -22,6 +22,8 @@ echo.
 echo.
 echo.                                                                 %p%[%w%M%p%]%w% Voltar ao menu
 echo.
+echo.                                                                 %p%[%w%R%p%]%w% Reverter Categoria
+echo.
 echo.                                             %b%══════════════════════════════════════════════════════════════════════════════%w%
 echo.                                                   %w%Otimiza varios valores de registro da RAM para o melhor desempenho
 echo.                                                      %W%Desativa varios recursos inuteis que atrapalham o desempenho
@@ -40,6 +42,7 @@ if /i %input% == 7 goto 48GB
 if /i %input% == 8 goto 64GB
 if /i %input% == 9 goto 128GB
 if /i %input% == M cls & goto menu
+if /i %input% == R cls & goto ram_rev
 
 ) ELSE (
 echo Entrada invalida & goto MisspellRedirect16
@@ -55,6 +58,7 @@ cls
 goto :5
 
 :4GB
+call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Ativando Compressao de Memoria%b%
 PowerShell -Command "Enable-MMAgent -MemoryCompression" > nul 2>&1
@@ -67,6 +71,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :8GB
+call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Ativando Compressao de Memoria%b%
 PowerShell -Command "Enable-MMAgent -MemoryCompression" > nul 2>&1
@@ -79,6 +84,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :12GB
+call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Ativando Compressao de Memoria%b%
 PowerShell -Command "Enable-MMAgent -MemoryCompression" > nul 2>&1
@@ -91,6 +97,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :16GB
+call :artps snap_ram
 
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
@@ -104,6 +111,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :24GB
+call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
 PowerShell -Command "Disable-MMAgent -MemoryCompression" > nul 2>&1
@@ -116,6 +124,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :32GB
+call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
 PowerShell -Command "Disable-MMAgent -MemoryCompression" > nul 2>&1
@@ -128,6 +137,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :48GB
+call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
 PowerShell -Command "Disable-MMAgent -MemoryCompression" > nul 2>&1
@@ -140,6 +150,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :64GB
+call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
 PowerShell -Command "Disable-MMAgent -MemoryCompression" > nul 2>&1
@@ -152,6 +163,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :128GB
+call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
 PowerShell -Command "Disable-MMAgent -MemoryCompression" > nul 2>&1
@@ -188,5 +200,41 @@ cls
 goto menu
 
 
+:ram_rev
+cls
+echo.
+echo.
+echo.                                             %p%███╗░░░███╗   ██████████╗   ███╗░░░███╗   ░████████╗░   █████████╗░  ██╗░░░██╗
+echo.                                             %p%████╗░████║   ██╔═══════╝   ████╗░████║   ██╔═════██╗   ██╔═════██╗  ╚██╗░██╔╝
+echo.                                             %p%██╔████╔██║   ████████╗░░   ██╔████╔██║   ██║░░░░░██║   █████████╔╝  ░╚████╔╝░
+echo.                                             %p%██║╚██╔╝██║   ██╔═════╝░░   ██║╚██╔╝██║   ██║░░░░░██║   ██╔═════██╗  ░░╚██╔╝░░
+echo.                                             %p%██║░╚═╝░██║   ██████████╗   ██║░╚═╝░██║   ╚████████╔╝   ██║░░░░░██║  ░░░██║░░░
+echo.                                             %p%╚═╝░░░░░╚═╝   ╚═════════╝   ╚═╝░░░░░╚═╝   ░╚═══════╝░   ╚═╝░░░░░╚═╝  ░░░╚═╝░░░
+echo.                                             %b%══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                                 %p%[%w%1%p%]%w% Restaurar Ajustes de Memoria (compressao, paginas, SvcHost, Paging Executive)
+echo.
+echo.
+echo.                                                                 %p%[%w%M%p%]%w% Voltar a Memoria/RAM
+echo.
+echo.                                             %b%══════════════════════════════════════════════════════════════════════════════%w%
+echo.                                              %w%Cada item aqui desfaz o que o item de mesmo numero da pagina Memoria/RAM fez
+echo.                                                  %w%O item 1 desfaz qualquer uma das opcoes 1 a 9 da pagina Memoria/RAM
+echo.                                             %b%══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+set "input="
+set /p input=:
+if /i "!input!"=="1" goto ram_rev1
+if /i "!input!"=="M" cls & goto :5
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto ram_rev
 
+:ram_rev1
+cls
+call :artps ram_revert
+call :art_done
+cls
+goto ram_rev
 
