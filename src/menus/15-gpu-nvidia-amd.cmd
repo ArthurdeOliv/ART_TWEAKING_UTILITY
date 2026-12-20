@@ -10,6 +10,7 @@ echo.                                                              %p%██║�
 echo.                                                              %p%██║░╚███║░░╚██╔╝░░██║██████╔╝██║██║░░██║   ╚██████╔╝██║░░░░░╚██████╔╝
 echo.                                                              %p%╚═╝░░╚══╝░░░╚═╝░░░╚═╝╚═════╝░╚═╝╚═╝░░╚═╝   ░╚═════╝░╚═╝░░░░░░╚═════╝░
 timeout 1 /nobreak > NUL
+call :artps snap_gpu_nvidia
 set "GPUFOUND="
 for /f "usebackq delims=" %%k in (`powershell -NoProfile -Command "Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}' | Where-Object { $_.PSChildName -match '[0-9]{4}$' -and ((Get-ItemProperty -LiteralPath $_.PSPath).MatchingDeviceId -match 'ven_10de') } | ForEach-Object { $_.Name }"`) do call :nv_class "%%k"
 if not defined GPUFOUND echo %w% - Nenhuma GPU NVIDIA encontrada. Ajustes do driver ignorados.%b%
@@ -98,6 +99,7 @@ echo.                                                              %p%██╔�
 echo.                                                              %p%██║░░██║██║░╚═╝░██║██████╔╝   ╚██████╔╝██║░░░░░╚██████╔╝
 echo.                                                              %p%╚═╝░░╚═╝╚═╝░░░░░╚═╝╚═════╝░   ░╚═════╝░╚═╝░░░░░░╚═════╝░
 timeout 1 /nobreak > NUL
+call :artps snap_gpu_amd
 set "GPUFOUND="
 for /f "usebackq delims=" %%k in (`powershell -NoProfile -Command "Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}' | Where-Object { $_.PSChildName -match '[0-9]{4}$' -and ((Get-ItemProperty -LiteralPath $_.PSPath).MatchingDeviceId -match 'ven_1002') } | ForEach-Object { $_.Name }"`) do call :amd_class "%%k"
 if not defined GPUFOUND echo %w% - Nenhuma GPU AMD encontrada. Ajustes do driver ignorados.%b%
