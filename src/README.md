@@ -44,6 +44,9 @@ Cada arquivo cobre um assunto. As funções são chamadas pelo `switch ($mode)` 
 | `16-deteccao-de-gpu.ps1` | Detecção de GPU do perfil Recomendado |
 | `17-janela-e-avisos.ps1` | Fonte e janela do console, pergunta de reinício ao sair |
 | `18-perfis.ps1` | Backup antes de aplicar um perfil e reversão (`perfil_backup`, `perfil_revert`) |
+| `19-interface-windows.ps1` | Interface do Windows (menu 3, opções 18 a 24) |
+| `20-windows-update.ps1` | Windows Update (menu 15) |
+| `21-reversao-menus.ps1` | Guarda o valor original antes de aplicar (`Save-*Snap`, modos `snap_*`) e reverte por menu: Otimizações gerais, RAM, GPU, CPU, USB e Disco |
 | `98-modos.ps1` | O `switch ($mode)`: liga cada modo à sua função |
 | `99-fim.ps1` | Fechamento do bloco (`#PS_ART_END`) |
 
