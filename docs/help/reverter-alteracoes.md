@@ -23,6 +23,10 @@ Opção **R** (Reverter Categoria): abre o menu **Reversões / Correções**, qu
 
 Reversão própria (opção **R**), com **A – Reverter tudo** ou item por item. Ela registra de novo apps que ainda existem no disco, mas não reinstala o que já foi removido de vez: para isso, use o ponto de restauração.
 
+### Otimizações gerais, Memória/RAM, GPU, CPU, USB e Disco
+
+Cada um tem a sua opção **R** (Reverter Categoria), com os mesmos números do menu. O ART guarda o valor original **antes** de aplicar e a reversão devolve só aquele item (nos menus com vários itens, **A** reverte tudo). Valores que não existiam são removidos. No Disco, Trim/Desfragmentar e a verificação de TRIM não têm volta, e a tela avisa. Só volta o que o ART registrou ao aplicar: ajustes de versões antigas dele não têm original guardado, e para esses vale o ponto de restauração.
+
 ### Rede
 
 Reversão própria (opção **R** dentro da aba).
@@ -38,6 +42,6 @@ Reversão própria (opção **R** dentro da aba).
 
 | Situação | O que usar |
 | --- | --- |
-| Desfazer ajustes específicos | A opção **R** do menu correspondente (Windows, Debloat e Rede têm a sua) |
+| Desfazer ajustes específicos | A opção **R** do menu correspondente (cada menu de ajustes tem a sua) |
 | Voltar chaves de Registro, serviços e tarefas agendadas | Backup / Restauração (**P**) |
 | Voltar apps removidos de vez, `bcdedit`, planos de energia ou opções NTFS | Ponto de restauração do Windows |
