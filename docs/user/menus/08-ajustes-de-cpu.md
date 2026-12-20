@@ -5,6 +5,10 @@
 - Desativação de Core Parking, resfriamento ativo, estado mínimo do processador em 100% e Throttle States.
 - Ajustes extras: boost agressivo, CPU híbrida e afinidade de interrupções.
 
+## Reversão
+
+A opção **R** (Reverter Categoria) abre o menu de reversão. O item **1** desfaz tudo o que a opção 1 fez: Core Parking, resfriamento, estado mínimo do processador, Throttle States e os ajustes extras (boost, EPP, CPU híbrida e afinidade de interrupções). O plano de energia volta aos valores de antes. Reinicie o PC depois.
+
 ---
 
 [← Índice dos menus](README.md) · [Níveis de risco](../niveis-de-risco.md) · [Como reverter](../../help/reverter-alteracoes.md)
