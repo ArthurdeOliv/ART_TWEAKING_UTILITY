@@ -16,6 +16,8 @@ echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar ao menu
 echo.
+echo.                                                         %p%[%w%R%p%]%w% Reverter Categoria
+echo.
 echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
 echo.                                                 %W%Aplica otimizacoes gerais no registro, bcdedit, jogos em janela e mais!
 echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
@@ -25,6 +27,7 @@ echo.
 set /p input=:
 if /i %input% == 1 goto general
 if /i %input% == M CLS & goto menu
+if /i %input% == R CLS & goto geral_rev
 
 ) ELSE (
 echo Entrada invalida & goto MisspellRedirect13 
@@ -51,6 +54,7 @@ echo.                                                          %p%░╚══�
 echo.
 echo.
 
+call :artps snap_geral
 ::microsoft multimedia
 echo %w% - Microsoft Mulitimedia Tweaks%b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Games" /v "FpsAll" /t REG_DWORD /d "1" /f
@@ -149,3 +153,43 @@ call :ensure_explorer
 
 timeout 3 > nul
 cls 
+
+
+:geral_rev
+cls
+echo.
+echo.
+echo.                                             %p%░████████╗░  █████████╗  ███╗░░██╗  █████████╗  ████████╗░  ░██████╗░ ██╗░░░░░░
+echo.                                             %p%██╔══════╝░  ██╔══════╝  ████╗░██║  ██╔══════╝  ██╔════██╗  ██╔═══██╗ ██║░░░░░░
+echo.                                             %p%██║░░░░██╗░  ███████╗░░  ██╔██╗██║  ███████╗░░  ████████╔╝  ████████║ ██║░░░░░░
+echo.                                             %p%██║░░░░╚██╗  ██╔════╝░░  ██║╚████║  ██╔════╝░░  ██╔════██╗  ██╔═══██║ ██║░░░░░░
+echo.                                             %p%╚████████╔╝  █████████╗  ██║░╚███║  █████████╗  ██║░░░░██║  ██║░░░██║ ████████╗
+echo.                                             %p%░╚═══════╝░  ╚════════╝  ╚═╝░░╚══╝  ╚════════╝  ╚═╝░░░░╚═╝  ╚═╝░░░╚═╝ ╚═══════╝
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                         %p%[%w%1%p%]%w% Restaurar Otimizacoes Gerais de Latencia e Desempenho
+echo.
+echo.
+echo.                                                         %p%[%w%M%p%]%w% Voltar a Otimizacoes Gerais
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.                                             %w%Cada item aqui desfaz o que o item de mesmo numero da pagina Otimizacoes Gerais fez
+echo.                                                             %w%Se o ART nao aplicou o item neste PC, nada muda
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+set "input="
+set /p input=:
+if /i "!input!"=="1" goto geral_rev1
+if /i "!input!"=="M" cls & goto :1
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto geral_rev
+
+:geral_rev1
+cls
+call :artps geral_revert
+call :art_done
+cls
+goto geral_rev
+
