@@ -25,6 +25,8 @@ echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar ao menu
 echo.
+echo.                                                         %p%[%w%R%p%]%w% Reverter Categoria
+echo.
 echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
 echo.                                                 %W%Desativa Core Parking e Throttle States e mantem a CPU na frequencia maxima
 echo.                                                 %W%Nao aplique se o seu PC tem problemas de superaquecimento
@@ -34,6 +36,7 @@ set "input="
 set /p input=:
 if /i "!input!"=="1" goto cpu1
 if /i "!input!"=="M" cls & goto menu
+if /i "!input!"=="R" cls & goto cpu_rev
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
@@ -53,6 +56,7 @@ echo.                                                                           
 echo.
 timeout 1 /nobreak > NUL
 
+call :artps snap_cpu
 echo %w%- Desativando Core Parking  %b%
 Reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\Power /v CoreParkingDisabled /t REG_DWORD /d 1 /f
 powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 100
@@ -85,4 +89,45 @@ echo.
 if not defined ART_RECO pause > nul
 cls
 goto menu
+
+
+:cpu_rev
+cls
+echo.
+echo.
+echo.
+echo.                                                                                    %p%░█████╗░██████╗░██╗░░░██╗
+echo.                                                                                    %p%██╔══██╗██╔══██╗██║░░░██║
+echo.                                                                                    %p%██║░░╚═╝██████╔╝██║░░░██║
+echo.                                                                                    %p%██║░░██╗██╔═══╝░██║░░░██║
+echo.                                                                                    %p%╚█████╔╝██║░░░░░╚██████╔╝
+echo.                                                                                    %p%░╚════╝░╚═╝░░░░░░╚═════╝░
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                         %p%[%w%1%p%]%w% Restaurar Ajustes de CPU (nucleos, resfriamento, boost, EPP, interrupcoes)
+echo.
+echo.
+echo.                                                         %p%[%w%M%p%]%w% Voltar a Ajustes de CPU
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.                                             %w%Cada item aqui desfaz o que o item de mesmo numero da pagina Ajustes de CPU fez
+echo.                                                             %w%Se o ART nao aplicou o item neste PC, nada muda
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+set "input="
+set /p input=:
+if /i "!input!"=="1" goto cpu_rev1
+if /i "!input!"=="M" cls & goto cpu
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto cpu_rev
+
+:cpu_rev1
+cls
+call :artps cpu_revert
+call :art_done
+cls
+goto cpu_rev
 
