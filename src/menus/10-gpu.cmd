@@ -28,6 +28,8 @@ echo.
 echo.
 echo.                                                          %p%[%w%M%p%]%w% Voltar ao menu
 echo.
+echo.                                                          %p%[%w%R%p%]%w% Reverter Categoria
+echo.
 echo.                                             %b%══════════════════════════════════════════════════════════════════
 echo.                                                           %w%Opcoes 1 a 3: tipo de GPU    4 a 6: jogos e GPU integrada
 echo.
@@ -43,6 +45,7 @@ if /i %input% == 4 goto gm_apply
 if /i %input% == 5 goto gm_prof
 if /i %input% == 6 goto gm_igpu
 if /i %input% == M cls & goto menu
+if /i %input% == R cls & goto gpu_rev
 
 ) ELSE (
 echo Entrada invalida & goto MisspellRedirect12
@@ -89,6 +92,7 @@ echo.                                                          %p%██║█�
 echo.                                                          %p%╚═╝╚═╝░░╚══╝░░░╚═╝░░░╚══════╝╚══════╝   ░╚═════╝░╚═╝░░░░░░╚═════╝░
 echo.
 echo.
+call :artps snap_gpu_intel
 echo %w% - Intel Gpu Tweaks%b%
 set "GPUFOUND="
 for /f "usebackq delims=" %%k in (`powershell -NoProfile -Command "Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}' | Where-Object { $_.PSChildName -match '[0-9]{4}$' -and ((Get-ItemProperty -LiteralPath $_.PSPath).MatchingDeviceId -match 'ven_8086') } | ForEach-Object { $_.Name }"`) do call :intel_class "%%k"
@@ -117,6 +121,101 @@ Reg.exe add "%~1" /v "DisablePFonDP" /t REG_DWORD /d "1" /f
 exit /b
 
 
+:gpu_rev
+cls
+echo.
+echo.
+echo.                                             %p%░█████████╗░                █████████╗░               ██╗░░░░░░██╗
+echo.                                             %p%██╔═══════╝░                ██╔═════██╗               ██║░░░░░░██║
+echo.                                             %p%██║░░░░░██╗░                █████████╔╝               ██║░░░░░░██║
+echo.                                             %p%██║░░░░░╚██╗                ██╔══════╝░               ██║░░░░░░██║
+echo.                                             %p%╚█████████╔╝                ██║░░░░░░░░               ╚█████████╔╝
+echo.                                             %p%░╚════════╝░                ╚═╝░░░░░░░░               ░╚════════╝░
+echo.                                             %b%══════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                          %p%[%w%A%p%]%w% Reverter tudo
+echo.
+echo.                                                          %p%[%w%1%p%]%w% Restaurar GPU NVIDIA
+echo.
+echo.                                                          %p%[%w%2%p%]%w% Restaurar GPU AMD
+echo.
+echo.                                                          %p%[%w%3%p%]%w% Restaurar GPU Intel
+echo.
+echo.                                                          %p%[%w%4%p%]%w% Restaurar Jogos e Tela (HAGS, MPO, tela cheia)
+echo.
+echo.                                                          %p%[%w%5%p%]%w% Restaurar Perfil por Jogo
+echo.
+echo.                                                          %p%[%w%6%p%]%w% Restaurar GPU Integrada Intel
+echo.
+echo.
+echo.                                                          %p%[%w%M%p%]%w% Voltar a Ajustes de GPU
+echo.
+echo.                                             %b%══════════════════════════════════════════════════════════════════%w%
+echo.                                             %w%Cada item aqui desfaz o que o item de mesmo numero da pagina Ajustes de GPU fez
+echo.                                                      %w%Se o ART nao aplicou o item neste PC, nada muda
+echo.                                             %b%══════════════════════════════════════════════════════════════════%w%
+echo.
+set "input="
+set /p input=:
+if /i "!input!"=="A" goto gpu_rev_a
+if /i "!input!"=="1" goto gpu_rev1
+if /i "!input!"=="2" goto gpu_rev2
+if /i "!input!"=="3" goto gpu_rev3
+if /i "!input!"=="4" goto gpu_rev4
+if /i "!input!"=="5" goto gpu_rev5
+if /i "!input!"=="6" goto gpu_rev6
+if /i "!input!"=="M" cls & goto :7
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto gpu_rev
 
+:gpu_rev_a
+cls
+call :artps gpu_rev_all
+call :art_done
+cls
+goto gpu_rev
 
+:gpu_rev1
+cls
+call :artps gpu_rev_nvidia
+call :art_done
+cls
+goto gpu_rev
+
+:gpu_rev2
+cls
+call :artps gpu_rev_amd
+call :art_done
+cls
+goto gpu_rev
+
+:gpu_rev3
+cls
+call :artps gpu_rev_intel
+call :art_done
+cls
+goto gpu_rev
+
+:gpu_rev4
+cls
+call :artps game_rev_tela
+call :art_done
+cls
+goto gpu_rev
+
+:gpu_rev5
+cls
+call :artps game_rev_perfil
+call :art_done
+cls
+goto gpu_rev
+
+:gpu_rev6
+cls
+call :artps igpu_revert
+call :art_done
+cls
+goto gpu_rev
 
