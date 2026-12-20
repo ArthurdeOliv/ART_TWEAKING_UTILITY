@@ -121,6 +121,27 @@ function Restore-ArtState($groups) {
                 Enable-ScheduledTask -TaskPath $x.P -TaskName $x.N | Out-Null
                 $n++
             }
+            'mma' {
+                if ($x.N -eq 'MemoryCompression') {
+                    if ($x.V -eq 'True') { Enable-MMAgent -MemoryCompression } else { Disable-MMAgent -MemoryCompression }
+                } elseif ($x.N -eq 'PageCombining') {
+                    if ($x.V -eq 'True') { Enable-MMAgent -PageCombining } else { Disable-MMAgent -PageCombining }
+                }
+                $n++
+            }
+            'bcd' {
+                if ($x.E) { & bcdedit /set ([string]$x.N) ([string]$x.V) | Out-Null }
+                else { & bcdedit /deletevalue ([string]$x.N) | Out-Null }
+                $n++
+            }
+            'fsu' {
+                & fsutil behavior set ([string]$x.N) ([string]$x.V) | Out-Null
+                $n++
+            }
+            'dev' {
+                Enable-PnpDevice -InstanceId ([string]$x.P) -Confirm:$false
+                $n++
+            }
             'pcfg' {
                 $parts = ([string]$x.N) -split '\|'
                 $vals = ([string]$x.V) -split ','
