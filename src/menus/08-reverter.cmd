@@ -49,9 +49,9 @@ echo.                                               %p%[%w%17%p%]%w% Reverter Aj
 echo.
 echo.                                               %p%[%w%18%p%]%w% Reverter Jogos e Tela (HAGS, MPO, tela cheia, perfis por jogo)
 echo.
-echo.                                               %p%[%w%19%p%]%w% Reverter Disco (indexacao, defrag agendado, pasta Temp)
+echo.                                               %p%[%w%19%p%]%w% Reverter Disco (cache de gravacao, StorPort, indexacao, defrag agendado, pasta Temp)
 echo.
-echo.                                               %p%[%w%20%p%]%w% Reverter CPU extra (boost, EPP, afinidade de interrupcoes)
+echo.                                               %p%[%w%20%p%]%w% Reverter CPU (nucleos, resfriamento, boost, EPP, afinidade de interrupcoes)
 echo.
 echo.                                               %p%[%w%21%p%]%w% Reverter GPU integrada Intel (plano grafico, efeitos visuais, memoria de video)
 echo.
