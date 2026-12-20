@@ -12,9 +12,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - **Perfil Recomendado:** a opção **A** do menu 3, que o perfil aplica, passa a incluir essas sete opções, e o resumo do perfil avisa da mudança de interface. O Escritório não muda.
 - `Remove-RegKey` em `src/ps/05-estado-dos-ajustes.ps1`: apaga uma chave simples e a recria na reversão.
 
+- **Reverter Categoria (R) nos menus 1, 5, 7, 8, 9 e 12:** Otimizações gerais, Memória/RAM, Ajustes de GPU, Ajustes de CPU, Ajustes de USB e Ajustes de Disco ganham a opção **R**, com menu de reversão no mesmo padrão do Windows Update. GPU (itens 1 a 6 e **A**) e Disco (itens 1 a 6 e **A**) desfazem item por item; os outros têm o item **1**. O ART guarda o valor original **antes** de aplicar (modos `snap_*`) e a reversão devolve só aquele grupo. No Disco, os itens 1 (Trim/Desfragmentar) e 4 (verificar TRIM) avisam na tela que não têm volta. Novo `src/ps/21-reversao-menus.ps1`.
+- **`Restore-ArtState` ganha os tipos `mma` (compressão de memória e combinação de páginas), `bcd` (`bcdedit`), `fsu` (`fsutil behavior`) e `dev` (reativar dispositivo, usado no HPET).**
+
 ### Alterado
 - **Numeração do menu principal:** **Windows Update** é a opção **15** e **Relatório / Checagens** passa para a **16**, que fica sempre como o último número.
 - **Regra de novos ajustes:** `docs/architecture/novo-ajuste.md` passa a exigir o menu de reversão em cada menu (**R**, com um item por função) e o Relatório sempre como último número.
+- **Grupos de estado do Disco:** o antigo grupo `disk` se divide em `disk-ssd` (indexação e desfragmentação agendada) e `disk-temp` (pasta Temp), para a reversão por item. O grupo `disk` continua sendo restaurado pelo "Reverter tudo" e pelo menu geral Reverter, então quem aplicou antes não perde a volta.
+- **Reverter CPU** (menu geral, item 20) passa a desfazer também Core Parking, resfriamento e estado mínimo, não só os extras. O item 19 (**Disco**) passa a incluir cache de gravação e StorPort.
 
 ## [0.2.4] - 2026-12-17
 
