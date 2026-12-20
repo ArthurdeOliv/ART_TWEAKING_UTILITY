@@ -19,6 +19,8 @@ echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar ao menu
 echo.
+echo.                                                         %p%[%w%R%p%]%w% Reverter Categoria
+echo.
 echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
 echo.                                                 %W%Desativa a economia de energia e a suspensao seletiva dos controladores USB
 echo.                                                 %W%Reinicie o PC depois de aplicar
@@ -28,6 +30,7 @@ set "input="
 set /p input=:
 if /i "!input!"=="1" goto usb1
 if /i "!input!"=="M" cls & goto menu
+if /i "!input!"=="R" cls & goto usb_rev
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
@@ -45,6 +48,7 @@ echo.                                                                           
 echo.                                                                           %p%╚██████╔╝██████╔╝██████╦╝   ░░░██║░░░░░╚██╔╝░╚██╔╝░███████╗██║░░██║██║░╚██╗██████╔╝
 echo.                                                                           %p%░╚═════╝░╚═════╝░╚═════╝░   ░░░╚═╝░░░░░░╚═╝░░░╚═╝░░╚══════╝╚═╝░░╚═╝╚═╝░░╚═╝╚═════╝░
 timeout 1 /nobreak > NUL
+call :artps snap_usb
 echo %w% - Desativando Economia de Energia do USB%b%
 for /f "delims=" %%i in ('powershell -NoProfile -Command "(Get-CimInstance Win32_USBController).PNPDeviceID" ^| findstr /B /L /C:"PCI\VEN_"') do (
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Enum\%%i\Device Parameters" /v "AllowIdleIrpInD3" /t REG_DWORD /d "0" /f 
@@ -106,4 +110,45 @@ echo.
 if not defined ART_RECO pause > nul
 cls
 goto kbm
+
+
+:usb_rev
+cls
+echo.
+echo.
+echo.
+echo.                                                                           %p%██╗░░░██╗░██████╗██████╗░   ████████╗░██╗░░░░░░░██╗███████╗░█████╗░██╗░░██╗░██████╗
+echo.                                                                           %p%██║░░░██║██╔════╝██╔══██╗   ╚══██╔══╝░██║░░██╗░░██║██╔════╝██╔══██╗██║░██╔╝██╔════╝
+echo.                                                                           %p%██║░░░██║╚█████╗░██████╦╝   ░░░██║░░░░╚██╗████╗██╔╝█████╗░░███████║█████═╝░╚█████╗░
+echo.                                                                           %p%██║░░░██║░╚═══██╗██╔══██╗   ░░░██║░░░░░████╔═████║░██╔══╝░░██╔══██║██╔═██╗░░╚═══██╗
+echo.                                                                           %p%╚██████╔╝██████╔╝██████╦╝   ░░░██║░░░░░╚██╔╝░╚██╔╝░███████╗██║░░██║██║░╚██╗██████╔╝
+echo.                                                                           %p%░╚═════╝░╚═════╝░╚═════╝░   ░░░╚═╝░░░░░░╚═╝░░░╚═╝░░╚══════╝╚═╝░░╚═╝╚═╝░░╚═╝╚═════╝░
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                         %p%[%w%1%p%]%w% Restaurar Ajustes de USB
+echo.
+echo.
+echo.                                                         %p%[%w%M%p%]%w% Voltar a Ajustes de USB
+echo.
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.                                             %w%Cada item aqui desfaz o que o item de mesmo numero da pagina Ajustes de USB fez
+echo.                                                             %w%Se o ART nao aplicou o item neste PC, nada muda
+echo.                                             %b%═══════════════════════════════════════════════════════════════════════════════%w%
+echo.
+set "input="
+set /p input=:
+if /i "!input!"=="1" goto usb_rev1
+if /i "!input!"=="M" cls & goto usb
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto usb_rev
+
+:usb_rev1
+cls
+call :artps usb_revert
+call :art_done
+cls
+goto usb_rev
 
