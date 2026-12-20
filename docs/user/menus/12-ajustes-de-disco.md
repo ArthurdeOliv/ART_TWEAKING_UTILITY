@@ -7,6 +7,10 @@
 - Otimização de SSD: desativa a indexação e a desfragmentação agendada.
 - Mover a pasta Temp para a unidade mais rápida.
 
+## Reversão
+
+A opção **R** (Reverter Categoria) abre o menu de reversão, com os mesmos números do menu. **2** cache de gravação, **3** economia de energia do SSD/NVMe, **5** indexação e desfragmentação agendada e **6** pasta Temp voltam ao que eram; **A** reverte tudo. Os itens **1** (Trim/Desfragmentar) e **4** (verificação de TRIM) **não têm volta**: um só otimiza as unidades e o outro só lê informações. A tela avisa isso em vez de fingir que desfaz. O TRIM ativo não é desfeito, porque já é o padrão do Windows. Reinicie o PC depois.
+
 ---
 
 [← Índice dos menus](README.md) · [Níveis de risco](../niveis-de-risco.md) · [Como reverter](../../help/reverter-alteracoes.md)
