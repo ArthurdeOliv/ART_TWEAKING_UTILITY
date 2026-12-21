@@ -11,6 +11,8 @@ Regra do projeto: **todo menu de ajustes tem a opção R**, e ela abre o menu de
 - **Reversão por função:** cada função guarda o estado em um grupo próprio de `Set-RegVal` (ex.: `wu-entrega`, `wu-limitada`) e a reversão chama `Restore-ArtState` só com aquele grupo. O revert de perfil (R do resumo) continua desfazendo todos os grupos.
 - **Menu com um item só** mostra apenas o **[1]** e o **[M]**: o **[A]** seria igual ao item 1, então só aparece em menus com dois ou mais itens (GPU e Disco).
 - **Guardar o original antes de aplicar:** nos menus feitos em Batch (Otimizações gerais, RAM, GPU, CPU, USB, Disco), o `.cmd` chama `call :artps snap_<menu>` **antes** do primeiro ajuste. O modo `snap_*` (`src/ps/21-reversao-menus.ps1`) só lê o valor atual e grava no estado (`Save-RegSnap`, `Save-BcdSnap`, `Save-FsuSnap`, `Save-MmaSnap`, `Save-TaskSnap`, `Save-PowerSnap`). O `.cmd` continua aplicando como antes.
+- **Estados que não são valor de Registro:** `plan` (plano de energia ativo antes do ART trocar; a reversão ativa esse plano de novo), `hib` (hibernação ligada antes do `powercfg /h off`; a reversão faz `powercfg /h on`) e `tcp` (o ART mexeu no TCP global; a reversão volta ao padrão do Windows com `Reset-NetTcpGlobal`). Os dois primeiros são gravados pelos modos `snap_pwr_*` (menu 10); o `tcp` é gravado por `Invoke-NetApply`.
+- **Menus feitos em PowerShell (Rede, Windows Update):** a própria função grava o estado ao aplicar, em um grupo por função (`net-placa`, `net-dns` e `wifi` no menu 14), sem modo `snap_*`. O grupo antigo `net` (placa e DNS juntos) só é restaurado por **[A]**.
 - **Valor que dois menus mexem** (ex.: `GpuEnergyDrv`, `memoryusage`) fica registrado só no menu que guardou primeiro. Assim a reversão nunca grava de volta um valor que já era ajuste do ART.
 - **Limite:** só volta o que o ART registrou antes de aplicar. Ajustes feitos por versões anteriores, que não guardavam o original, aparecem como "nada para restaurar"; para esses, use o ponto de restauração.
 - Se a função **não tem volta** (apaga arquivos, remove apps), o item de reversão mostra isso na tela, em vez de fingir que desfaz.
@@ -32,11 +34,11 @@ Modelos para copiar: `:debloat_revert` em `src/menus/07-debloat.cmd` e `:wupd_re
 | 7 Ajustes de GPU | **menu de reversão por item** (1 a 6 e A) | nada |
 | 8 Ajustes de CPU | **menu de reversão** (item 1) | nada |
 | 9 Ajustes de USB | **menu de reversão** (item 1) | nada |
-| 10 Ajustes de energia | reverte tudo de uma vez | uma reversão por função |
+| 10 Ajustes de energia | **menu de reversão por item** (1 a 4 e A) | nada |
 | 11 Debloat | **menu de reversão por item** | nada (é o modelo) |
 | 12 Ajustes de disco | **menu de reversão por item** (1 a 6 e A; 1 e 4 avisam que não têm volta) | nada |
 | 13 Corrigir arquivos | não tem | sem volta por natureza (repara arquivos): avisar na tela |
-| 14 Ajustes de rede | reverte tudo de uma vez | uma reversão por função |
+| 14 Ajustes de rede | **menu de reversão por item** (1 a 3 e A) | nada |
 | 15 Windows Update | **menu de reversão por item** | nada |
 | 16 Relatório / Checagens | não tem | não se aplica: só lê informações |
 
