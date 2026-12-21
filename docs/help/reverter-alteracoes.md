@@ -33,9 +33,13 @@ Reversão própria (opção **R**), com **A – Reverter tudo** ou item por item
 
 Cada um tem a sua opção **R** (Reverter Categoria), com os mesmos números do menu. O ART guarda o valor original **antes** de aplicar e a reversão devolve só aquele item (nos menus com vários itens, **A** reverte tudo). Valores que não existiam são removidos. No Disco, Trim/Desfragmentar e a verificação de TRIM não têm volta, e a tela avisa. Só volta o que o ART registrou ao aplicar: ajustes de versões antigas dele não têm original guardado, e para esses vale o ponto de restauração.
 
+### Energia
+
+Opção **R**: menu de reversão com os itens **1** (plano de energia), **2** (Power Throttling e Link State), **3** (telemetria de energia), **4** (hibernação e Inicialização Rápida) e **A** (reverter tudo). O ART restaura o que guardou antes de aplicar; o item **1** ativa de novo o plano que estava ativo.
+
 ### Rede
 
-Reversão própria (opção **R** dentro da aba).
+Opção **R**: menu de reversão com os itens **1** (placa e TCP), **2** (DNS), **3** (Wi-Fi) e **A** (reverter tudo). Ajustes feitos por versões anteriores só voltam pelo **A**.
 
 ### Backup / Restauração (opção P)
 
