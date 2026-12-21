@@ -118,12 +118,23 @@ function Get-ImpactLabel($e, $measured) {
     return '?'
 }
 
+# Grupo de estado de um item da lista: um por item (startup-<hash do caminho e do nome>), para a
+# opcao R desfazer so o item escolhido. O estado fica em ART_Tweaks_State.json, como nos outros menus.
+function Get-StartupGroup($e) {
+    $k = (([string]$e.AppKey) + '|' + ([string]$e.Name)).ToLowerInvariant()
+    $sha = [Security.Cryptography.SHA1]::Create()
+    $h = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($k))).Replace('-', '')
+    return ('startup-' + $h.Substring(0, 12))
+}
+
 function Set-StartupState($e, [bool]$enable) {
     $script:StartupErr = ''
     try {
         if (($e.AppKey -like 'HKLM:*') -and -not (Test-ARTAdmin)) {
             throw 'Este item e da maquina (HKLM) e precisa de administrador. Abra o utilitario como administrador.'
         }
+        # Guarda o valor de antes (so na primeira vez) para a reversao
+        Save-RegSnap (Get-StartupGroup $e) $e.AppKey $e.Name
         if (-not (Test-Path -LiteralPath $e.AppKey)) { New-Item -Path $e.AppKey -Force -ErrorAction Stop | Out-Null }
         if ($enable) {
             $bytes = [byte[]](2,0,0,0,0,0,0,0,0,0,0,0)
@@ -139,6 +150,69 @@ function Set-StartupState($e, [bool]$enable) {
     } catch {
         $script:StartupErr = $_.Exception.Message
         return $false
+    }
+}
+
+# Opcao R do gerenciador (Reverter Categoria): mesmos numeros da lista, so aparecem os itens que o ART ligou ou
+# desligou. Numero = restaurar aquele item, A = reverter tudo, M = voltar. Itens alterados por versoes antigas
+# ou pelo Gerenciador de Tarefas nao entram, porque o ART nao guardou o valor original deles.
+function Show-StartupRevert($items) {
+    $msg = ''
+    $msgColor = 'Gray'
+    while ($true) {
+        Clear-Host
+        $have = @(Get-ArtState | ForEach-Object { [string]$_.G })
+        Write-Host ''
+        Write-Host '   GERENCIADOR DE INICIALIZACAO: REVERTER CATEGORIA' -ForegroundColor Green
+        Write-Host '   Cada item aqui desfaz o que o item de mesmo numero da lista do gerenciador fez. Se o ART nao mudou o item, nada muda.' -ForegroundColor Gray
+        Write-Host ''
+        $i = 0
+        $any = $false
+        foreach ($e in $items) {
+            $i++
+            if ($have -contains (Get-StartupGroup $e)) {
+                $any = $true
+                $name = $e.Name
+                if ($name.Length -gt 40) { $name = $name.Substring(0, 37) + '...' }
+                Write-Host ('   [{0,2}] Restaurar  {1,-40} {2}' -f $i, $name, $e.Scope) -ForegroundColor White
+            }
+        }
+        if (-not $any) { Write-Host '   Nenhum item foi alterado por este gerenciador.' -ForegroundColor Yellow }
+        Write-Host ''
+        if ($msg) { Write-Host ('   ' + $msg) -ForegroundColor $msgColor; Write-Host '' }
+        Write-Host '   [A] Reverter tudo        [M] Voltar ao gerenciador' -ForegroundColor White
+        Write-Host '   A mudanca vale no proximo boot.' -ForegroundColor Gray
+        Write-Host ''
+        $in = (Read-Host '   >').Trim()
+        if ($in -match '^[Mm]$') { break }
+        $msg = ''
+        $groups = @()
+        if ($in -match '^[Aa]$') {
+            $groups = @($have | Where-Object { $_ -like 'startup-*' } | Sort-Object -Unique)
+        } elseif ($in -match '^\d+$') {
+            $num = [int]$in
+            if (($num -ge 1) -and ($num -le $items.Count)) {
+                $g = Get-StartupGroup $items[$num - 1]
+                if ($have -contains $g) { $groups = @($g) }
+                else { $msg = 'Nada para restaurar: o ART nao mudou este item.'; $msgColor = 'Yellow'; continue }
+            } else {
+                $msg = 'Numero fora da lista.'
+                $msgColor = 'Yellow'
+                continue
+            }
+        } elseif ($in -ne '') {
+            $msg = 'Entrada invalida.'
+            $msgColor = 'Yellow'
+            continue
+        } else { continue }
+        if ($groups.Count -eq 0) {
+            $msg = 'Nada para restaurar: nenhum item foi alterado por este gerenciador.'
+            $msgColor = 'Yellow'
+        } else {
+            $n = @(Restore-ArtState $groups)[-1]
+            $msg = 'Itens de inicializacao restaurados: ' + $n + '.'
+            $msgColor = 'Green'
+        }
     }
 }
 
@@ -174,7 +248,7 @@ function Show-StartupManager {
         }
         Write-Host ''
         if ($msg) { Write-Host ('   ' + $msg) -ForegroundColor $msgColor; Write-Host '' }
-        Write-Host '   Digite um numero para LIGAR/DESLIGAR, R para atualizar, M para voltar ao menu.' -ForegroundColor White
+        Write-Host '   Digite um numero para LIGAR/DESLIGAR, R para Reverter Categoria, M para voltar ao menu (Enter atualiza a lista).' -ForegroundColor White
         Write-Host '   Itens [P] (antivirus, audio, touchpad, video) nao podem ser desativados aqui. A mudanca vale no proximo boot.' -ForegroundColor Yellow
         Write-Host ''
         $in = (Read-Host '   >').Trim()
@@ -199,7 +273,9 @@ function Show-StartupManager {
                 $msg = 'Numero fora da lista.'
                 $msgColor = 'Yellow'
             }
-        } elseif ($in -ne '' -and $in -notmatch '^[Rr]$') {
+        } elseif ($in -match '^[Rr]$') {
+            Show-StartupRevert $items
+        } elseif ($in -ne '') {
             $msg = 'Entrada invalida.'
             $msgColor = 'Yellow'
         }
