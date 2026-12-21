@@ -497,6 +497,7 @@ goto :debloat
 
 :w8
 cls
+call :win_snap sync
 echo %w% - Desativando Sincronizacao de Configuracoes%b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Accessibility" /v "Enabled" /t REG_DWORD /d "0" /f 
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\AppSync" /v "Enabled" /t REG_DWORD /d "0" /f 
@@ -521,6 +522,7 @@ cls
 goto :windows
 
 :w7
+call :win_snap erros
 echo %w% - Desativando Relatorio de Erros do Windows%b%
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /t REG_DWORD /d "1" /f 
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting" /v "DoReport" /t REG_DWORD /d "0" /f 
@@ -540,6 +542,7 @@ cls
 goto :windows
 
 :w9
+call :win_snap diag
 echo %w% - Desativando Servicos de Diagnostico%b%
 sc stop DiagTrack > nul 2>&1
 sc config DiagTrack start= Disabled > nul 2>&1
@@ -561,6 +564,7 @@ goto :windows
 
 :w2
 cls
+call :win_snap notif
 echo %w% - Desativando Notificacoes%b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\PushNotifications" /v "ToastEnabled" /t REG_DWORD /d "0" /f 
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings" /v "NOC_GLOBAL_SETTING_ALLOW_NOTIFICATION_SOUND" /t REG_DWORD /d "0" /f 
@@ -678,6 +682,7 @@ cls
 goto :debloat
 
 :w16
+call :win_snap feed
 echo %w% - Desativando Feed de Atividades%b%
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds" /v "EnableFeeds" /t REG_DWORD /d "0" /f
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft" /v "AllowNewsAndInterests" /t REG_DWORD /d "0" /f
@@ -696,6 +701,7 @@ cls
 goto :windows
 
 :w15
+call :win_snap popup
 echo %w% - Desativando Pop-ups, baloes de dica e mais%b%
 Reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "DisallowShaking" /t REG_DWORD /d "1" /f
 Reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "EnableBalloonTips" /t REG_DWORD /d "0" /f
@@ -716,6 +722,7 @@ goto :windows
 
 
 :w11
+call :win_snap exp
 echo %w% - Desativando Experimentos do Windows Insider%b%
 Reg.exe add "HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\System" /v "AllowExperimentation" /t REG_DWORD /d "0" /f 
 Reg.exe add "HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowExperimentation" /v "value" /t REG_DWORD /d "0" /f 
