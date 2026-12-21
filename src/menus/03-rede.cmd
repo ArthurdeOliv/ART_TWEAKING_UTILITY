@@ -19,7 +19,7 @@ echo.                                                         %p%[%w%2%p%]%w% Te
 echo.
 echo.                                                         %p%[%w%3%p%]%w% Aprimorar Wi-Fi (ajustes, canais vizinhos, teste de estabilidade)
 echo.
-echo.                                                         %p%[%w%R%p%]%w% Reverter ajustes de rede
+echo.                                                         %p%[%w%R%p%]%w% Reverter Categoria
 echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar ao menu
@@ -35,7 +35,7 @@ set /p input=:
 if /i "%input%"=="1" goto net_do1
 if /i "%input%"=="2" goto net_do2
 if /i "%input%"=="3" goto net_do3
-if /i "%input%"=="R" goto net_dor
+if /i "%input%"=="R" cls & goto net_rev
 if /i "%input%"=="M" cls & goto menu
 goto network
 
@@ -57,10 +57,73 @@ call :artps wifi_apply
 call :art_done
 goto network
 
-:net_dor
+:net_rev
+cls
+echo.
+echo.
+echo.
+echo.                                                             %p%███████╗░  ████████╗  ███████╗░  ████████╗
+echo.                                                             %p%██╔═══██╗  ██╔═════╝  ██╔═══██╗  ██╔═════╝
+echo.                                                             %p%███████╔╝  ██████╗░░  ██║░░░██║  ██████╗░░
+echo.                                                             %p%██╔═══██╗  ██╔═══╝░░  ██║░░░██║  ██╔═══╝░░
+echo.                                                             %p%██║░░░██║  ████████╗  ███████╔╝  ████████╗
+echo.                                                             %p%╚═╝░░░╚═╝  ╚═══════╝  ╚══════╝░  ╚═══════╝
+echo.                                             %b%════════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                         %p%[%w%A%p%]%w% Reverter tudo
+echo.
+echo.                                                         %p%[%w%1%p%]%w% Restaurar Otimizacoes de Rede (placa e TCP)
+echo.
+echo.                                                         %p%[%w%2%p%]%w% Restaurar o DNS
+echo.
+echo.                                                         %p%[%w%3%p%]%w% Restaurar os Ajustes de Wi-Fi
+echo.
+echo.
+echo.                                                         %p%[%w%M%p%]%w% Voltar a Rede
+echo.
+echo.                                             %b%════════════════════════════════════════════════════════════════════════════════
+echo.                                                       %w%Cada item aqui desfaz o que o item de mesmo numero da pagina
+echo.                                                             %w%Rede fez. Se o ART nao aplicou o item, nada muda
+echo.                                             %b%════════════════════════════════════════════════════════════════════════════════
+echo.
+set "input="
+set /p input=:
+if /i "!input!"=="A" goto net_rev_a
+if /i "!input!"=="1" goto net_rev1
+if /i "!input!"=="2" goto net_rev2
+if /i "!input!"=="3" goto net_rev3
+if /i "!input!"=="M" cls & goto network
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto net_rev
+
+:net_rev_a
 cls
 call :artps net_revert
 call :art_done
-goto network
+cls
+goto net_rev
+
+:net_rev1
+cls
+call :artps net_rev_placa
+call :art_done
+cls
+goto net_rev
+
+:net_rev2
+cls
+call :artps net_rev_dns
+call :art_done
+cls
+goto net_rev
+
+:net_rev3
+cls
+call :artps net_rev_wifi
+call :art_done
+cls
+goto net_rev
 
 ::Caixa padrao de conclusao para os menus novos
