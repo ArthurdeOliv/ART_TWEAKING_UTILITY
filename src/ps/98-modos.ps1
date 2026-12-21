@@ -77,4 +77,16 @@ switch ($mode) {
     'kbm_rev_all' { Invoke-KbmAllRevert }
     'snap_win' { Save-WinSnap }
     'win_revert' { Invoke-WinRevert }
+    'snap_pwr_plan' { Save-PwrPlanSnap }
+    'snap_pwr_link' { Save-PwrLinkSnap }
+    'snap_pwr_tel' { Save-PwrTelSnap }
+    'snap_pwr_hib' { Save-PwrHibSnap }
+    'pwr_rev_plan' { Invoke-PwrPlanRevert }
+    'pwr_rev_link' { Invoke-PwrLinkRevert }
+    'pwr_rev_tel' { Invoke-PwrTelRevert }
+    'pwr_rev_hib' { Invoke-PwrHibRevert }
+    'pwr_rev_all' { Invoke-PwrAllRevert }
+    'net_rev_placa' { Invoke-NetPlacaRevert }
+    'net_rev_dns' { Invoke-NetDnsRevert }
+    'net_rev_wifi' { Invoke-NetWifiRevert }
 }
