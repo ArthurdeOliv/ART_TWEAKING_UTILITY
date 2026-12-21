@@ -283,3 +283,246 @@ function Invoke-DiskSsdRevert {
 function Invoke-DiskTempRevert {
     Invoke-GroupRevert 'DISCO: restaurando a pasta Temp' @('disk-temp') 'Faca logoff ou reinicie. A pasta ART_Temp nao e apagada.'
 }
+
+# Varios valores do mesmo caminho de registro.
+function Save-RegSnapMany($g, $path, $names) {
+    foreach ($nm in $names) { Save-RegSnap $g $path $nm }
+}
+
+# ===== Menu 2: Mouse e Teclado (grupos kbm-reg e kbm-fila) =====
+function Save-KbmRegSnap {
+    $g = 'kbm-reg'
+    $acc = 'HKCU:\Control Panel\Accessibility'
+    foreach ($k in @('Keyboard Response', 'ToggleKeys', 'StickyKeys', 'MouseKeys')) { Save-RegSnap $g ($acc + '\' + $k) 'Flags' }
+    Save-RegSnapMany $g 'HKCU:\Control Panel\Mouse' @('MouseSpeed', 'MouseThreshold1', 'MouseThreshold2', 'MouseSensitivity')
+    Save-RegSnapMany $g 'HKCU:\Control Panel\Keyboard' @('KeyboardDelay', 'KeyboardSpeed')
+}
+
+function Save-KbmFilaSnap {
+    $g = 'kbm-fila'
+    Save-RegSnap $g 'HKLM:\SYSTEM\CurrentControlSet\Services\mouclass\Parameters' 'MouseDataQueueSize'
+    Save-RegSnap $g 'HKLM:\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters' 'KeyboardDataQueueSize'
+}
+
+function Invoke-KbmRegRevert {
+    Invoke-GroupRevert 'MOUSE E TECLADO: restaurando os ajustes de registro' @('kbm-reg') 'Faca logoff ou reinicie o PC.'
+}
+
+function Invoke-KbmFilaRevert {
+    Invoke-GroupRevert 'MOUSE E TECLADO: restaurando a fila de dados' @('kbm-fila') 'Reinicie o PC.'
+}
+
+function Invoke-KbmAllRevert {
+    Invoke-GroupRevert 'MOUSE E TECLADO: restaurando todos os ajustes do menu' @('kbm-reg', 'kbm-fila') 'Faca logoff ou reinicie o PC.'
+}
+
+# ===== Menu 3: Ajustes do Windows (um grupo por opcao: win-*, e ui-* nas opcoes 18 a 24) =====
+# O .cmd chama `call :win_snap <opcao>` antes de aplicar; o modo snap_win le o valor atual de cada item (ART_WIN).
+# Efeitos visuais (opcao 2) guardam o proprio original dentro de Invoke-VfxApply; Interface (18 a 24), dentro de Invoke-UiApply.
+
+function Get-WinUserRoot {
+    $sid = [string]$env:USER_SID
+    if (-not $sid) { $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value }
+    return ('Registry::HKEY_USERS\' + $sid)
+}
+
+# Auditoria de eventos: guarda sucesso/falha atuais de uma subcategoria (pelo GUID, que nao depende do idioma do Windows).
+function Save-AudSnap($g, $guid) {
+    if (Test-ArtOwned 'aud' 'auditpol' $guid) { return }
+    $o = @(& auditpol /get ('/subcategory:' + $guid) /r 2>$null)
+    $line = ''
+    foreach ($l in $o) {
+        if (([string]$l) -match [regex]::Escape($guid.Trim('{', '}'))) { $line = [string]$l }
+    }
+    $f = $line -split ','
+    if ($f.Count -lt 5) { return }
+    $txt = [string]$f[4]
+    $none = ($txt -match '(?i)no audit|sem audit|sin audit|aucun|keine')
+    $okS = ($txt -match '(?i)success|xito|sucesso|correct|erfolg|ussite')
+    $okF = ($txt -match '(?i)failure|falha|error|fehler|chec')
+    if ((-not $none) -and (-not $okS) -and (-not $okF)) { return }
+    $sv = 0
+    $fv = 0
+    if ($okS) { $sv = 1 }
+    if ($okF) { $fv = 1 }
+    Add-ArtState $g 'aud' 'auditpol' $guid $true ([string]$sv + ',' + [string]$fv) ''
+}
+
+# Efeitos visuais: valores que as chamadas SystemParametersInfo e o registro gravam.
+function Save-VfxSnap {
+    $g = 'win-vfx'
+    Save-RegSnapMany $g 'HKCU:\Control Panel\Desktop' @('UserPreferencesMask', 'DragFullWindows', 'FontSmoothing')
+    Save-RegSnap $g 'HKCU:\Control Panel\Desktop\WindowMetrics' 'MinAnimate'
+    $e = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer'
+    Save-RegSnap $g ($e + '\VisualEffects') 'VisualFXSetting'
+    Save-RegSnapMany $g ($e + '\Advanced') @('TaskbarAnimations', 'ListviewAlphaSelect', 'ListviewShadow', 'IconsOnly')
+    Save-RegSnapMany $g 'HKCU:\Software\Microsoft\Windows\DWM' @('EnableAeroPeek', 'AlwaysHibernateThumbnails')
+}
+
+function Save-WinSnap {
+    $w = [string]$env:ART_WIN
+    if (-not $w) { $w = 'all' }
+    $all = ($w -eq 'all')
+    $hu = Get-WinUserRoot
+    $cvu = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion'
+    $pol = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows'
+
+    if ($all -or ($w -eq 'vfx')) { Save-VfxSnap }
+
+    if ($all -or ($w -eq 'notif')) {
+        $g = 'win-notif'
+        $ns = $cvu + '\Notifications\Settings'
+        Save-RegSnap $g ($cvu + '\PushNotifications') 'ToastEnabled'
+        Save-RegSnapMany $g $ns @('NOC_GLOBAL_SETTING_ALLOW_NOTIFICATION_SOUND', 'NOC_GLOBAL_SETTING_ALLOW_CRITICAL_TOASTS_ABOVE_LOCK')
+        foreach ($k in @('QuietHours', 'windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel', 'Windows.SystemToast.AutoPlay', 'Windows.SystemToast.LowDisk', 'Windows.SystemToast.Print.Notification', 'Windows.SystemToast.WiFiNetworkManager')) {
+            Save-RegSnap $g ($ns + '\' + $k) 'Enabled'
+        }
+        Save-RegSnap $g 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\Explorer' 'DisableNotificationCenter'
+    }
+
+    if ($all -or ($w -eq 'search')) {
+        $g = 'win-search'
+        Save-RegSnap $g ($cvu + '\Search') 'BingSearchEnabled'
+        Save-RegSnapMany $g 'HKCU:\Software\Microsoft\InputPersonalization' @('RestrictImplicitInkCollection', 'RestrictImplicitTextCollection')
+        Save-RegSnap $g 'HKCU:\Software\Microsoft\Personalization\Settings' 'AcceptedPrivacyPolicy'
+        Save-RegSnapMany $g ($cvu + '\Search') @('CortanaCapabilities', 'IsAssignedAccess', 'IsWindowsHelloActive')
+        Save-RegSnapMany $g ($pol + '\Windows Search') @('AllowSearchToUseLocation', 'ConnectedSearchPrivacy', 'ConnectedSearchSafeSearch', 'ConnectedSearchUseWeb', 'ConnectedSearchUseWebOverMeteredConnections', 'AllowCloudSearch', 'AllowCortanaAboveLock', 'DisableWebSearch', 'DoNotUseWebResults')
+        Save-RegSnap $g 'HKLM:\Software\Microsoft\PolicyManager\default\Experience\AllowCortana' 'value'
+        Save-RegSnap $g 'HKLM:\Software\Policies\Microsoft\SearchCompanion' 'DisableContentFileUpdates'
+    }
+
+    if ($all -or ($w -eq 'transp')) {
+        Save-RegSnap 'win-transp' ($cvu + '\Themes\Personalize') 'EnableTransparency'
+    }
+
+    if ($all -or ($w -eq 'erros')) {
+        $g = 'win-erros'
+        Save-RegSnapMany $g ($pol + '\Windows Error Reporting') @('Disabled', 'DoReport', 'LoggingDisabled')
+        Save-RegSnap $g 'HKLM:\SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting' 'DoReport'
+        Save-RegSnap $g 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting' 'Disabled'
+    }
+
+    if ($all -or ($w -eq 'sync')) {
+        foreach ($k in @('Accessibility', 'AppSync', 'BrowserSettings', 'Credentials', 'DesktopTheme', 'Language', 'PackageState', 'Personalization', 'StartLayout', 'Windows')) {
+            Save-RegSnap 'win-sync' ($cvu + '\SettingSync\Groups\' + $k) 'Enabled'
+        }
+    }
+
+    if ($all -or ($w -eq 'diag')) {
+        foreach ($s in @('DiagTrack', 'dmwappushservice', 'diagnosticshub.standardcollector.service')) {
+            Save-RegSnap 'win-diag' ('HKLM:\SYSTEM\CurrentControlSet\Services\' + $s) 'Start'
+        }
+    }
+
+    if ($all -or ($w -eq 'bg')) {
+        $g = 'win-bg'
+        Save-RegSnap $g ($hu + '\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications') 'GlobalUserDisabled'
+        Save-RegSnap $g ($hu + '\SOFTWARE\Microsoft\Windows\CurrentVersion\Search') 'BackgroundAppGlobalToggle'
+    }
+
+    if ($all -or ($w -eq 'exp')) {
+        $g = 'win-exp'
+        Save-RegSnap $g 'HKLM:\SOFTWARE\Microsoft\PolicyManager\current\device\System' 'AllowExperimentation'
+        Save-RegSnap $g 'HKLM:\SOFTWARE\Microsoft\PolicyManager\default\System\AllowExperimentation' 'value'
+    }
+
+    if ($all -or ($w -eq 'track')) {
+        $g = 'win-track'
+        Save-RegSnap $g ($cvu + '\Privacy') 'TailoredExperiencesWithDiagnosticDataEnabled'
+        Save-RegSnap $g ($cvu + '\Diagnostics\DiagTrack') 'ShowedToastAtLevel'
+        Save-RegSnap $g 'HKCU:\Software\Microsoft\Input\TIPC' 'Enabled'
+        Save-RegSnapMany $g ($pol + '\System') @('UploadUserActivities', 'PublishUserActivities')
+        Save-RegSnap $g 'HKCU:\Control Panel\International\User Profile' 'HttpAcceptLanguageOptOut'
+        Save-RegSnap $g 'HKLM:\System\CurrentControlSet\Control\Diagnostics\Performance' 'DisablediagnosticTracing'
+        Save-RegSnap $g 'HKLM:\Software\Policies\Microsoft\Windows\WDI\{9c5a40da-b965-4fc3-8781-88dd50a6299d}' 'ScenarioExecutionEnabled'
+        Save-TaskSnap $g '\Microsoft\Windows\Application Experience\' 'StartupAppTask'
+        Save-TaskSnap $g '\Microsoft\Windows\DiskDiagnostic\' 'Microsoft-Windows-DiskDiagnosticDataCollector'
+        Save-TaskSnap $g '\Microsoft\Windows\DiskDiagnostic\' 'Microsoft-Windows-DiskDiagnosticResolver'
+        Save-TaskSnap $g '\Microsoft\Windows\Power Efficiency Diagnostics\' 'AnalyzeSystem'
+    }
+
+    if ($all -or ($w -eq 'popup')) {
+        $g = 'win-popup'
+        Save-RegSnapMany $g ($cvu + '\Explorer\Advanced') @('DisallowShaking', 'EnableBalloonTips', 'ShowSyncProviderNotifications')
+        Save-RegSnap $g 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener' 'Value'
+        Save-RegSnap $g ($pol + '\AdvertisingInfo') 'DisabledByGroupPolicy'
+    }
+
+    if ($all -or ($w -eq 'feed')) {
+        $g = 'win-feed'
+        Save-RegSnap $g ($pol + '\Windows Feeds') 'EnableFeeds'
+        Save-RegSnap $g 'HKLM:\SOFTWARE\Policies\Microsoft' 'AllowNewsAndInterests'
+        Save-RegSnap $g ($pol + '\System') 'EnableActivityFeed'
+        Save-RegSnap $g ($cvu + '\AdvertisingInfo') 'Enabled'
+    }
+
+    if ($all -or ($w -eq 'smart')) {
+        $g = 'win-smart'
+        Save-RegSnap $g ($pol + '\System') 'EnableSmartScreen'
+        Save-RegSnap $g 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer' 'SmartScreenEnabled'
+        Save-RegSnap $g ($hu + '\SOFTWARE\Microsoft\Windows\CurrentVersion\AppHost') 'EnableWebContentEvaluation'
+    }
+
+    if ($all -or ($w -eq 'preinst')) {
+        Save-RegSnapMany 'win-preinst' ($cvu + '\ContentDeliveryManager') @('PreInstalledAppsEnabled', 'SilentInstalledAppsEnabled', 'OemPreInstalledAppsEnabled', 'ContentDeliveryAllowed', 'SubscribedContentEnabled', 'PreInstalledAppsEverEnabled')
+    }
+
+    if ($all -or ($w -eq 'share')) {
+        Save-RegSnapMany 'win-share' ($cvu + '\CDP') @('CdpSessionUserAuthzPolicy', 'NearShareChannelUserAuthzPolicy')
+    }
+
+    if ($all -or ($w -eq 'audit')) {
+        $g = 'win-audit'
+        foreach ($guid in @('{0CCE922C-69AE-11D9-BED3-505054503030}', '{0CCE922E-69AE-11D9-BED3-505054503030}', '{0CCE9226-69AE-11D9-BED3-505054503030}', '{0CCE922D-69AE-11D9-BED3-505054503030}', '{0CCE9213-69AE-11D9-BED3-505054503030}', '{0CCE9214-69AE-11D9-BED3-505054503030}', '{0CCE9210-69AE-11D9-BED3-505054503030}', '{0CCE9211-69AE-11D9-BED3-505054503030}', '{0CCE9212-69AE-11D9-BED3-505054503030}')) {
+            Save-AudSnap $g $guid
+        }
+        foreach ($k in @('AutoLogger-Diagtrack-Listener', 'DiagLog', 'Diagtrack-Listener', 'WiFiSession')) {
+            Save-RegSnap $g ('HKLM:\System\CurrentControlSet\Control\WMI\Autologger\' + $k) 'Start'
+        }
+    }
+}
+
+# Opcao do menu 3 -> grupos de estado, titulo e aviso final. As opcoes 18 a 24 usam os mesmos nomes do ART_UI.
+function Get-WinRevertMap {
+    return @{
+        'vfx'     = @{ G = @('win-vfx'); T = 'ANIMACOES: restaurando os efeitos visuais'; X = 'Faca logoff ou reinicie o PC.' }
+        'notif'   = @{ G = @('win-notif'); T = 'NOTIFICACOES: restaurando os valores originais'; X = 'Faca logoff ou reinicie o PC.' }
+        'search'  = @{ G = @('win-search'); T = 'PESQUISA DO WINDOWS: restaurando os valores originais'; X = 'Reinicie o PC.' }
+        'transp'  = @{ G = @('win-transp'); T = 'TRANSPARENCIA: restaurando o valor original'; X = 'Faca logoff ou reinicie o PC.' }
+        'erros'   = @{ G = @('win-erros'); T = 'RELATORIO DE ERROS: restaurando os valores originais'; X = 'Reinicie o PC.' }
+        'sync'    = @{ G = @('win-sync'); T = 'SINCRONIZACAO: restaurando os valores originais'; X = 'Faca logoff ou reinicie o PC.' }
+        'diag'    = @{ G = @('win-diag'); T = 'DIAGNOSTICOS: restaurando os servicos'; X = 'Reinicie o PC.' }
+        'bg'      = @{ G = @('win-bg'); T = 'APPS EM 2O PLANO: restaurando os valores originais'; X = 'Faca logoff ou reinicie o PC.' }
+        'exp'     = @{ G = @('win-exp'); T = 'EXPERIMENTOS: restaurando os valores originais'; X = 'Reinicie o PC.' }
+        'track'   = @{ G = @('win-track'); T = 'RASTREAMENTO: restaurando valores e tarefas agendadas'; X = 'Reinicie o PC.' }
+        'popup'   = @{ G = @('win-popup'); T = 'POP-UPS E MAIS: restaurando os valores originais'; X = 'Faca logoff ou reinicie o PC.' }
+        'feed'    = @{ G = @('win-feed'); T = 'FEED DE ATIVIDADES: restaurando os valores originais'; X = 'Reinicie o PC.' }
+        'smart'   = @{ G = @('win-smart'); T = 'SMARTSCREEN: restaurando os valores originais'; X = 'Reinicie o PC.' }
+        'preinst' = @{ G = @('win-preinst'); T = 'APPS PRE-INSTALADOS: reativando a reinstalacao'; X = 'Faca logoff ou reinicie o PC.' }
+        'share'   = @{ G = @('win-share'); T = 'EXPERIENCIAS COMPARTILHADAS: restaurando os valores originais'; X = 'Faca logoff ou reinicie o PC.' }
+        'audit'   = @{ G = @('win-audit'); T = 'REGISTRO DE EVENTOS: restaurando a auditoria'; X = 'Reinicie o PC.' }
+        'ext'     = @{ G = @('ui-ext'); T = 'EXTENSOES DE ARQUIVOS: restaurando o valor original'; X = '' }
+        'homegal' = @{ G = @('ui-homegal'); T = 'HOME E GALERIA DO EXPLORER: restaurando'; X = '' }
+        'endtask' = @{ G = @('ui-endtask'); T = 'FINALIZAR TAREFA NA BARRA: restaurando'; X = '' }
+        'left'    = @{ G = @('ui-left'); T = 'BARRA DE TAREFAS: restaurando o alinhamento'; X = '' }
+        'recent'  = @{ G = @('ui-recent'); T = 'APPS RECENTES NO INICIAR: restaurando'; X = '' }
+        'sethome' = @{ G = @('ui-sethome'); T = 'HOME DAS CONFIGURACOES: restaurando'; X = '' }
+        'snap'    = @{ G = @('ui-snap'); T = 'SNAP LAYOUT: restaurando'; X = '' }
+    }
+}
+
+function Invoke-WinRevert {
+    $w = [string]$env:ART_WIN
+    $map = Get-WinRevertMap
+    if ($w -eq 'all') {
+        $groups = @('ui')
+        foreach ($k in $map.Keys) { $groups += $map[$k].G }
+        Invoke-GroupRevert 'AJUSTES DO WINDOWS: restaurando todos os valores originais' $groups 'Alguns itens so valem apos logoff ou reiniciar o PC.'
+        return
+    }
+    if (-not $map.ContainsKey($w)) {
+        Write-Warn2 ('Opcao desconhecida na reversao do menu 3: ' + $w)
+        return
+    }
+    Invoke-GroupRevert $map[$w].T $map[$w].G $map[$w].X
+}
