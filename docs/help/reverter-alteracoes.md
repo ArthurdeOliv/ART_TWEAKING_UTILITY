@@ -41,6 +41,14 @@ Opção **R**: menu de reversão com os itens **1** (plano de energia), **2** (P
 
 Opção **R**: menu de reversão com os itens **1** (placa e TCP), **2** (DNS), **3** (Wi-Fi) e **A** (reverter tudo). Ajustes feitos por versões anteriores só voltam pelo **A**.
 
+### Gerenciador de inicialização
+
+Opção **R** dentro do gerenciador: mostra os itens que o ART ligou ou desligou, com os mesmos números da lista. Digite o número para restaurar aquele item, **A** para reverter tudo e **M** para voltar. Itens alterados por versões antigas do ART ou pelo Gerenciador de Tarefas não aparecem, e a mudança vale no próximo boot.
+
+### Limpeza, Corrigir arquivos e Relatório
+
+Esses três menus não têm a opção **R**. A limpeza apaga arquivos, os reparos trocam arquivos do sistema e o Relatório só lê informações, então não há configuração para desfazer. Para voltar a um estado anterior do sistema, use o ponto de restauração.
+
 ### Backup / Restauração (opção P)
 
 - Criação de ponto de restauração do Windows.
