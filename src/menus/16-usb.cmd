@@ -72,6 +72,7 @@ goto menu
 
 :k1
 cls
+call :artps snap_kbm
 echo.
 echo.
 echo.
