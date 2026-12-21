@@ -150,6 +150,15 @@ function Restore-ArtState($groups) {
                 & powercfg /setactive $x.P | Out-Null
                 $n++
             }
+            'aud' {
+                $parts = ([string]$x.V) -split ','
+                $sOpt = 'disable'
+                $fOpt = 'disable'
+                if ($parts[0] -eq '1') { $sOpt = 'enable' }
+                if ($parts[1] -eq '1') { $fOpt = 'enable' }
+                & auditpol /set ('/subcategory:' + [string]$x.N) ('/success:' + $sOpt) ('/failure:' + $fOpt) | Out-Null
+                $n++
+            }
         }
     }
     Save-ArtState $keep
