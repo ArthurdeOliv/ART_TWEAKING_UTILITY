@@ -17,7 +17,13 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração. 
 
 ### Ajustes do Windows
 
-Opção **R** (Reverter Categoria): abre o menu **Reversões / Correções**, que desfaz ajustes específicos de várias abas (planos de energia, apps, Xbox, GameDVR, notificações, Bluetooth, hibernação, manutenção, impressão e mapas, SmartScreen, diagnósticos, relatório de erros, ajustes do Windows 11, interface do Windows, Windows Update e de energia, Idle Power Management do StorPort, Rede, Jogos e Tela, Disco, CPU extra e GPU integrada Intel).
+Opção **R** (Reverter Categoria): abre o menu de reversão do próprio menu 3, com os mesmos números (item 1 desfaz o 1, e assim por diante), **A** para reverter tudo e **M** para voltar.
+
+O menu geral **Reversões / Correções** continua disponível e desfaz ajustes específicos de várias abas (planos de energia, apps, Xbox, GameDVR, notificações, Bluetooth, hibernação, manutenção, impressão e mapas, SmartScreen, diagnósticos, relatório de erros, ajustes do Windows 11, interface do Windows, Windows Update e de energia, Idle Power Management do StorPort, Rede, Jogos e Tela, Disco, CPU extra e GPU integrada Intel).
+
+### Mouse e teclado
+
+Opção **R**: menu de reversão com o item **1** (ajustes de registro de mouse e teclado), o **2** (fila de dados) e **A** (reverter tudo). O ART restaura os valores que guardou antes de aplicar.
 
 ### Debloat
 
