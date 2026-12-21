@@ -5,6 +5,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [0.2.5] - 2026-12-21
+
 ### Adicionado
 - **Menu 15, Windows Update:** não enviar atualizações a outros PCs (Otimização de Entrega), não baixar atualizações em rede limitada, não instalar drivers pelo Windows Update, adiar atualizações de recursos por 1 ano e permitir pausar atualizações por mais tempo. Tudo por política ou registro. Fica só no Manual, fora dos perfis. "Desativar atualizações" ainda não existe.
 - **Menu de reversão por menu:** a opção **R** do Windows Update abre um menu igual ao dele, em que cada item desfaz o item de mesmo número e **A** reverte tudo, como já era no Debloat. Cada função guarda o estado em um grupo próprio (`wu-entrega`, `wu-limitada`, `wu-drivers`, `wu-seguranca`, `wu-pausa`). A regra, e o que falta nos outros menus, está em `docs/architecture/reversao-por-menu.md`.
