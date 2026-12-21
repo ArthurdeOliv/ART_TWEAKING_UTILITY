@@ -142,6 +142,18 @@ function Restore-ArtState($groups) {
                 Enable-PnpDevice -InstanceId ([string]$x.P) -Confirm:$false
                 $n++
             }
+            'plan' {
+                & powercfg /setactive ([string]$x.V) | Out-Null
+                $n++
+            }
+            'hib' {
+                if ($x.V -eq 'True') { & powercfg /h on | Out-Null }
+                $n++
+            }
+            'tcp' {
+                Reset-NetTcpGlobal
+                $n++
+            }
             'pcfg' {
                 $parts = ([string]$x.N) -split '\|'
                 $vals = ([string]$x.V) -split ','
