@@ -5,6 +5,8 @@
 #           Peek, retangulo de selecao translucido, sombras sob janelas e mouse, rolagem suave, miniaturas salvas da barra.
 # Marca: conteudo da janela ao arrastar, miniaturas em vez de icones, fontes suaves, sombras nos rotulos de icones.
 function Invoke-VfxApply {
+    # Guarda o valor original (grupo win-vfx) antes de mexer: e o que o menu 3, item 2 da reversao restaura
+    Save-VfxSnap
     # O comando antigo rodava em um processo proprio, com os erros visiveis; mantemos esse comportamento.
     $ErrorActionPreference = 'Continue'
     Add-Type -Name N -Namespace U -MemberDefinition '[DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint a, uint b, IntPtr c, uint d);'
