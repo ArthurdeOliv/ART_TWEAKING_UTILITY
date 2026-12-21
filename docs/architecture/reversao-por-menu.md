@@ -2,6 +2,8 @@
 
 Regra do projeto: **todo menu de ajustes tem a opção R**, e ela abre o menu de reversão desse menu.
 
+**Exceção:** os menus que não alteram configurações ficam sem R: **4 Limpeza** (apaga arquivos), **13 Corrigir arquivos** (repara o sistema) e **16 Relatório / Checagens** (só lê informações). A página de cada um em `docs/user/menus/` explica o motivo. Um menu novo só entra nessa exceção se também não tiver nada para desfazer.
+
 ## Como o menu de reversão deve ser
 
 - **Mesmo banner** do menu, para o usuário saber onde está.
@@ -10,6 +12,7 @@ Regra do projeto: **todo menu de ajustes tem a opção R**, e ela abre o menu de
 - Rodapé: "Cada item aqui desfaz o que o item de mesmo numero da pagina X fez".
 - **Reversão por função:** cada função guarda o estado em um grupo próprio de `Set-RegVal` (ex.: `wu-entrega`, `wu-limitada`) e a reversão chama `Restore-ArtState` só com aquele grupo. O revert de perfil (R do resumo) continua desfazendo todos os grupos.
 - **Menu com um item só** mostra apenas o **[1]** e o **[M]**: o **[A]** seria igual ao item 1, então só aparece em menus com dois ou mais itens (GPU e Disco).
+- **Gerenciador de inicialização (menu 6):** não tem tela em Batch. O **R** fica dentro do próprio gerenciador (PowerShell) e mostra a lista de reversão com os mesmos números da lista, só dos itens que o ART alterou. Cada item tem o seu grupo de estado (`startup-<hash>`, função `Get-StartupGroup` em `src/ps/01-gerenciador-inicializacao.ps1`), gravado por `Save-RegSnap` antes de ligar ou desligar; o número restaura aquele grupo e **A** restaura todos os `startup-*`.
 - **Guardar o original antes de aplicar:** nos menus feitos em Batch (Otimizações gerais, RAM, GPU, CPU, USB, Disco), o `.cmd` chama `call :artps snap_<menu>` **antes** do primeiro ajuste. O modo `snap_*` (`src/ps/21-reversao-menus.ps1`) só lê o valor atual e grava no estado (`Save-RegSnap`, `Save-BcdSnap`, `Save-FsuSnap`, `Save-MmaSnap`, `Save-TaskSnap`, `Save-PowerSnap`). O `.cmd` continua aplicando como antes.
 - **Estados que não são valor de Registro:** `plan` (plano de energia ativo antes do ART trocar; a reversão ativa esse plano de novo), `hib` (hibernação ligada antes do `powercfg /h off`; a reversão faz `powercfg /h on`) e `tcp` (o ART mexeu no TCP global; a reversão volta ao padrão do Windows com `Reset-NetTcpGlobal`). Os dois primeiros são gravados pelos modos `snap_pwr_*` (menu 10); o `tcp` é gravado por `Invoke-NetApply`.
 - **Menus feitos em PowerShell (Rede, Windows Update):** a própria função grava o estado ao aplicar, em um grupo por função (`net-placa`, `net-dns` e `wifi` no menu 14), sem modo `snap_*`. O grupo antigo `net` (placa e DNS juntos) só é restaurado por **[A]**.
@@ -28,21 +31,21 @@ Modelos para copiar: `:debloat_revert` em `src/menus/07-debloat.cmd` e `:wupd_re
 | 1 Otimizações gerais | **menu de reversão** (item 1) | nada |
 | 2 Mouse e teclado | **menu de reversão por item** (1, 2 e A) | nada |
 | 3 Ajustes do Windows | **menu de reversão por item** (1 a 24 e A) | nada |
-| 4 Limpeza do PC | não tem | sem volta por natureza (apaga arquivos): avisar na tela |
+| 4 Limpeza do PC | sem R (exceção da regra) | nada: apaga arquivos, não há o que desfazer |
 | 5 Memória/RAM | **menu de reversão** (item 1 desfaz as opções 1 a 9) | nada |
-| 6 Gerenciador de inicialização | não tem | conferir se a própria tela já liga e desliga cada item |
+| 6 Gerenciador de inicialização | **lista de reversão dentro do gerenciador** (itens alterados pelo ART e A) | nada |
 | 7 Ajustes de GPU | **menu de reversão por item** (1 a 6 e A) | nada |
 | 8 Ajustes de CPU | **menu de reversão** (item 1) | nada |
 | 9 Ajustes de USB | **menu de reversão** (item 1) | nada |
 | 10 Ajustes de energia | **menu de reversão por item** (1 a 4 e A) | nada |
 | 11 Debloat | **menu de reversão por item** | nada (é o modelo) |
 | 12 Ajustes de disco | **menu de reversão por item** (1 a 6 e A; 1 e 4 avisam que não têm volta) | nada |
-| 13 Corrigir arquivos | não tem | sem volta por natureza (repara arquivos): avisar na tela |
+| 13 Corrigir arquivos | sem R (exceção da regra) | nada: repara arquivos do sistema |
 | 14 Ajustes de rede | **menu de reversão por item** (1 a 3 e A) | nada |
 | 15 Windows Update | **menu de reversão por item** | nada |
-| 16 Relatório / Checagens | não tem | não se aplica: só lê informações |
+| 16 Relatório / Checagens | sem R (exceção da regra) | nada: só lê informações |
 
-Cada menu pendente entra em um pull request próprio, com a reversão testada em máquina virtual.
+Nenhum menu está pendente. Cada menu novo entra em um pull request próprio, com a reversão testada em máquina virtual.
 
 ---
 
