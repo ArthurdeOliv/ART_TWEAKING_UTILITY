@@ -28,7 +28,7 @@ function Set-BestLink($a) {
     }
     if ($cands.Count -eq 0) { return 'este adaptador so tem Auto Negotiation ou ate 100 Mbps (mantido em Auto)' }
     $orig = [string]$p.RegistryValue
-    Add-ArtState 'net' 'adv' $a.Name '*SpeedDuplex' $true $orig ''
+    Add-ArtState 'net-placa' 'adv' $a.Name '*SpeedDuplex' $true $orig ''
     foreach ($c in ($cands | Sort-Object Speed -Descending)) {
         Set-NetAdapterAdvancedProperty -Name $a.Name -RegistryKeyword '*SpeedDuplex' -RegistryValue $c.Reg -NoRestart
         Restart-NetAdapter -Name $a.Name
@@ -65,7 +65,7 @@ function Invoke-NetApply {
                 if ($null -eq $target) {
                     Write-Warn2 ('Nao consegui desativar (valor "desligado" desconhecido): ' + $dn)
                 } elseif ([string]$p.RegistryValue -ne $target) {
-                    Add-ArtState 'net' 'adv' $a.Name $kw $true ([string]$p.RegistryValue) ''
+                    Add-ArtState 'net-placa' 'adv' $a.Name $kw $true ([string]$p.RegistryValue) ''
                     Set-NetAdapterAdvancedProperty -Name $a.Name -RegistryKeyword $kw -RegistryValue $target -NoRestart
                     Write-Ok ('Desativado: ' + $dn)
                     $off++
@@ -79,7 +79,7 @@ function Invoke-NetApply {
         # RSS e filas
         $rssP = $props | Where-Object { $_.RegistryKeyword -eq '*RSS' } | Select-Object -First 1
         if ($rssP -and ([string]$rssP.RegistryValue -ne '1') -and (@($rssP.ValidRegistryValues) -contains '1')) {
-            Add-ArtState 'net' 'adv' $a.Name '*RSS' $true ([string]$rssP.RegistryValue) ''
+            Add-ArtState 'net-placa' 'adv' $a.Name '*RSS' $true ([string]$rssP.RegistryValue) ''
             Set-NetAdapterAdvancedProperty -Name $a.Name -RegistryKeyword '*RSS' -RegistryValue '1' -NoRestart
             Write-Ok 'RSS (Receive Side Scaling) ativado'
             $off++
@@ -88,7 +88,7 @@ function Invoke-NetApply {
         if ($qP) {
             $valid = @(@($qP.ValidRegistryValues) | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ } | Where-Object { $_ -le 4 } | Sort-Object -Descending)
             if (($valid.Count -gt 0) -and ([string]$qP.RegistryValue -ne [string]$valid[0])) {
-                Add-ArtState 'net' 'adv' $a.Name '*NumRssQueues' $true ([string]$qP.RegistryValue) ''
+                Add-ArtState 'net-placa' 'adv' $a.Name '*NumRssQueues' $true ([string]$qP.RegistryValue) ''
                 Set-NetAdapterAdvancedProperty -Name $a.Name -RegistryKeyword '*NumRssQueues' -RegistryValue ([string]$valid[0]) -NoRestart
                 Write-Ok ('Filas RSS: ' + $valid[0])
                 $off++
@@ -96,7 +96,7 @@ function Invoke-NetApply {
         }
         $rss = Get-NetAdapterRss -Name $a.Name
         if ($rss -and (-not $rss.Enabled)) {
-            Add-ArtState 'net' 'rss' $a.Name 'Enabled' $true 'False' ''
+            Add-ArtState 'net-placa' 'rss' $a.Name 'Enabled' $true 'False' ''
             Enable-NetAdapterRss -Name $a.Name
             Write-Ok 'RSS habilitado no adaptador'
         }
@@ -105,7 +105,7 @@ function Invoke-NetApply {
         $cls = 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}'
         foreach ($k in @(Get-ChildItem -LiteralPath $cls | Where-Object { $_.PSChildName -match '^\d{4}$' })) {
             if ($k.GetValue('NetCfgInstanceId') -eq $a.InterfaceGuid) {
-                Set-RegVal 'net' $k.PSPath 'PnPCapabilities' 24 'DWord'
+                Set-RegVal 'net-placa' $k.PSPath 'PnPCapabilities' 24 'DWord'
                 Write-Ok 'Windows nao pode mais desligar a placa para economizar energia'
             }
         }
@@ -113,9 +113,9 @@ function Invoke-NetApply {
         # Nagle
         $ifk = 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\' + $a.InterfaceGuid
         if (Test-Path -LiteralPath $ifk) {
-            Set-RegVal 'net' $ifk 'TcpAckFrequency' 1 'DWord'
-            Set-RegVal 'net' $ifk 'TCPNoDelay' 1 'DWord'
-            Set-RegVal 'net' $ifk 'TcpDelAckTicks' 0 'DWord'
+            Set-RegVal 'net-placa' $ifk 'TcpAckFrequency' 1 'DWord'
+            Set-RegVal 'net-placa' $ifk 'TCPNoDelay' 1 'DWord'
+            Set-RegVal 'net-placa' $ifk 'TcpDelAckTicks' 0 'DWord'
             Write-Ok 'Algoritmo de Nagle desativado (TcpAckFrequency, TCPNoDelay)'
         }
 
@@ -131,6 +131,7 @@ function Invoke-NetApply {
     & netsh int tcp set global ecncapability=enabled | Out-Null
     & netsh int tcp set global rss=enabled | Out-Null
     & netsh int tcp set global rsc=disabled | Out-Null
+    Add-ArtState 'net-placa' 'tcp' 'global' 'padrao' $true 'windows' ''
     Write-Ok 'TCP global: autotuning normal, ECN ativado, RSS ativado, RSC desativado'
     & ipconfig /flushdns | Out-Null
     Write-Ok 'Cache de DNS limpo'
@@ -189,23 +190,57 @@ function Invoke-DnsTest {
         $ifk = 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\' + $a.InterfaceGuid
         $ns = ''
         if (Test-Path -LiteralPath $ifk) { $ns = [string](Get-ItemProperty -LiteralPath $ifk).NameServer }
-        Add-ArtState 'net' 'dns' $a.Name 'DNS' $true $ns ''
+        Add-ArtState 'net-dns' 'dns' $a.Name 'DNS' $true $ns ''
         Set-DnsClientServerAddress -InterfaceIndex $a.ifIndex -ServerAddresses $best.Ips
         Write-Ok ('DNS aplicado em ' + $a.Name)
     }
     & ipconfig /flushdns | Out-Null
 }
 
-function Invoke-NetRevert {
-    Write-Title 'REDE: revertendo ajustes'
-    $n = @(Restore-ArtState @('net', 'wifi'))[-1]
+# TCP global de volta ao padrao do Windows (o que a opcao 1 do menu de Rede mexe).
+function Reset-NetTcpGlobal {
     & netsh int tcp set global autotuninglevel=normal | Out-Null
     & netsh int tcp set global ecncapability=disabled | Out-Null
     & netsh int tcp set global rss=enabled | Out-Null
     & netsh int tcp set global rsc=enabled | Out-Null
+}
+
+function Restart-NetAdaptersUp {
     foreach ($a in @(Get-NetAdapter -Physical | Where-Object { $_.Status -eq 'Up' })) { Restart-NetAdapter -Name $a.Name }
+}
+
+# Reverter tudo do menu 14. O grupo 'net' e o antigo (placa e DNS juntos, de antes de cada funcao ter o seu).
+function Invoke-NetRevert {
+    Write-Title 'REDE: revertendo ajustes'
+    $n = @(Restore-ArtState @('net', 'net-placa', 'net-dns', 'wifi'))[-1]
+    Reset-NetTcpGlobal
+    Restart-NetAdaptersUp
     & ipconfig /flushdns | Out-Null
     Write-Ok ('Itens restaurados: ' + $n + ' (e TCP global voltou ao padrao do Windows)')
+}
+
+# Opcao 1 do menu 14 (placa e TCP): grupo net-placa.
+function Invoke-NetPlacaRevert {
+    Write-Title 'REDE: restaurando as otimizacoes da placa e do TCP'
+    $n = @(Restore-ArtState @('net-placa'))[-1]
+    if ([int]$n -gt 0) { Restart-NetAdaptersUp }
+    Show-RevertResult $n 'A placa reiniciou e a conexao pode ter caido por alguns segundos.'
+}
+
+# Opcao 2 do menu 14 (DNS): grupo net-dns.
+function Invoke-NetDnsRevert {
+    Write-Title 'REDE: restaurando o DNS'
+    $n = @(Restore-ArtState @('net-dns'))[-1]
+    if ([int]$n -gt 0) { & ipconfig /flushdns | Out-Null }
+    Show-RevertResult $n 'O cache de DNS foi limpo.'
+}
+
+# Opcao 3 do menu 14 (Wi-Fi): grupo wifi.
+function Invoke-NetWifiRevert {
+    Write-Title 'REDE: restaurando os ajustes de Wi-Fi'
+    $n = @(Restore-ArtState @('wifi'))[-1]
+    if ([int]$n -gt 0) { Restart-NetAdaptersUp }
+    Show-RevertResult $n 'O adaptador reiniciou e a conexao pode ter caido por alguns segundos.'
 }
 
 # ---------- WI-FI ----------
