@@ -75,7 +75,7 @@ if /i %input% == 22 goto ui5
 if /i %input% == 23 goto ui6
 if /i %input% == 24 goto ui7
 if /i %input% == M cls & goto menu
-if /i %input% == R cls & goto :revert
+if /i %input% == R cls & goto win_rev
 ) ELSE (
 echo Entrada invalida & goto MisspellRedirect5
 
@@ -91,6 +91,7 @@ goto :3
 
 
 :w4
+call :win_snap search
 echo %w% - Otimizando Pesquisa do Windows%b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v "BingSearchEnabled" /t REG_DWORD /d "0" /f
 Reg.exe add "HKCU\Software\Microsoft\InputPersonalization" /v "RestrictImplicitInkCollection" /t REG_DWORD /d "1" /f
@@ -122,6 +123,7 @@ cls
 goto windows
 
 :w20
+call :win_snap audit
 echo %w% - Registrando apenas eventos de falha importantes %b%
 Auditpol /set /subcategory:"Process Termination" /success:Disable /failure:Enable
 Auditpol /set /subcategory:"RPC Events" /success:Disable /failure:Enable
@@ -168,6 +170,7 @@ if /i %input% == N cls & goto windows
 
 :waa
 cls
+call :win_snap all
 
 echo %w% - Otimizando Pesquisa do Windows%b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v "BingSearchEnabled" /t REG_DWORD /d "0" /f
@@ -317,6 +320,7 @@ goto menu
 
 
 :w19
+call :win_snap share
 echo %w%- Desativando Experiencias Compartilhadas %b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CDP" /v "CdpSessionUserAuthzPolicy" /t REG_DWORD /d "0" /f 
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CDP" /v "NearShareChannelUserAuthzPolicy" /t REG_DWORD /d "0" /f
@@ -331,6 +335,7 @@ cls
 goto :windows
 
 :w17
+call :win_snap smart
 echo %w%- Desativando SmartScreen do Windows %b%
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "EnableSmartScreen" /t REG_DWORD /d "0" /f 
 Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer" /v "SmartScreenEnabled" /t REG_SZ /d "Off" /f 
@@ -346,6 +351,7 @@ cls
 goto :windows
 
 :w18
+call :win_snap preinst
 echo %w%- Impedindo a reinstalacao de apps pre-instalados %b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "PreInstalledAppsEnabled" /t REG_DWORD /d "0" /f 
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SilentInstalledAppsEnabled" /t REG_DWORD /d "0" /f 
@@ -368,6 +374,7 @@ goto :windows
 
 :w10
 cls
+call :win_snap bg
 echo %w%- Desativando Apps em Segundo Plano %b%
 Reg.exe add "HKU\!USER_SID!\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" /v "GlobalUserDisabled" /t REG_DWORD /d "1" /f 
 Reg.exe add "HKU\!USER_SID!\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v "BackgroundAppGlobalToggle" /t REG_DWORD /d "0" /f 
@@ -386,6 +393,7 @@ goto :windows
  
 :w1
 cls
+call :win_snap transp
 echo %w%- Desativando Transparencia %b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize" /v "EnableTransparency" /t REG_DWORD /d "0" /f
 
@@ -404,6 +412,7 @@ goto :windows
 
 :w14
 cls
+call :win_snap track
 echo %w% - Desativando Rastreamento e alguns diagnosticos%b%
 Reg.exe add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Privacy" /v "TailoredExperiencesWithDiagnosticDataEnabled" /t REG_DWORD /d "0" /f
 Reg.exe add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack" /v "ShowedToastAtLevel" /t REG_DWORD /d "1" /f
@@ -475,4 +484,243 @@ set "ART_UI="
 call :art_done
 cls
 goto :windows
+
+
+:win_rev
+cls
+echo.
+echo.
+echo.
+echo.                                             %p%░██╗░░░░░░░██╗    ██╗    ███╗░░██╗    █████████╗░   ░████████╗░   ░██╗░░░░░░░██╗   ░█████████╗
+echo.                                             %p%░██║░░██╗░░██║    ██║    ████╗░██║    ██╔═════██╗   ██╔═════██╗   ░██║░░██╗░░██║   ██╔═══════╝
+echo.                                             %p%░╚██╗████╗██╔╝    ██║    ██╔██╗██║    ██║░░░░░██║   ██║░░░░░██║   ░╚██╗████╗██╔╝   ╚████████╗░
+echo.                                             %p%░░████╔═████║░    ██║    ██║╚████║    ██║░░░░░██║   ██║░░░░░██║   ░░████╔═████║░   ░╚══════██╗
+echo.                                             %p%░░╚██╔╝░╚██╔╝░    ██║    ██║░╚███║    █████████╔╝   ╚████████╔╝   ░░╚██╔╝░╚██╔╝░   █████████╔╝
+echo.                                             %p%░░░╚═╝░░░╚═╝░░    ╚═╝    ╚═╝░░╚══╝    ╚════════╝░   ░╚═══════╝░   ░░░╚═╝░░░╚═╝░░   ╚════════╝░
+echo.                                             %b%══════════════════════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                      %p%[%w%A%p%]%w% Reverter tudo
+echo.
+echo.                                                      %p%[%w%1%p%]%w% Restaurar Ajustes do Windows 11         %p%[%w%2%p%]%w% Restaurar Animacoes
+echo.
+echo.                                                      %p%[%w%3%p%]%w% Restaurar Notificacoes                  %p%[%w%4%p%]%w% Restaurar Pesquisa do Windows
+echo.
+echo.                                                      %p%[%w%5%p%]%w% Restaurar Transparencia                 %p%[%w%6%p%]%w% Restaurar Rel. de Erros
+echo.
+echo.                                                      %p%[%w%7%p%]%w% Restaurar Sincronizacao                 %p%[%w%8%p%]%w% Restaurar Diagnosticos
+echo.
+echo.                                                      %p%[%w%9%p%]%w% Restaurar Apps em 2o Plano              %p%[%w%10%p%]%w% Restaurar Experimentos
+echo.
+echo.                                                      %p%[%w%11%p%]%w% Restaurar Rastreamento                 %p%[%w%12%p%]%w% Restaurar Pop-ups e mais
+echo.
+echo.                                                      %p%[%w%13%p%]%w% Restaurar Feed de Atividades           %p%[%w%14%p%]%w% Restaurar SmartScreen
+echo.
+echo.                                                      %p%[%w%15%p%]%w% Reativar Apps Pre-instalados           %p%[%w%16%p%]%w% Restaurar Exp. Compart.
+echo.
+echo.                                                      %p%[%w%17%p%]%w% Restaurar Registro de Eventos          %p%[%w%18%p%]%w% Restaurar Extensoes de Arquivos
+echo.
+echo.                                                      %p%[%w%19%p%]%w% Restaurar Home e Galeria               %p%[%w%20%p%]%w% Restaurar Finalizar Tarefa
+echo.
+echo.                                                      %p%[%w%21%p%]%w% Restaurar Barra de Tarefas             %p%[%w%22%p%]%w% Restaurar Apps Recentes
+echo.
+echo.                                                      %p%[%w%23%p%]%w% Restaurar Home das Config.             %p%[%w%24%p%]%w% Restaurar Snap Layout
+echo.
+echo.
+echo.                                                      %p%[%w%M%p%]%w% Voltar a Ajustes do Windows
+echo.
+echo.                                             %b%══════════════════════════════════════════════════════════════════════════════════════════════
+echo.                                                  %w%Cada item aqui desfaz o que o item de mesmo numero da pagina Ajustes do Windows fez
+echo.                                                                    %w%Se o ART nao aplicou o item neste PC, nada muda
+echo.                                                    %w%Itens 18 a 24 reiniciam o Explorer: a barra de tarefas some por alguns segundos
+echo.                                             %b%══════════════════════════════════════════════════════════════════════════════════════════════
+echo.
+set "input="
+set /p input=:
+if /i "!input!"=="A" goto win_rev_a
+if /i "!input!"=="1" goto win_rev1
+if /i "!input!"=="2" goto win_rev2
+if /i "!input!"=="3" goto win_rev3
+if /i "!input!"=="4" goto win_rev4
+if /i "!input!"=="5" goto win_rev5
+if /i "!input!"=="6" goto win_rev6
+if /i "!input!"=="7" goto win_rev7
+if /i "!input!"=="8" goto win_rev8
+if /i "!input!"=="9" goto win_rev9
+if /i "!input!"=="10" goto win_rev10
+if /i "!input!"=="11" goto win_rev11
+if /i "!input!"=="12" goto win_rev12
+if /i "!input!"=="13" goto win_rev13
+if /i "!input!"=="14" goto win_rev14
+if /i "!input!"=="15" goto win_rev15
+if /i "!input!"=="16" goto win_rev16
+if /i "!input!"=="17" goto win_rev17
+if /i "!input!"=="18" goto win_rev18
+if /i "!input!"=="19" goto win_rev19
+if /i "!input!"=="20" goto win_rev20
+if /i "!input!"=="21" goto win_rev21
+if /i "!input!"=="22" goto win_rev22
+if /i "!input!"=="23" goto win_rev23
+if /i "!input!"=="24" goto win_rev24
+if /i "!input!"=="M" cls & goto windows
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto win_rev
+
+:win_rev_a
+cls
+set "ART_WIN=all"
+call :artps win_revert
+set "ART_WIN="
+if %WINBUILD% LSS 22000 (call :restart_explorer) else (call :w11_revert_run)
+call :art_done
+cls
+goto win_rev
+
+:win_rev1
+cls
+if %WINBUILD% LSS 22000 goto win_rev1_old
+call :w11_revert_run
+call :art_done
+cls
+goto win_rev
+
+:win_rev1_old
+echo.
+echo %w% - Estes ajustes sao so para Windows 11. Sua build do Windows e %WINBUILD%: nada a restaurar%b%
+timeout /t 3 /nobreak >nul
+cls
+goto win_rev
+
+:win_rev2
+cls
+call :win_rev_do vfx
+goto win_rev
+
+:win_rev3
+cls
+call :win_rev_do notif
+goto win_rev
+
+:win_rev4
+cls
+call :win_rev_do search
+goto win_rev
+
+:win_rev5
+cls
+call :win_rev_do transp
+goto win_rev
+
+:win_rev6
+cls
+call :win_rev_do erros
+goto win_rev
+
+:win_rev7
+cls
+call :win_rev_do sync
+goto win_rev
+
+:win_rev8
+cls
+call :win_rev_do diag
+goto win_rev
+
+:win_rev9
+cls
+call :win_rev_do bg
+goto win_rev
+
+:win_rev10
+cls
+call :win_rev_do exp
+goto win_rev
+
+:win_rev11
+cls
+call :win_rev_do track
+goto win_rev
+
+:win_rev12
+cls
+call :win_rev_do popup
+goto win_rev
+
+:win_rev13
+cls
+call :win_rev_do feed
+goto win_rev
+
+:win_rev14
+cls
+call :win_rev_do smart
+goto win_rev
+
+:win_rev15
+cls
+call :win_rev_do preinst
+goto win_rev
+
+:win_rev16
+cls
+call :win_rev_do share
+goto win_rev
+
+:win_rev17
+cls
+call :win_rev_do audit
+goto win_rev
+
+:win_rev18
+cls
+call :win_rev_do ext exp
+goto win_rev
+
+:win_rev19
+cls
+call :win_rev_do homegal exp
+goto win_rev
+
+:win_rev20
+cls
+call :win_rev_do endtask exp
+goto win_rev
+
+:win_rev21
+cls
+call :win_rev_do left exp
+goto win_rev
+
+:win_rev22
+cls
+call :win_rev_do recent exp
+goto win_rev
+
+:win_rev23
+cls
+call :win_rev_do sethome
+goto win_rev
+
+:win_rev24
+cls
+call :win_rev_do snap exp
+goto win_rev
+
+::Subrotina: restaura o grupo da opcao (ART_WIN), reinicia o Explorer se pedido (exp) e mostra o aviso de concluido
+:win_rev_do
+set "ART_WIN=%~1"
+call :artps win_revert
+if /i "%~2"=="exp" call :restart_explorer
+set "ART_WIN="
+call :art_done
+cls
+exit /b
+
+::Subrotina: guarda o valor original da opcao (ou all) antes de aplicar. Nao muda nada no sistema
+:win_snap
+set "ART_WIN=%~1"
+call :artps snap_win
+set "ART_WIN="
+exit /b
 
