@@ -70,4 +70,11 @@ switch ($mode) {
     'disk_rev_storport' { Invoke-DiskStorportRevert }
     'disk_rev_ssd' { Invoke-DiskSsdRevert }
     'disk_rev_temp' { Invoke-DiskTempRevert }
+    'snap_kbm' { Save-KbmRegSnap }
+    'snap_kbmq' { Save-KbmFilaSnap }
+    'kbm_rev_reg' { Invoke-KbmRegRevert }
+    'kbm_rev_fila' { Invoke-KbmFilaRevert }
+    'kbm_rev_all' { Invoke-KbmAllRevert }
+    'snap_win' { Save-WinSnap }
+    'win_revert' { Invoke-WinRevert }
 }
