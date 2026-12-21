@@ -526,3 +526,68 @@ function Invoke-WinRevert {
     }
     Invoke-GroupRevert $map[$w].T $map[$w].G $map[$w].X
 }
+
+
+# ===== Menu 10: Energia (grupos pwr-plan, pwr-link, pwr-tel e pwr-hib) =====
+# Item 1: plano de energia ativo antes de o ART ativar o Desempenho Maximo. A reversao ativa esse plano de novo
+# (o plano criado pelo ART continua existindo na lista, so deixa de ser o ativo).
+function Save-PwrPlanSnap {
+    $o = (& powercfg /getactivescheme) | Out-String
+    $m = [regex]::Match($o, '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}')
+    if ($m.Success) { Add-ArtState 'pwr-plan' 'plan' 'esquema-ativo' 'powercfg' $true $m.Value '' }
+}
+
+# Item 2: Link State (HIPM, DIPM, HDD Parking, em cada chave de servico que tem EnableHIPM), GPU Energy Driver,
+# estimativa de energia e Power Throttling.
+function Save-PwrLinkSnap {
+    $g = 'pwr-link'
+    foreach ($k in @(Get-ChildItem -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services' -Recurse -ErrorAction SilentlyContinue)) {
+        if ($k.GetValueNames() -contains 'EnableHIPM') {
+            $p = 'HKLM:\' + $k.Name.Substring($k.Name.IndexOf('\') + 1)
+            Save-RegSnapMany $g $p @('EnableHIPM', 'EnableDIPM', 'EnableHDDParking')
+        }
+    }
+    Save-RegSnap $g 'HKLM:\SYSTEM\CurrentControlSet\Services\GpuEnergyDrv' 'Start'
+    Save-RegSnap $g 'HKLM:\SYSTEM\CurrentControlSet\Control\Power' 'EnergyEstimationEnabled'
+    Save-RegSnap $g 'HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling' 'PowerThrottlingOff'
+}
+
+# Item 3: log e telemetria de energia.
+function Save-PwrTelSnap {
+    Save-RegSnapMany 'pwr-tel' 'HKLM:\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\TaggedEnergy' @('DisableTaggedEnergyLogging', 'TelemetryMaxApplication', 'TelemetryMaxTagPerApplication')
+}
+
+# Item 4: Inicializacao Rapida, hibernacao e Sleep Study. Guarda tambem se a hibernacao estava ligada,
+# porque o powercfg /h off apaga o hiberfil.sys e a reversao precisa ligar de novo (powercfg /h on).
+function Save-PwrHibSnap {
+    $g = 'pwr-hib'
+    $pw = 'HKLM:\SYSTEM\CurrentControlSet\Control\Power'
+    $sm = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power'
+    $on = $false
+    if (Test-Path -LiteralPath $pw) { $on = ([int](Get-ItemProperty -LiteralPath $pw -ErrorAction SilentlyContinue).HibernateEnabled -eq 1) }
+    Add-ArtState $g 'hib' 'hibernacao' 'powercfg' $true ([string]$on) ''
+    Save-RegSnap $g $sm 'HiberbootEnabled'
+    Save-RegSnapMany $g $pw @('HibernateEnabled', 'SleepReliabilityDetailedDiagnostics')
+    Save-RegSnap $g $sm 'SleepStudyDisabled'
+}
+
+function Invoke-PwrPlanRevert {
+    Invoke-GroupRevert 'ENERGIA: restaurando o plano de energia' @('pwr-plan') 'O plano que estava ativo antes voltou a ser o ativo.'
+}
+
+function Invoke-PwrLinkRevert {
+    Invoke-GroupRevert 'ENERGIA: restaurando Power Throttling, Link State e mais' @('pwr-link') 'Reinicie o PC.'
+}
+
+function Invoke-PwrTelRevert {
+    Invoke-GroupRevert 'ENERGIA: restaurando a telemetria de energia' @('pwr-tel') 'Reinicie o PC.'
+}
+
+function Invoke-PwrHibRevert {
+    Invoke-GroupRevert 'ENERGIA: restaurando hibernacao e Inicializacao Rapida' @('pwr-hib') 'Reinicie o PC.'
+}
+
+function Invoke-PwrAllRevert {
+    Invoke-GroupRevert 'ENERGIA: restaurando todos os ajustes do menu' @('pwr-plan', 'pwr-link', 'pwr-tel', 'pwr-hib') 'Reinicie o PC.'
+}
+
