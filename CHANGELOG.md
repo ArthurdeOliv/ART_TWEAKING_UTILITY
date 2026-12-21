@@ -19,6 +19,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - **Reverter Categoria (R) nos menus 10 e 14:** Energia ganha o menu de reversão com os itens **1** (plano de energia), **2** (Power Throttling, Link State e mais), **3** (telemetria de energia), **4** (hibernação e Inicialização Rápida) e **A**; Rede ganha o dos itens **1** (placa e TCP), **2** (DNS), **3** (Wi-Fi) e **A**. Mesmo banner e mesmos números do menu, **M** volta. O **R** de Energia deixa de chamar o menu geral Reverter e o de Rede deixa de reverter tudo de uma vez.
 - **`Restore-ArtState` ganha os tipos `plan` (plano de energia ativo), `hib` (hibernação ligada, volta com `powercfg /h on`) e `tcp` (TCP global volta ao padrão do Windows).** Novos modos `snap_pwr_plan`, `snap_pwr_link`, `snap_pwr_tel`, `snap_pwr_hib`, `pwr_rev_*` e `net_rev_placa`, `net_rev_dns`, `net_rev_wifi`.
 - **`Restore-ArtState` ganha o tipo `aud` (auditoria de eventos):** guarda sucesso e falha de cada subcategoria pelo GUID, sem depender do idioma do Windows.
+- **Reverter Categoria (R) no menu 6, Gerenciador de inicialização:** a opção **R** do gerenciador abre a lista de reversão com os mesmos números da lista, só com os itens que o ART ligou ou desligou, com **A** para reverter tudo e **M** para voltar. Cada item guarda o valor original antes de ser alterado, em um grupo próprio (`startup-<hash>`, função `Get-StartupGroup`). Itens mudados por versões antigas ou pelo Gerenciador de Tarefas não aparecem.
 
 ### Alterado
 - **Grupos de estado da Interface do Windows (menu 3, opções 18 a 24):** o grupo único `ui` se divide em `ui-ext`, `ui-homegal`, `ui-endtask`, `ui-left`, `ui-recent`, `ui-sethome` e `ui-snap`, para a reversão por item. `Invoke-UiRevert` (menu geral Reverter, item 22) continua restaurando todos, inclusive o `ui` antigo.
@@ -29,6 +30,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - **Grupos de estado da Energia (menu 10):** `pwr-plan`, `pwr-link`, `pwr-tel` e `pwr-hib`, gravados por `call :artps snap_pwr_*` antes de aplicar cada item.
 - **Grupos de estado do Disco:** o antigo grupo `disk` se divide em `disk-ssd` (indexação e desfragmentação agendada) e `disk-temp` (pasta Temp), para a reversão por item. O grupo `disk` continua sendo restaurado pelo "Reverter tudo" e pelo menu geral Reverter, então quem aplicou antes não perde a volta.
 - **Reverter CPU** (menu geral, item 20) passa a desfazer também Core Parking, resfriamento e estado mínimo, não só os extras. O item 19 (**Disco**) passa a incluir cache de gravação e StorPort.
+- **Regra da reversão por menu:** os menus **4** (Limpeza), **13** (Corrigir arquivos) e **16** (Relatório / Checagens) ficam sem a opção **R**, porque apagam arquivos, reparam o sistema ou só leem informações. A regra vale para todos os outros menus. No Gerenciador de inicialização, a tecla **R** deixa de atualizar a lista (use Enter) e passa a abrir a reversão.
 
 ## [0.2.4] - 2026-12-17
 
