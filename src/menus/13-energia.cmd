@@ -27,7 +27,7 @@ echo.
 echo.                                                          %p%[%w%4%p%]%w% Desativar Hibernacao, Inicializacao Rapida e mais
 echo.
 echo.
-echo.                                                          %p%[%w%R%p%]%w% Reverter ajustes de energia (exceto plano de energia)
+echo.                                                          %p%[%w%R%p%]%w% Reverter Categoria
 echo.
 echo.
 echo.                                                          %p%[%w%M%p%]%w% Voltar ao menu
@@ -44,7 +44,7 @@ if /i %input% == 1 goto p1
 if /i %input% == 2 goto p2
 if /i %input% == 3 goto p3
 if /i %input% == 4 goto p5
-if /i %input% == R goto r16
+if /i %input% == R cls & goto power_rev
 if /i %input% == M cls & goto menu
 
 ) ELSE (
@@ -65,6 +65,7 @@ goto :power
 
 :p1
 cls
+call :artps snap_pwr_plan
 echo %w% - Aplicando Ultimate Performance power plan%b%
 chcp 437 >nul 2>&1
 call :artps ultimate_plan
@@ -85,6 +86,7 @@ goto :power
 
 :p5
 cls
+call :artps snap_pwr_hib
 echo %w% - Desativando Inicializacao Rapida (prejudica o PC, mesmo acelerando o boot em poucos segundos) %b%
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power" /v "HiberbootEnabled" /t REG_DWORD /d "0" /f 
 
@@ -108,6 +110,7 @@ cls
 goto :power
 
 :p3
+call :artps snap_pwr_tel
 echo %w% - Desativando Log de Energia + Telemetria de Energia%b%
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\TaggedEnergy" /v "DisableTaggedEnergyLogging" /t REG_DWORD /d "1" /f 
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\TaggedEnergy" /v "TelemetryMaxApplication" /t REG_DWORD /d "0" /f 
@@ -126,6 +129,7 @@ goto :power
 
 :P2
 cls
+call :artps snap_pwr_link
 echo %w%- Desativando Link State Power Management %b%
 FOR /F "eol=E" %%a in ('REG QUERY "HKLM\System\CurrentControlSet\Services" /s "EnableHIPM"^| FINDSTR /V "EnableHIPM"') DO (
 echo %w%- Desativando HIPM %b%
@@ -160,3 +164,80 @@ cls
 goto :power
 
 
+:power_rev
+cls
+echo.
+echo.
+echo.                                             %p%█████████╗░       ░████████╗░       ░██╗░░░░░░░██╗      ██████████╗      █████████╗░
+echo.                                             %p%██╔═════██╗       ██╔═════██╗       ░██║░░██╗░░██║      ██╔═══════╝      ██╔═════██╗
+echo.                                             %p%█████████╔╝       ██║░░░░░██║       ░╚██╗████╗██╔╝      ████████╗░░      █████████╔╝
+echo.                                             %p%██╔══════╝░       ██║░░░░░██║       ░░████╔═████║░      ██╔═════╝░░      ██╔═════██╗
+echo.                                             %p%██║░░░░░░░░       ╚████████╔╝       ░░╚██╔╝░╚██╔╝░      ██████████╗      ██║░░░░░██║
+echo.                                             %p%╚═╝░░░░░░░░       ░╚═══════╝░       ░░░╚═╝░░░╚═╝░░      ╚═════════╝      ╚═╝░░░░░╚═╝
+echo.                                             %b%════════════════════════════════════════════════════════════════════════════════════%w%
+echo.
+echo.                                                          %p%[%w%A%p%]%w% Reverter tudo
+echo.
+echo.                                                          %p%[%w%1%p%]%w% Restaurar o Plano de Energia
+echo.
+echo.                                                          %p%[%w%2%p%]%w% Restaurar Power Throttling, Link State e mais
+echo.
+echo.                                                          %p%[%w%3%p%]%w% Restaurar Telemetria de Energia
+echo.
+echo.                                                          %p%[%w%4%p%]%w% Restaurar Hibernacao, Inicializacao Rapida e mais
+echo.
+echo.
+echo.                                                          %p%[%w%M%p%]%w% Voltar a Energia
+echo.
+echo.                                             %b%════════════════════════════════════════════════════════════════════════════════════
+echo.                                                         %w%Cada item aqui desfaz o que o item de mesmo numero da pagina
+echo.                                                             %w%Energia fez. Se o ART nao aplicou o item, nada muda
+echo.                                             %b%════════════════════════════════════════════════════════════════════════════════════
+echo.
+set "input="
+set /p input=:
+if /i "!input!"=="A" goto power_rev_a
+if /i "!input!"=="1" goto power_rev1
+if /i "!input!"=="2" goto power_rev2
+if /i "!input!"=="3" goto power_rev3
+if /i "!input!"=="4" goto power_rev4
+if /i "!input!"=="M" cls & goto power
+cls
+echo Erro de digitacao detectado
+timeout 1 >nul
+goto power_rev
+
+:power_rev_a
+cls
+call :artps pwr_rev_all
+call :art_done
+cls
+goto power_rev
+
+:power_rev1
+cls
+call :artps pwr_rev_plan
+call :art_done
+cls
+goto power_rev
+
+:power_rev2
+cls
+call :artps pwr_rev_link
+call :art_done
+cls
+goto power_rev
+
+:power_rev3
+cls
+call :artps pwr_rev_tel
+call :art_done
+cls
+goto power_rev
+
+:power_rev4
+cls
+call :artps pwr_rev_hib
+call :art_done
+cls
+goto power_rev
