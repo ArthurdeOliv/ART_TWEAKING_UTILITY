@@ -115,6 +115,20 @@ exit /b
 
 :r12
 cls
+call :w11_revert_run
+echo.
+echo.
+echo.
+echo.                                                                                  %b%╔═══════════════════════════════════════════════════════════════╗
+echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
+echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
+echo.
+if not defined ART_RECO pause > nul
+cls
+goto :e
+
+::Subrotina: desfaz os ajustes do Windows 11 (Copilot, Recall, Widgets, menu classico). Usada pelo menu Reverter e pelo menu de reversao do menu 3
+:w11_revert_run
 echo %w% - Revertendo Windows 11 tweaks%b%
 Reg.exe delete "HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot" /v "TurnOffWindowsCopilot" /f >nul 2>&1
 Reg.exe delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot" /v "TurnOffWindowsCopilot" /f >nul 2>&1
@@ -126,15 +140,6 @@ Reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /
 Reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f >nul 2>&1
 call :restart_explorer
 echo %w% - O app Copilot e o Recall podem ser reinstalados pela Store e pelos Recursos do Windows%b%
-echo.
-echo.
-echo.
-echo.                                                                                  %b%╔═══════════════════════════════════════════════════════════════╗
-echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
-echo.                                                                                  %b%╚═══════════════════════════════════════════════════════════════╝
-echo.
-if not defined ART_RECO pause > nul
-cls
-goto :e
+exit /b
 
 
