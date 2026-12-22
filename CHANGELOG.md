@@ -5,6 +5,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### IA do Windows
+- **Menu 16, IA do Windows:** desativar Click To Do, IA no Bloco de Notas e IA no Paint, remover pacotes de IA e arquivos de IA (modelos locais e dados do Recall). Menu **R** com um item de reversão por função. Fica só no Manual.
+- **Relatório / Checagens** saiu do número 16 e passou para a letra **C**, ao lado de Sair.
+
 ### Windows Update
 - **Menu 15, opção 6:** desativa o Windows Update, com confirmação. A reversão é o item **6** (ou **A**) do menu **R**. Fica só no Manual.
 
