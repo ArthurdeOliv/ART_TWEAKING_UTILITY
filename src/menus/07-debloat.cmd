@@ -151,8 +151,11 @@ schtasks /end /tn "\Microsoft\Windows\Maintenance\WinSAT" >nul 2>&1
 schtasks /change /tn "\Microsoft\Windows\Maintenance\WinSAT" /Disable >nul 2>&1
 schtasks /end /tn "\Microsoft\Windows\Application Experience\AitAgent" >nul 2>&1
 schtasks /change /tn "\Microsoft\Windows\Application Experience\AitAgent" /Disable >nul 2>&1
-schtasks /end /tn "\Microsoft\Windows\Windows Error Reporting\QueueReporting" >nul 2>&1
-schtasks /change /tn "\Microsoft\Windows\Windows Error Reporting\QueueReporting" /Disable >nul 2>&1
+::O perfil Escritorio mantem os relatorios de erro
+if not "!ART_RECO!!PROFILE!"=="1office" (
+    schtasks /end /tn "\Microsoft\Windows\Windows Error Reporting\QueueReporting" >nul 2>&1
+    schtasks /change /tn "\Microsoft\Windows\Windows Error Reporting\QueueReporting" /Disable >nul 2>&1
+)
 schtasks /end /tn "\Microsoft\Windows\CloudExperienceHost\CreateObjectTask" >nul 2>&1
 schtasks /change /tn "\Microsoft\Windows\CloudExperienceHost\CreateObjectTask" /Disable >nul 2>&1
 schtasks /end /tn "\Microsoft\Windows\DiskFootprint\Diagnostics" >nul 2>&1
