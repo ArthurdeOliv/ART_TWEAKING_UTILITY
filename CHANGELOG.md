@@ -7,6 +7,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Perfil Recomendado
 - Passa a aplicar as opções 1, 3, 4 e 5 do menu 16 (IA do Windows), sem a IA do Bloco de Notas. O resumo do perfil avisa que os dados do Recall são apagados.
+- Passa a aplicar as opções 2, 4, 6, 7 e 8 do menu 17 (Privacidade e Segurança), com aviso no resumo sobre Windows Hello, BitLocker e atualizadores.
 
 ### Privacidade e Segurança
 - **Menu 17:** limitar o acesso dos apps (submenu), câmera na tela de bloqueio, DRM e fala na nuvem, feedback, WPBT, biometria, BitLocker automático, atualizadores do Google e da Adobe e telemetria de terceiros, com reversão por item.
