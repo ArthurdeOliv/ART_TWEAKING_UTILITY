@@ -1,6 +1,25 @@
 # ---------- ENERGIA ----------
 # Plano Ultimate Performance: reaproveita o plano "ART Ultimate Performance" se ele ja existir,
 # senao cria uma copia, e ativa. Sem Ultimate, tenta o plano de Alto Desempenho.
+# Perfil Escritorio: Alto desempenho so quando o chassi confirma que e desktop. Notebook ou duvida: nao muda o plano.
+function Set-OfficePowerPlan {
+    Write-Title 'ENERGIA: perfil Escritorio'
+    $desktopTypes = @(3, 4, 5, 6, 7, 13, 15, 16, 17, 23, 24, 34, 35, 36)
+    $laptopTypes = @(8, 9, 10, 14, 30, 31, 32)
+    $types = @((Get-CimInstance Win32_SystemEnclosure).ChassisTypes | ForEach-Object { [int]$_ })
+    $isLaptop = @($types | Where-Object { $laptopTypes -contains $_ }).Count -gt 0
+    $isDesktop = @($types | Where-Object { $desktopTypes -contains $_ }).Count -gt 0
+    if ($isLaptop -or (-not $isDesktop)) {
+        Write-Host '   Notebook ou tipo de PC nao confirmado: o plano de energia atual foi mantido.' -ForegroundColor Gray
+        return
+    }
+    # Guarda o plano ativo para a reversao (menu 10, item 1, ou reverter o perfil)
+    Save-PwrPlanSnap
+    powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 2>$null
+    if ($LASTEXITCODE -eq 0) { Write-Ok 'Plano Alto desempenho ativado (desktop)' }
+    else { Write-Warn2 'Este PC nao tem o plano Alto desempenho. O plano atual foi mantido.' }
+}
+
 function Set-UltimatePlan {
     $g = $null
     $l = powercfg /list | Out-String
