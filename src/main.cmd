@@ -260,6 +260,8 @@ echo.                                                   %b%║                  
 echo.                                                   %b%║   %w%    Inclui remover apps pre-instalados, plano Desempenho Maximo, desativar a hibernacao, trocar o DNS%b%      ║
 echo.                                                   %b%║   %w%    e ajustes de Wi-Fi e de rede. Nao e indicado para PC de empresa.%b%                                       ║
 echo.                                                   %b%║   %w%    Tambem muda a interface do Windows: barra de tarefas a esquerda e extensoes de arquivos visiveis.%b%      ║
+echo.                                                   %b%║   %w%    Desativa o Click To Do e a IA do Paint, remove pacotes de IA e modelos de IA locais.%b%                   ║
+echo.                                                   %b%║   %w%    APAGA os dados salvos pelo Recall, que nao voltam nem com a opcao R.%b%                                   ║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
 echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
@@ -564,6 +566,20 @@ goto net_do2
 goto net_do3
 
 :reco_s37
+::IA do Windows (menu 16): opcoes 1, 3, 4 e 5, sem perguntas. A IA do Bloco de Notas fica de fora
+echo %w% - Desativando e removendo recursos de IA do Windows%b%
+set "ART_IA=clicktodo"
+call :artps ia_apply
+set "ART_IA=paint"
+call :artps ia_apply
+set "ART_IA=pacotes"
+call :artps ia_apply
+set "ART_IA=arquivos"
+call :artps ia_apply
+set "ART_IA="
+goto reco_next
+
+:reco_s38
 set "ART_RECO="
 cls
 echo.
@@ -888,7 +904,7 @@ echo.                                             %b%║         %p%[%w%10%p%]%w
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║         %p%[%w%13%p%]%w% Corrigir Arquivos            %p%[%w%14%p%]%w% Ajustes de Rede                   %p%[%w%15%p%]%w% Windows Update                      %b%         %b%║
 echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║         %p%[%w%16%p%]%w% IA do Windows                                                                                                         %b%║
+echo.                                             %b%║         %p%[%w%16%p%]%w% IA do Windows                %p%[%w%17%p%]%w% Privacidade e Seguranca                                                             %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%╠════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                             %b%║                                                                                                                                    ║
@@ -920,6 +936,7 @@ if /i %input% == 13 goto 13
 if /i %input% == 14 goto 15
 if /i %input% == 15 goto wupd
 if /i %input% == 16 goto iawin
+if /i %input% == 17 goto priv
 if /i %input% == C goto 14
 
 if /i %input% == P goto backupmenu
