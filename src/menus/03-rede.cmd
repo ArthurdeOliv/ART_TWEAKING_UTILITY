@@ -19,6 +19,8 @@ echo.                                                         %p%[%w%2%p%]%w% Te
 echo.
 echo.                                                         %p%[%w%3%p%]%w% Aprimorar Wi-Fi (ajustes, canais vizinhos, teste de estabilidade)
 echo.
+echo.                                                         %p%[%w%4%p%]%w% Preferir IPv4 em vez de IPv6
+echo.
 echo.                                                         %p%[%w%R%p%]%w% Reverter Categoria
 echo.
 echo.
@@ -35,6 +37,7 @@ set /p input=:
 if /i "%input%"=="1" goto net_do1
 if /i "%input%"=="2" goto net_do2
 if /i "%input%"=="3" goto net_do3
+if /i "%input%"=="4" goto net_do4
 if /i "%input%"=="R" cls & goto net_rev
 if /i "%input%"=="M" cls & goto menu
 goto network
@@ -54,6 +57,12 @@ goto network
 :net_do3
 cls
 call :artps wifi_apply
+call :art_done
+goto network
+
+:net_do4
+cls
+call :artps net_ipv4
 call :art_done
 goto network
 
@@ -78,6 +87,8 @@ echo.                                                         %p%[%w%2%p%]%w% Re
 echo.
 echo.                                                         %p%[%w%3%p%]%w% Restaurar os Ajustes de Wi-Fi
 echo.
+echo.                                                         %p%[%w%4%p%]%w% Restaurar a Preferencia de IPv6
+echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar a Rede
 echo.
@@ -92,6 +103,7 @@ if /i "!input!"=="A" goto net_rev_a
 if /i "!input!"=="1" goto net_rev1
 if /i "!input!"=="2" goto net_rev2
 if /i "!input!"=="3" goto net_rev3
+if /i "!input!"=="4" goto net_rev4
 if /i "!input!"=="M" cls & goto network
 cls
 echo Erro de digitacao detectado
@@ -122,6 +134,13 @@ goto net_rev
 :net_rev3
 cls
 call :artps net_rev_wifi
+call :art_done
+cls
+goto net_rev
+
+:net_rev4
+cls
+call :artps net_rev_ipv4
 call :art_done
 cls
 goto net_rev
