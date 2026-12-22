@@ -24,6 +24,8 @@ echo.                                                         %p%[%w%5%p%]%w% Ot
 echo.
 echo.                                                         %p%[%w%6%p%]%w% Mover pasta Temp para a unidade mais rapida
 echo.
+echo.                                                         %p%[%w%7%p%]%w% Desativar Sensor de Armazenamento
+echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar ao menu
 echo.
@@ -41,6 +43,7 @@ if /i %input% == 3 goto s3
 if /i %input% == 4 goto s4
 if /i %input% == 5 goto s5
 if /i %input% == 6 goto s6
+if /i %input% == 7 goto s7
 if /i %input% == M cls & goto menu
 if /i %input% == R cls & goto disk_rev
 
@@ -73,6 +76,12 @@ goto :12
 :s6
 cls
 call :artps disk_temp
+call :art_done
+goto :12
+
+:s7
+cls
+call :artps disk_storsense
 call :art_done
 goto :12
 
@@ -165,6 +174,8 @@ echo.                                                         %p%[%w%5%p%]%w% Re
 echo.
 echo.                                                         %p%[%w%6%p%]%w% Restaurar Pasta Temp
 echo.
+echo.                                                         %p%[%w%7%p%]%w% Restaurar Sensor de Armazenamento
+echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar a Ajustes de Disco
 echo.
@@ -182,6 +193,7 @@ if /i "!input!"=="3" goto disk_rev3
 if /i "!input!"=="4" goto disk_rev4
 if /i "!input!"=="5" goto disk_rev5
 if /i "!input!"=="6" goto disk_rev6
+if /i "!input!"=="7" goto disk_rev7
 if /i "!input!"=="M" cls & goto :12
 cls
 echo Erro de digitacao detectado
@@ -239,6 +251,13 @@ goto disk_rev
 :disk_rev6
 cls
 call :artps disk_rev_temp
+call :art_done
+cls
+goto disk_rev
+
+:disk_rev7
+cls
+call :artps disk_rev_storsense
 call :art_done
 cls
 goto disk_rev
