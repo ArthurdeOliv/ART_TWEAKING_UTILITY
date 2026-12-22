@@ -109,6 +109,10 @@ function Invoke-PrivApply {
         Set-RegVal 'priv-bitlocker' 'HKLM:\SYSTEM\CurrentControlSet\Control\BitLocker' 'PreventDeviceEncryption' 1 'DWord'
         Write-Ok 'Criptografia automatica desativada. Unidades ja criptografadas continuam assim.'
     }
+    elseif ($what -eq 'isolation') {
+        Set-RegVal 'priv-isolation' 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity' 'Enabled' 0 'DWord'
+        Write-Ok 'Isolamento de nucleo (Integridade da Memoria) desativado (reinicie o PC)'
+    }
     elseif ($what -eq 'updaters') { Disable-PrivUpdaters }
     elseif ($what -eq 'telemetry') { Disable-PrivThirdParty }
     else { Write-Warn2 ('Ajuste de privacidade desconhecido: ' + $what) }
@@ -119,7 +123,7 @@ function Invoke-PrivRevert {
     $what = [string]$env:ART_PV
     Write-Title 'PRIVACIDADE E SEGURANCA: reversao'
     $access = @((Get-PrivAccess).Keys | ForEach-Object { 'priv-acc-' + $_ })
-    $others = @('camlock', 'drm', 'feedback', 'wpbt', 'bio', 'bitlocker', 'updaters', 'telemetry' | ForEach-Object { 'priv-' + $_ })
+    $others = @('camlock', 'drm', 'feedback', 'wpbt', 'bio', 'bitlocker', 'updaters', 'telemetry', 'isolation' | ForEach-Object { 'priv-' + $_ })
     if ($what -eq 'all') { $groups = $access + $others }
     elseif ($what -eq 'acc-all') { $groups = $access }
     else { $groups = @('priv-' + $what) }
