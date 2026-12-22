@@ -57,6 +57,11 @@
     "ia-clicktodo",
     "ia-paint",
     "ia-pacotes",
-    "ia-arquivos"
+    "ia-arquivos",
+    "priv-camlock",
+    "priv-feedback",
+    "priv-bio",
+    "priv-bitlocker",
+    "priv-updaters"
   ]
 }
