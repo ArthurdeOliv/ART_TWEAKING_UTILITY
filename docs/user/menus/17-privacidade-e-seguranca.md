@@ -13,3 +13,4 @@ No menu **R**, cada número desfaz o item de mesmo número e **A** reverte tudo.
 | 7. Impedir Criptografia Automatica | impede o BitLocker de ligar sozinho (Risco Alto) |
 | 8. Desativar Atualizacao Automatica Google/Adobe | Chrome e Acrobat param de se atualizar |
 | 9. Desativar Envio de Dados de Outros Programas | Adobe, VS Code, Media Player, PowerShell e CCleaner |
+| 10. Desativar Isolamento de Nucleo | desliga a Integridade da Memoria; menos protecao (Risco Alto) |
