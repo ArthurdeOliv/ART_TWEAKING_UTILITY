@@ -39,8 +39,15 @@ switch ($mode) {
     'disk_temp' { Invoke-DiskTemp }
     'disk_trim_safe' { Get-DiskTrimSafe }
     'disk_revert' { Invoke-DiskRevert }
+    'disk_storsense' { Invoke-DiskStorageSense }
+    'disk_rev_storsense' { Invoke-DiskStorageSenseRevert }
+    'net_ipv4' { Invoke-NetPreferIpv4 }
+    'net_rev_ipv4' { Invoke-NetIpv4Revert }
     'cpu_extra' { Invoke-CpuExtra }
     'cpu_revert' { Invoke-CpuRevert }
+    'cpu_revert_all' { Invoke-CpuRevertAll }
+    'cpu_defender' { Invoke-CpuDefender }
+    'cpu_rev_defender' { Invoke-CpuDefenderRevert }
     'perfil_backup' { Invoke-PerfilBackup }
     'perfil_revert' { Invoke-PerfilRevert }
     'domain_check' { Get-PcDomain }
