@@ -75,5 +75,10 @@
   {"id": "ia-clicktodo", "nome": "Desativar Click To Do", "menu": "16", "opcao": "1", "label": "reco_s37", "descricao": "Desativar Click To Do (menu IA do Windows).", "risco": "Moderado", "build_minimo": 26100},
   {"id": "ia-paint", "nome": "Desativar IA no Paint", "menu": "16", "opcao": "3", "label": "reco_s37", "descricao": "Desativar IA no Paint (menu IA do Windows).", "risco": "Moderado", "build_minimo": 22000},
   {"id": "ia-pacotes", "nome": "Remover pacotes de IA", "menu": "16", "opcao": "4", "label": "reco_s37", "descricao": "Remover pacotes de IA (menu IA do Windows).", "risco": "Avançado", "build_minimo": 0},
-  {"id": "ia-arquivos", "nome": "Remover arquivos de IA", "menu": "16", "opcao": "5", "label": "reco_s37", "descricao": "Remover arquivos de IA (menu IA do Windows).", "risco": "Avançado", "build_minimo": 0}
+  {"id": "ia-arquivos", "nome": "Remover arquivos de IA", "menu": "16", "opcao": "5", "label": "reco_s37", "descricao": "Remover arquivos de IA (menu IA do Windows).", "risco": "Avançado", "build_minimo": 0},
+  {"id": "priv-camlock", "nome": "Desativar camera na tela de bloqueio", "menu": "17", "opcao": "2", "label": "reco_s38", "descricao": "Desativar camera na tela de bloqueio (menu Privacidade e Seguranca).", "risco": "Seguro", "build_minimo": 0},
+  {"id": "priv-feedback", "nome": "Desativar pedidos de avaliacao", "menu": "17", "opcao": "4", "label": "reco_s38", "descricao": "Desativar pedidos de avaliacao (menu Privacidade e Seguranca).", "risco": "Seguro", "build_minimo": 0},
+  {"id": "priv-bio", "nome": "Desativar login por digital e rosto", "menu": "17", "opcao": "6", "label": "reco_s38", "descricao": "Desativar login por digital e rosto (menu Privacidade e Seguranca).", "risco": "Avançado", "build_minimo": 0},
+  {"id": "priv-bitlocker", "nome": "Impedir criptografia automatica", "menu": "17", "opcao": "7", "label": "reco_s38", "descricao": "Impedir criptografia automatica (menu Privacidade e Seguranca).", "risco": "Avançado", "build_minimo": 0},
+  {"id": "priv-updaters", "nome": "Desativar atualizadores Google/Adobe", "menu": "17", "opcao": "8", "label": "reco_s38", "descricao": "Desativar atualizadores Google/Adobe (menu Privacidade e Seguranca).", "risco": "Avançado", "build_minimo": 0}
 ]
