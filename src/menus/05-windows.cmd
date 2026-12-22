@@ -38,6 +38,8 @@ echo.                                                      %p%[%w%21%p%]%w% Barr
 echo.
 echo.                                                      %p%[%w%23%p%]%w% Ocultar Home das Configuracoes         %p%[%w%24%p%]%w% Desativar Snap Layout
 echo.
+echo.                                                      %p%[%w%25%p%]%w% Ativar Modo Escuro                     %p%[%w%26%p%]%w% Mostrar BSOD Detalhado
+echo.
 echo.
 echo.                                                      %p%[%w%R%p%]%w% Reverter Categoria
 echo.
@@ -74,6 +76,8 @@ if /i %input% == 21 goto ui4
 if /i %input% == 22 goto ui5
 if /i %input% == 23 goto ui6
 if /i %input% == 24 goto ui7
+if /i %input% == 25 goto ui8
+if /i %input% == 26 goto ui9
 if /i %input% == M cls & goto menu
 if /i %input% == R cls & goto win_rev
 ) ELSE (
@@ -297,6 +301,11 @@ call :vfx_apply
 
 set "ART_UI=all"
 call :artps ui_apply
+::Modo escuro entra no A escolhido no menu, mas nao nos perfis (que tambem passam por aqui)
+if not defined ART_RECO (
+    set "ART_UI=dark"
+    call :artps ui_apply
+)
 set "ART_UI="
 if not defined ART_RECO call :restart_explorer
 
@@ -476,10 +485,20 @@ cls
 set "ART_UI=snap"
 goto ui_run
 
-::Aplica o ajuste escolhido da interface do Windows (ART_UI) e reinicia o Explorer, que e quem mostra a mudanca
+:ui8
+cls
+set "ART_UI=dark"
+goto ui_run
+
+:ui9
+cls
+set "ART_UI=bsod"
+goto ui_run
+
+::Aplica o ajuste escolhido da interface do Windows (ART_UI) e reinicia o Explorer quando e ele que mostra a mudanca
 :ui_run
 call :artps ui_apply
-if not "!ART_UI!"=="sethome" call :restart_explorer
+if not "!ART_UI!"=="sethome" if not "!ART_UI!"=="bsod" call :restart_explorer
 set "ART_UI="
 call :art_done
 cls
@@ -525,13 +544,15 @@ echo.                                                      %p%[%w%21%p%]%w% Rest
 echo.
 echo.                                                      %p%[%w%23%p%]%w% Restaurar Home das Config.             %p%[%w%24%p%]%w% Restaurar Snap Layout
 echo.
+echo.                                                      %p%[%w%25%p%]%w% Restaurar Modo Escuro                  %p%[%w%26%p%]%w% Restaurar BSOD Detalhado
+echo.
 echo.
 echo.                                                      %p%[%w%M%p%]%w% Voltar a Ajustes do Windows
 echo.
 echo.                                             %b%══════════════════════════════════════════════════════════════════════════════════════════════
 echo.                                                  %w%Cada item aqui desfaz o que o item de mesmo numero da pagina Ajustes do Windows fez
 echo.                                                                    %w%Se o ART nao aplicou o item neste PC, nada muda
-echo.                                                    %w%Itens 18 a 24 reiniciam o Explorer: a barra de tarefas some por alguns segundos
+echo.                                                    %w%Itens 18 a 22, 24 e 25 reiniciam o Explorer: a barra de tarefas some por alguns segundos
 echo.                                             %b%══════════════════════════════════════════════════════════════════════════════════════════════
 echo.
 set "input="
@@ -561,6 +582,8 @@ if /i "!input!"=="21" goto win_rev21
 if /i "!input!"=="22" goto win_rev22
 if /i "!input!"=="23" goto win_rev23
 if /i "!input!"=="24" goto win_rev24
+if /i "!input!"=="25" goto win_rev25
+if /i "!input!"=="26" goto win_rev26
 if /i "!input!"=="M" cls & goto windows
 cls
 echo Erro de digitacao detectado
@@ -705,6 +728,16 @@ goto win_rev
 :win_rev24
 cls
 call :win_rev_do snap exp
+goto win_rev
+
+:win_rev25
+cls
+call :win_rev_do dark exp
+goto win_rev
+
+:win_rev26
+cls
+call :win_rev_do bsod
 goto win_rev
 
 ::Subrotina: restaura o grupo da opcao (ART_WIN), reinicia o Explorer se pedido (exp) e mostra o aviso de concluido
