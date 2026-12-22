@@ -11,7 +11,7 @@ Preencha antes de programar (na issue de sugestão ou na descrição do pull req
 | **id** | Nome curto, minúsculo, sem espaços. Ex.: `ext-arquivos`. |
 | **Nome** | Como aparece no menu (em português **sem acentos**). |
 | **O que altera** | Chave de registro, serviço, tarefa agendada ou comando, com o caminho completo. |
-| **Efeito e como medir** | O que muda de verdade e como foi conferido (use o menu 16 para medir antes e depois). Ajuste sem efeito comprovado é placebo e não é aceito. |
+| **Efeito e como medir** | O que muda de verdade e como foi conferido (use o menu C para medir antes e depois). Ajuste sem efeito comprovado é placebo e não é aceito. |
 | **Risco** | Seguro, Moderado ou Avançado, conforme [Níveis de risco](../user/niveis-de-risco.md). |
 | **Build mínimo do Windows** | `0` se vale para Windows 10 e 11, `22000` se for só do Windows 11. |
 | **Aplicar** | O comando ou a chave exata. |
@@ -25,7 +25,7 @@ Preencha antes de programar (na issue de sugestão ou na descrição do pull req
 - **Registro pelo PowerShell:** use `Set-RegVal` (em `src/ps/05-estado-dos-ajustes.ps1`). Ela grava o valor original em `%USERPROFILE%\ART_Backups\ART_Tweaks_State.json` uma única vez, então aplicar de novo não apaga o original. A reversão chama `Restore-ArtState` com o nome do grupo do ajuste.
 - **Reversão por menu:** todo menu de ajustes tem a opção **R** (Reverter Categoria), que abre o **menu de reversão desse menu**: o mesmo banner, os mesmos números, e cada item desfaz **só** o item de mesmo número do menu. Também tem **A** (Reverter tudo) e **M** (Voltar ao menu). Os menus que não alteram configurações (Limpeza, Corrigir arquivos e Relatório) são a única exceção e ficam sem **R**. Para isso, cada função guarda o estado em um grupo próprio de `Set-RegVal` (ex.: `wu-entrega`). O modelo é o menu Debloat e o Windows Update; os detalhes e o que ainda falta estão em [Reversão por menu](reversao-por-menu.md).
 - **Ajustes em Batch:** a reversão vai no menu de reversão do próprio menu. Antes do primeiro ajuste, chame `call :artps snap_<menu>` (funções `Save-*Snap` em `src/ps/21-reversao-menus.ps1`) para guardar o valor original; o menu de reversão chama o modo `*_revert` do mesmo grupo. O menu geral Reverter (`src/menus/08-reverter.cmd`) continua existindo, mas não substitui o do menu.
-- **Relatório / Checagens é sempre o último número do menu principal.** Menu novo entra antes dele, e o Relatório passa para o número seguinte.
+- **Relatório / Checagens usa a letra C**, na linha de baixo do menu principal. Menu novo de ajustes recebe o próximo número livre.
 - **Versão do Windows:** compare com `%WINBUILD%` (definido em `src/main.cmd`) e não mostre nem aplique o ajuste onde ele não existe.
 - **Perfis Recomendado e Escritório:** aplicam sozinhos, sem perguntas, e mostram um resumo antes de aplicar. Qual risco cada um aceita:
   - **Recomendado** (PC pessoal e de jogos): aceita Seguro e Moderado e também os ajustes Avançados que **já constam no resumo do perfil** (hoje: remover apps pré-instalados, plano Desempenho Máximo, desativar a hibernação, trocar o DNS e ajustes de Wi-Fi e de rede), desde que tenham reversão. Um ajuste Avançado novo só entra no Recomendado se o texto do resumo passar a avisar dele.
