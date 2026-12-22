@@ -7,6 +7,7 @@ switch ($mode) {
     'restore' { Invoke-ARTRestore }
     'report'    { Show-Report }
     'before'    { Save-Before }
+    'before_auto' { Save-BeforeIfNone }
     'after'     { Save-After }
     'checks'    { Show-Checks }
     'usedpc'    { Show-UsedPc }
@@ -24,6 +25,7 @@ switch ($mode) {
     'game_revert' { Invoke-GameRevert }
     'svc_apply' { Invoke-SvcApply }
     'svc_revert' { Invoke-SvcRevert }
+    'svc_office' { Invoke-SvcOffice }
     'gm_on' { Invoke-GameModeOn }
     'gm_off' { Invoke-GameModeOff }
     'disk_check' { Invoke-DiskCheck }
@@ -48,6 +50,7 @@ switch ($mode) {
     'reboot_prompt' { Show-RebootPrompt }
     'hpet_off' { Disable-HpetDevice }
     'ultimate_plan' { Set-UltimatePlan }
+    'office_plan' { Set-OfficePowerPlan }
     'snap_geral' { Save-GeralSnap }
     'geral_revert' { Invoke-GeralRevert }
     'snap_ram' { Save-RamSnap }
