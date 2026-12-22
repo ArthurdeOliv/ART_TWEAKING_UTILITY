@@ -316,9 +316,9 @@ function Invoke-KbmAllRevert {
     Invoke-GroupRevert 'MOUSE E TECLADO: restaurando todos os ajustes do menu' @('kbm-reg', 'kbm-fila') 'Faca logoff ou reinicie o PC.'
 }
 
-# ===== Menu 3: Ajustes do Windows (um grupo por opcao: win-*, e ui-* nas opcoes 18 a 24) =====
+# ===== Menu 3: Ajustes do Windows (um grupo por opcao: win-*, e ui-* nas opcoes 18 a 26) =====
 # O .cmd chama `call :win_snap <opcao>` antes de aplicar; o modo snap_win le o valor atual de cada item (ART_WIN).
-# Efeitos visuais (opcao 2) guardam o proprio original dentro de Invoke-VfxApply; Interface (18 a 24), dentro de Invoke-UiApply.
+# Efeitos visuais (opcao 2) guardam o proprio original dentro de Invoke-VfxApply; Interface (18 a 26), dentro de Invoke-UiApply.
 
 function Get-WinUserRoot {
     $sid = [string]$env:USER_SID
@@ -482,7 +482,7 @@ function Save-WinSnap {
     }
 }
 
-# Opcao do menu 3 -> grupos de estado, titulo e aviso final. As opcoes 18 a 24 usam os mesmos nomes do ART_UI.
+# Opcao do menu 3 -> grupos de estado, titulo e aviso final. As opcoes 18 a 26 usam os mesmos nomes do ART_UI.
 function Get-WinRevertMap {
     return @{
         'vfx'     = @{ G = @('win-vfx'); T = 'ANIMACOES: restaurando os efeitos visuais'; X = 'Faca logoff ou reinicie o PC.' }
@@ -508,6 +508,8 @@ function Get-WinRevertMap {
         'recent'  = @{ G = @('ui-recent'); T = 'APPS RECENTES NO INICIAR: restaurando'; X = '' }
         'sethome' = @{ G = @('ui-sethome'); T = 'HOME DAS CONFIGURACOES: restaurando'; X = '' }
         'snap'    = @{ G = @('ui-snap'); T = 'SNAP LAYOUT: restaurando'; X = '' }
+        'dark'    = @{ G = @('ui-dark'); T = 'MODO ESCURO: restaurando o tema anterior'; X = '' }
+        'bsod'    = @{ G = @('ui-bsod'); T = 'BSOD DETALHADO: restaurando o valor original'; X = 'Reinicie o PC.' }
     }
 }
 
