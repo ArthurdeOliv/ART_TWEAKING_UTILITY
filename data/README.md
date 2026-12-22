@@ -10,7 +10,7 @@ Pasta reservada para **listas e configurações**, ou seja, dados e não lógica
 | --- | --- |
 | `apps.json` | Lista do instalador de apps. Uma entrada por app: nome, categoria, ID do Winget e nome do Chocolatey (deixe vazio o gerenciador em que o app não existe). Acrescentar um app é acrescentar uma linha. |
 | `presets/` | Um arquivo por preset, com a lista de ids de ajustes que ele marca. Hoje existem `recomendado.json` e `escritorio.json`; `basico`, `rigoroso` e `extremo` ainda não foram feitos. |
-| `tweaks/ajustes.json` | Um id por opção de menu usada no preset, com nome, menu, opção, label no `.cmd` e a condição (`quando`) de RAM ou GPU. Tem também `descricao`, `risco` e `build_minimo`, do [modelo de ajuste novo](../docs/architecture/novo-ajuste.md). |
+| `tweaks/ajustes.json` | Um id por opção de menu usada no preset (ou passo exclusivo de um perfil, com `menu` igual a `perfil`), com nome, menu, opção, label no `.cmd` e a condição (`quando`) de RAM ou GPU. Tem também `descricao`, `risco` e `build_minimo`, do [modelo de ajuste novo](../docs/architecture/novo-ajuste.md). |
 
 ## Como ler o preset
 
