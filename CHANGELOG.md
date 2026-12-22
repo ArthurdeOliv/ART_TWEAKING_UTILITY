@@ -5,6 +5,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Windows Update
+- **Menu 15, opção 6:** desativa o Windows Update, com confirmação. A reversão é o item **6** (ou **A**) do menu **R**. Fica só no Manual.
+
 ### Alterado
 - **Perfil Escritório, serviços:** lista própria (Fax, WMPNetworkSvc, RetailDemo e, em SSD, SysMain). RemoteRegistry e relatórios de erro são mantidos.
 - **Perfil Escritório, energia:** plano Alto desempenho só em desktop.
