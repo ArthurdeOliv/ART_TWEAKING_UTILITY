@@ -21,6 +21,8 @@ echo.                                             %b%═════════
 echo.
 echo.                                                         %p%[%w%1%p%]%w% Aplicar Ajustes de CPU
 echo.
+echo.                                                         %p%[%w%2%p%]%w% Limitar o Defender a 25%% de CPU nas verificacoes
+echo.
 echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar ao menu
@@ -35,6 +37,7 @@ echo.
 set "input="
 set /p input=:
 if /i "!input!"=="1" goto cpu1
+if /i "!input!"=="2" goto cpu2
 if /i "!input!"=="M" cls & goto menu
 if /i "!input!"=="R" cls & goto cpu_rev
 cls
@@ -91,6 +94,12 @@ cls
 goto menu
 
 
+:cpu2
+cls
+call :artps cpu_defender
+call :art_done
+goto cpu
+
 :cpu_rev
 cls
 echo.
@@ -107,6 +116,10 @@ echo.                                             %b%═════════
 echo.
 echo.                                                         %p%[%w%1%p%]%w% Restaurar Ajustes de CPU (nucleos, resfriamento, boost, EPP, interrupcoes)
 echo.
+echo.                                                         %p%[%w%2%p%]%w% Restaurar o Limite de CPU do Defender
+echo.
+echo.                                                         %p%[%w%A%p%]%w% Reverter tudo
+echo.
 echo.
 echo.                                                         %p%[%w%M%p%]%w% Voltar a Ajustes de CPU
 echo.
@@ -117,11 +130,27 @@ echo.                                             %b%═════════
 echo.
 set "input="
 set /p input=:
+if /i "!input!"=="A" goto cpu_rev_a
 if /i "!input!"=="1" goto cpu_rev1
+if /i "!input!"=="2" goto cpu_rev2
 if /i "!input!"=="M" cls & goto cpu
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
+goto cpu_rev
+
+:cpu_rev_a
+cls
+call :artps cpu_revert_all
+call :art_done
+cls
+goto cpu_rev
+
+:cpu_rev2
+cls
+call :artps cpu_rev_defender
+call :art_done
+cls
 goto cpu_rev
 
 :cpu_rev1
