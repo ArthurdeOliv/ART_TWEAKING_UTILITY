@@ -153,3 +153,12 @@
 #BKEY HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI
 #BKEY HKLM\SOFTWARE\Policies\WindowsNotepad
 #BKEY HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint
+#BKEY HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore
+#BKEY HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore
+#BKEY HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization
+#BKEY HKLM\SOFTWARE\Policies\Microsoft\WMDRM
+#BKEY HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization
+#BKEY HKLM\SOFTWARE\Policies\Microsoft\Biometrics
+#BKEY HKLM\SYSTEM\CurrentControlSet\Control\BitLocker
+#BKEY HKLM\SOFTWARE\Policies\Adobe
+#BKEY HKLM\SOFTWARE\Policies\Microsoft\VSCode
