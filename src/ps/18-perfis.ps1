@@ -32,11 +32,13 @@ function Invoke-PerfilRevert {
     Write-Host '   Apps apagados pelo Debloat nao voltam por aqui.' -ForegroundColor Yellow
     if ((Read-Host '   Digite S para reverter').Trim() -notmatch '^[SsYy]$') { Write-Host '   Cancelado.' -ForegroundColor Yellow; return }
     Restore-ArtBackupDir (Get-Item -LiteralPath $dir)
-    $groups = @(Get-ArtState | ForEach-Object { $_.G } | Sort-Object -Unique)
+    $appx = @('ia-pacotes', 'ia-arquivos')
+    $groups = @(Get-ArtState | ForEach-Object { $_.G } | Where-Object { $appx -notcontains $_ } | Sort-Object -Unique)
     if ($groups.Count) {
         $n = @(Restore-ArtState $groups)[-1]
         Write-Ok ('Ajustes do historico do ART desfeitos: ' + $n)
     }
+    if ($env:ART_PERFIL -ne 'office') { foreach ($g in $appx) { [void](Restore-IaPackages $g) } }
     Remove-Item -LiteralPath $ptr -Force
     Set-Content -LiteralPath $env:ART_OUT -Value '1' -Encoding ASCII
 }
