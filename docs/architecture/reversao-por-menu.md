@@ -20,7 +20,7 @@ Regra do projeto: **todo menu de ajustes tem a opção R**, e ela abre o menu de
 - **Limite:** só volta o que o ART registrou antes de aplicar. Ajustes feitos por versões anteriores, que não guardavam o original, aparecem como "nada para restaurar"; para esses, use o ponto de restauração.
 - Se a função **não tem volta** (apaga arquivos, remove apps), o item de reversão mostra isso na tela, em vez de fingir que desfaz.
 
-No menu 3, os snapshots usam um só modo (`snap_win`) e as reversões outro (`win_revert`), escolhidos pela variável `ART_WIN` (`call :win_snap <opcao>` e `call :win_rev_do <opcao>` em `src/menus/05-windows.cmd`). A opção 1 (Windows 11) usa a subrotina `:w11_revert_run`, a mesma do menu geral Reverter. Os efeitos visuais (2) guardam o original dentro de `Invoke-VfxApply` e a interface (18 a 24) dentro de `Invoke-UiApply`, então valem para qualquer caminho que chame essas funções. A auditoria de eventos (17) usa o tipo `aud` do estado, que identifica cada subcategoria pelo GUID (não depende do idioma do Windows).
+No menu 3, os snapshots usam um só modo (`snap_win`) e as reversões outro (`win_revert`), escolhidos pela variável `ART_WIN` (`call :win_snap <opcao>` e `call :win_rev_do <opcao>` em `src/menus/05-windows.cmd`). A opção 1 (Windows 11) usa a subrotina `:w11_revert_run`, a mesma do menu geral Reverter. Os efeitos visuais (2) guardam o original dentro de `Invoke-VfxApply` e a interface (18 a 26) dentro de `Invoke-UiApply`, então valem para qualquer caminho que chame essas funções. A auditoria de eventos (17) usa o tipo `aud` do estado, que identifica cada subcategoria pelo GUID (não depende do idioma do Windows).
 
 Modelos para copiar: `:debloat_revert` em `src/menus/07-debloat.cmd` e `:wupd_rev` em `src/menus/22-windows-update.cmd`. Para menus em Batch com `snap_*`: `:usb_rev` (um item) e `:disk_rev` (vários itens, com avisos de "sem volta").
 
@@ -30,7 +30,7 @@ Modelos para copiar: `:debloat_revert` em `src/menus/07-debloat.cmd` e `:wupd_re
 | --- | --- | --- |
 | 1 Otimizações gerais | **menu de reversão** (item 1) | nada |
 | 2 Mouse e teclado | **menu de reversão por item** (1, 2 e A) | nada |
-| 3 Ajustes do Windows | **menu de reversão por item** (1 a 24 e A) | nada |
+| 3 Ajustes do Windows | **menu de reversão por item** (1 a 26 e A) | nada |
 | 4 Limpeza do PC | sem R (exceção da regra) | nada: apaga arquivos, não há o que desfazer |
 | 5 Memória/RAM | **menu de reversão** (item 1 desfaz as opções 1 a 9) | nada |
 | 6 Gerenciador de inicialização | **lista de reversão dentro do gerenciador** (itens alterados pelo ART e A) | nada |
