@@ -153,6 +153,15 @@ function Show-Snapshot($s) {
     if ($s.BootMs -gt 0) { Write-Line 'Ultimo boot' ('' + [math]::Round($s.BootMs / 1000, 1) + ' s') } else { Write-Line 'Ultimo boot' 'indisponivel no log de eventos' }
 }
 
+# Perfil Escritorio: mede o ANTES sozinho. Se ja existe uma medicao, ela e mantida.
+function Save-BeforeIfNone {
+    if (Test-Path -LiteralPath (Join-Path (Get-SnapPath) 'before.json')) {
+        Write-Ok 'Ja existe uma medicao ANTES, ela foi mantida'
+        return
+    }
+    Save-Before
+}
+
 function Save-Before {
     Write-Title 'MEDIDOR ANTES/DEPOIS: salvando ANTES'
     Write-Host '   Dica: meca logo apos reiniciar, sem apps abertos, para os numeros serem comparaveis.' -ForegroundColor Gray
