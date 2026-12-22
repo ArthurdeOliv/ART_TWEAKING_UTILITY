@@ -642,68 +642,72 @@ goto w18
 :off_s9
 goto w19
 
-::Limpeza 1
+::Windows 26 (BSOD detalhado)
 :off_s10
+goto ui9
+
+::Limpeza 1
+:off_s11
 goto c1
 
 ::Limpeza 2
-:off_s11
+:off_s12
 goto c2
 
 ::RAM (detecta e aplica a equivalente)
-:off_s12
+:off_s13
 goto reco_s6
 
 ::USB 1
-:off_s13
+:off_s14
 goto usb1
 
 ::Energia 3
-:off_s14
+:off_s15
 goto p3
 
 ::Debloat 1
-:off_s15
+:off_s16
 goto d2
 
 ::Debloat 3
-:off_s16
+:off_s17
 goto d5
 
 ::Debloat 5
-:off_s17
+:off_s18
 goto d7
 
 ::Debloat 6
-:off_s18
+:off_s19
 goto d9
 
 ::Debloat 7
-:off_s19
+:off_s20
 goto d10
 
 ::Debloat 8
-:off_s20
+:off_s21
 goto d11
 
 ::Debloat 10
-:off_s21
+:off_s22
 goto d13
 
 ::Debloat: desativar Modo Jogo (retomar servicos)
-:off_s22
+:off_s23
 goto off_gm
 
 ::Disco 3
-:off_s23
+:off_s24
 goto s3
 
 ::Disco 4
-:off_s24
+:off_s25
 goto s4
 
 ::Disco 1 (Trim/Desfragmentar) se o TRIM for seguro
-:off_s25
+:off_s26
 set "OFF_TRIM=0"
 set "ART_OUT=%TEMP%\ART_trim.txt"
 del "%ART_OUT%" >nul 2>&1
@@ -714,7 +718,7 @@ if "!OFF_TRIM!"=="1" goto s1
 echo %w% - TRIM nao confirmado como seguro neste PC, pulando o Trim/Desfragmentar%b%
 goto reco_next
 
-:off_s26
+:off_s27
 set "ART_RECO="
 cls
 echo.
