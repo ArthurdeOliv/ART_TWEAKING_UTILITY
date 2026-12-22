@@ -63,6 +63,9 @@ function Get-DiskTrimSafe {
     $out = (& fsutil behavior query DisableDeleteNotify) | Out-String
     $m = [regex]::Match($out, '=\s*(\d)')
     if ($hasSsd -and $m.Success -and ($m.Groups[1].Value -eq '0')) { $safe = '1' }
+    # PC so com HD: a desfragmentacao e segura. Unidade de tipo desconhecido deixa o ajuste de fora.
+    $soHd = ($map.Count -gt 0) -and (@($map | Where-Object { $_.Kind -ne 'HDD' }).Count -eq 0)
+    if ($soHd) { $safe = '1' }
     [IO.File]::WriteAllText($env:ART_OUT, $safe, [Text.Encoding]::ASCII)
 }
 
