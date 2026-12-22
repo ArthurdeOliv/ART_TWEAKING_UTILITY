@@ -5,6 +5,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Adicionado
+- **Menu 3, opção 25:** modo escuro nos apps e no sistema. Entra na opção **A** do menu, mas não nos perfis.
+- **Menu 3, opção 26:** BSOD detalhado. É aplicado também pelos perfis **Recomendado** e **Escritório**.
+- As duas opções guardam o valor original e têm reversão no menu **R**, com o mesmo número.
+
 ## [0.2.5] - 2026-12-21
 
 ### Adicionado
