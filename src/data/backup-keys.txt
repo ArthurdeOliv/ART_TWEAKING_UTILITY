@@ -150,3 +150,6 @@
 #BKEY HKCU\SOFTWARE\Microsoft\DirectX
 #BKEY HKCU\SOFTWARE\Microsoft\GameBar
 #BKEY HKCU\Environment
+#BKEY HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI
+#BKEY HKLM\SOFTWARE\Policies\WindowsNotepad
+#BKEY HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint
