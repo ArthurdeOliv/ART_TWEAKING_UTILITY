@@ -262,6 +262,9 @@ echo.                                                   %b%║   %w%    e ajuste
 echo.                                                   %b%║   %w%    Tambem muda a interface do Windows: barra de tarefas a esquerda e extensoes de arquivos visiveis.%b%      ║
 echo.                                                   %b%║   %w%    Desativa o Click To Do e a IA do Paint, remove pacotes de IA e modelos de IA locais.%b%                   ║
 echo.                                                   %b%║   %w%    APAGA os dados salvos pelo Recall, que nao voltam nem com a opcao R.%b%                                   ║
+echo.                                                   %b%║   %w%    Privacidade: sem camera no bloqueio e sem pedidos de avaliacao.%b%                                        ║
+echo.                                                   %b%║   %w%    ATENCAO: desliga digital e rosto (use senha ou PIN) e o BitLocker automatico.%b%                          ║
+echo.                                                   %b%║   %w%    ATENCAO: Google e Adobe param de se atualizar sozinhos.%b%                                                ║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
 echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
@@ -580,6 +583,22 @@ set "ART_IA="
 goto reco_next
 
 :reco_s38
+::Privacidade (menu 17): opcoes 2, 4, 6, 7 e 8, sem perguntas. O resumo do perfil avisa os riscos
+echo %w% - Ajustando privacidade e seguranca%b%
+set "ART_PV=camlock"
+call :artps priv_apply
+set "ART_PV=feedback"
+call :artps priv_apply
+set "ART_PV=bio"
+call :artps priv_apply
+set "ART_PV=bitlocker"
+call :artps priv_apply
+set "ART_PV=updaters"
+call :artps priv_apply
+set "ART_PV="
+goto reco_next
+
+:reco_s39
 set "ART_RECO="
 cls
 echo.
