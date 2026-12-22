@@ -73,6 +73,30 @@ function Invoke-CpuRevert {
     Write-Ok ('Itens restaurados: ' + $n + '. Reinicie o PC.')
 }
 
+# Opcao 2 do menu 8: limite de CPU das verificacoes do Defender (grupo cpu-defender, tipo 'mpcpu').
+# So registra o valor original se a alteracao funcionar.
+function Invoke-CpuDefender {
+    Write-Title 'CPU: limitar o Defender a 25 por cento'
+    try {
+        $old = [int](Get-MpPreference -ErrorAction Stop).ScanAvgCPULoadFactor
+        Set-MpPreference -ScanAvgCPULoadFactor 25 -ErrorAction Stop
+    } catch {
+        Write-Warn2 'Nao foi possivel alterar o Defender (outro antivirus, politica da empresa ou Defender desativado). Nada mudou.'
+        return
+    }
+    Add-ArtState 'cpu-defender' 'mpcpu' 'Defender' 'ScanAvgCPULoadFactor' $true $old ''
+    Write-Ok ('Limite de CPU das verificacoes: 25 por cento (antes: ' + $old + ')')
+}
+
+function Invoke-CpuDefenderRevert {
+    Invoke-GroupRevert 'CPU: restaurando o limite do Defender' @('cpu-defender') ''
+}
+
+function Invoke-CpuRevertAll {
+    Invoke-CpuRevert
+    Invoke-CpuDefenderRevert
+}
+
 # ---------- DPC (usado no medidor antes/depois) ----------
 function Get-DpcSample {
     $dpc = @()
