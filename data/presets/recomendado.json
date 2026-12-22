@@ -60,14 +60,12 @@
     "ia-arquivos",
     "priv-camlock",
     "priv-feedback",
-    "priv-bio",
     "priv-bitlocker",
     "priv-updaters",
     "disco-sensor-armazenamento",
     "rede-preferir-ipv4",
     "cpu-defender-limite",
     "debloat-fax",
-    "debloat-media-player",
-    "debloat-hyper-v"
+    "debloat-media-player"
   ]
 }

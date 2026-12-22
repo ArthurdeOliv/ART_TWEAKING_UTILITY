@@ -263,10 +263,10 @@ echo.                                                   %b%║   %w%    Tambem m
 echo.                                                   %b%║   %w%    Desativa o Click To Do e a IA do Paint, remove pacotes de IA e modelos de IA locais.%b%                   ║
 echo.                                                   %b%║   %w%    APAGA os dados salvos pelo Recall, que nao voltam nem com a opcao R.%b%                                   ║
 echo.                                                   %b%║   %w%    Privacidade: sem camera no bloqueio e sem pedidos de avaliacao.%b%                                        ║
-echo.                                                   %b%║   %w%    ATENCAO: desliga digital e rosto (use senha ou PIN) e o BitLocker automatico.%b%                          ║
+echo.                                                   %b%║   %w%    ATENCAO: impede o BitLocker de ligar sozinho.%b%                                                          ║
 echo.                                                   %b%║   %w%    ATENCAO: Google e Adobe param de se atualizar sozinhos.%b%                                                ║
 echo.                                                   %b%║   %w%    Desliga o Sensor de Armazenamento, prefere IPv4 e limita o Defender a 25%% de CPU.%b%                      ║
-echo.                                                   %b%║   %w%    ATENCAO: remove Fax e Media Player e desativa o Hyper-V (VMs e Sandbox param).%b%                         ║
+echo.                                                   %b%║   %w%    ATENCAO: remove o Fax e o Windows Media Player.%b%                                                        ║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
 echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
@@ -585,13 +585,11 @@ set "ART_IA="
 goto reco_next
 
 :reco_s38
-::Privacidade (menu 17): opcoes 2, 4, 6, 7 e 8, sem perguntas. O resumo do perfil avisa os riscos
+::Privacidade (menu 17): opcoes 2, 4, 7 e 8, sem perguntas. O resumo do perfil avisa os riscos
 echo %w% - Ajustando privacidade e seguranca%b%
 set "ART_PV=camlock"
 call :artps priv_apply
 set "ART_PV=feedback"
-call :artps priv_apply
-set "ART_PV=bio"
 call :artps priv_apply
 set "ART_PV=bitlocker"
 call :artps priv_apply
@@ -606,11 +604,10 @@ echo %w% - Ajustando armazenamento, rede e Defender%b%
 call :artps disk_storsense
 call :artps net_ipv4
 call :artps cpu_defender
-::Menu 11, opcoes 11 a 13, sem perguntas. O resumo do perfil avisa
-echo %w% - Removendo Fax e Media Player e desativando o Hyper-V%b%
+::Menu 11, opcoes 11 e 12, sem perguntas. O resumo do perfil avisa
+echo %w% - Removendo Fax e Media Player%b%
 call :artps fax_off
 call :artps wmp_off
-call :artps hyperv_off
 goto reco_next
 
 :reco_s40

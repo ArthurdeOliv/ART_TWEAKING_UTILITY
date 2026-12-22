@@ -62,7 +62,6 @@
   {"id": "debloat-servicos-otimizar", "nome": "Otimizar serviços (preset seguro)", "menu": "11", "opcao": "8", "label": "d11", "descricao": "Otimizar serviços (preset seguro).", "risco": "Avançado", "build_minimo": 0},
   {"id": "debloat-fax", "nome": "Remover Fax e Digitalizacao", "menu": "11", "opcao": "11", "label": "reco_s39", "descricao": "Remover Fax e Digitalizacao.", "risco": "Avançado", "build_minimo": 0},
   {"id": "debloat-media-player", "nome": "Remover Windows Media Player", "menu": "11", "opcao": "12", "label": "reco_s39", "descricao": "Remover Windows Media Player.", "risco": "Avançado", "build_minimo": 0},
-  {"id": "debloat-hyper-v", "nome": "Desativar Hyper-V", "menu": "11", "opcao": "13", "label": "reco_s39", "descricao": "Desativar Hyper-V.", "risco": "Avançado", "build_minimo": 0},
   {"id": "debloat-modo-jogo-pausar", "nome": "Modo Jogo: pausar serviços pesados", "menu": "11", "opcao": "9", "label": "reco_gm", "descricao": "Modo Jogo: pausar serviços pesados.", "risco": "Moderado", "build_minimo": 0},
   {"id": "debloat-game-dvr", "nome": "Desativar Game DVR e Game Bar", "menu": "11", "opcao": "10", "label": "d13", "descricao": "Desativa o Game DVR e a Game Bar.", "risco": "Moderado", "build_minimo": 0},
   {"id": "debloat-modo-jogo-retomar", "nome": "Modo Jogo: retomar serviços", "menu": "11", "opcao": "9", "label": "off_gm", "descricao": "Modo Jogo desativado: retoma os serviços pesados que estiverem pausados.", "risco": "Seguro", "build_minimo": 0},
@@ -84,7 +83,6 @@
   {"id": "ia-arquivos", "nome": "Remover arquivos de IA", "menu": "16", "opcao": "5", "label": "reco_s37", "descricao": "Remover arquivos de IA (menu IA do Windows).", "risco": "Avançado", "build_minimo": 0},
   {"id": "priv-camlock", "nome": "Desativar camera na tela de bloqueio", "menu": "17", "opcao": "2", "label": "reco_s38", "descricao": "Desativar camera na tela de bloqueio (menu Privacidade e Seguranca).", "risco": "Seguro", "build_minimo": 0},
   {"id": "priv-feedback", "nome": "Desativar pedidos de avaliacao", "menu": "17", "opcao": "4", "label": "reco_s38", "descricao": "Desativar pedidos de avaliacao (menu Privacidade e Seguranca).", "risco": "Seguro", "build_minimo": 0},
-  {"id": "priv-bio", "nome": "Desativar login por digital e rosto", "menu": "17", "opcao": "6", "label": "reco_s38", "descricao": "Desativar login por digital e rosto (menu Privacidade e Seguranca).", "risco": "Avançado", "build_minimo": 0},
   {"id": "priv-bitlocker", "nome": "Impedir criptografia automatica", "menu": "17", "opcao": "7", "label": "reco_s38", "descricao": "Impedir criptografia automatica (menu Privacidade e Seguranca).", "risco": "Avançado", "build_minimo": 0},
   {"id": "priv-updaters", "nome": "Desativar atualizadores Google/Adobe", "menu": "17", "opcao": "8", "label": "reco_s38", "descricao": "Desativar atualizadores Google/Adobe (menu Privacidade e Seguranca).", "risco": "Avançado", "build_minimo": 0}
 ]
