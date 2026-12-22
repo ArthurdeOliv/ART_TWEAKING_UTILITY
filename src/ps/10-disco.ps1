@@ -125,10 +125,19 @@ function Invoke-DiskTemp {
     Write-Host '   Faca logoff ou reinicie o PC para valer. Para desfazer: Reversoes (R) > Disco.' -ForegroundColor Yellow
 }
 
+# Opcao 7 do menu 12: desliga o Sensor de Armazenamento do usuario (grupo disk-storsense).
+# Sem chave de politica: o usuario continua podendo religar em Configuracoes.
+function Invoke-DiskStorageSense {
+    Write-Title 'DISCO: desativar o Sensor de Armazenamento'
+    Set-RegVal 'disk-storsense' 'HKCU:\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy' '01' 0 'DWord'
+    Write-Ok 'Sensor de Armazenamento desativado. O Windows nao apaga mais arquivos temporarios e da Lixeira sozinho'
+    Write-Host '   Para desfazer: Reverter Categoria deste menu, item 7.' -ForegroundColor Yellow
+}
+
 function Invoke-DiskRevert {
     Write-Title 'DISCO: revertendo ajustes'
     # 'disk' e o grupo antigo (antes da reversao por item); continua sendo restaurado aqui.
-    $n = @(Restore-ArtState @('disk', 'disk-ssd', 'disk-temp', 'disk-cache', 'disk-storport'))[-1]
+    $n = @(Restore-ArtState @('disk', 'disk-ssd', 'disk-temp', 'disk-cache', 'disk-storport', 'disk-storsense'))[-1]
     Write-Ok ('Itens restaurados: ' + $n + '. Se o Temp foi movido, faca logoff ou reinicie.')
 }
 
