@@ -9,6 +9,11 @@
 - **Otimizar Serviços** com preset seguro.
 - **Modo Jogo:** pausa serviços pesados enquanto você joga e retoma depois.
 - Desativação de **Game DVR e Game Bar**.
+- **Recursos opcionais**, um por vez, com confirmação. Ficam fora do **A – Aplicar tudo** e dos perfis, e pedem reinício do PC:
+  - **11, Remover Fax e Digitalização:** o app Fax e Scanner do Windows deixa de funcionar.
+  - **12, Remover Windows Media Player:** remove o player clássico.
+  - **13, Desativar Hyper-V:** máquinas virtuais do Hyper-V e o Windows Sandbox podem parar de funcionar. Não altera a Plataforma de Máquina Virtual (usada pelo WSL2) nem o `bcdedit`.
+  - A reversão (itens **11** a **13**) só restaura o que o ART removeu ou desativou. Reinstalar o Fax ou o Media Player pode exigir internet e o Windows Update ativo.
 - Reversão própria (opção **R**), com **A – Reverter tudo** ou item por item. Ela registra de novo apps que ainda existem no disco, mas não reinstala o que já foi removido de vez: para isso, use o ponto de restauração.
 
 ---

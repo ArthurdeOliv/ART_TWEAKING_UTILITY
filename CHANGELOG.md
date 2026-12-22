@@ -5,6 +5,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Debloat
+- **Menu 11, opções 11 e 12:** remover Fax e Digitalização e remover o Windows Media Player, com confirmação.
+- **Menu 11, opção 13:** desativar o Hyper-V, com confirmação.
+- Cada uma tem o item de mesmo número no menu **R**, que só restaura o que o ART removeu ou desativou. Ficam fora do **Aplicar tudo** e dos perfis. Exigem reiniciar o PC.
+
 ### Corrigido
 - **Menu 1, opção 1:** depois de aplicar, a execução caía na tela de reversão, o que parava o perfil Recomendado no primeiro passo. Volta a passar pelo submenu de mitigações de CPU, que os perfis pulam.
 - **Mitigações de CPU:** Enter sem escolher nada não repete mais a opção anterior.

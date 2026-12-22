@@ -47,6 +47,8 @@ Cada arquivo cobre um assunto. As funções são chamadas pelo `switch ($mode)` 
 | `19-interface-windows.ps1` | Interface do Windows (menu 3, opções 18 a 24) |
 | `20-windows-update.ps1` | Windows Update (menu 15) |
 | `21-reversao-menus.ps1` | Guarda o valor original antes de aplicar (`Save-*Snap`, modos `snap_*`) e reverte por menu: Otimizações gerais, RAM, GPU, CPU, USB e Disco |
+| `24-hyperv.ps1` | Desativar e reativar o Hyper-V (menu Debloat, opção 13) |
+| `25-fax-e-media-player.ps1` | Remover e reinstalar Fax e Media Player (menu Debloat, opções 11 e 12) |
 | `98-modos.ps1` | O `switch ($mode)`: liga cada modo à sua função |
 | `99-fim.ps1` | Fechamento do bloco (`#PS_ART_END`) |
 

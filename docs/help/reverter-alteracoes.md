@@ -29,6 +29,8 @@ Opção **R**: menu de reversão com o item **1** (ajustes de registro de mouse 
 
 Reversão própria (opção **R**), com **A – Reverter tudo** ou item por item. Ela registra de novo apps que ainda existem no disco, mas não reinstala o que já foi removido de vez: para isso, use o ponto de restauração.
 
+Os itens **11** (Fax e Digitalização), **12** (Windows Media Player) e **13** (Hyper-V) reinstalam ou reativam o que o ART removeu ou desativou. Reinicie o PC depois. Se o Fax ou o Media Player não voltarem, confira a internet e o Windows Update e tente de novo.
+
 ### Otimizações gerais, Memória/RAM, GPU, CPU, USB e Disco
 
 Cada um tem a sua opção **R** (Reverter Categoria), com os mesmos números do menu. O ART guarda o valor original **antes** de aplicar e a reversão devolve só aquele item (nos menus com vários itens, **A** reverte tudo). Valores que não existiam são removidos. No Disco, Trim/Desfragmentar e a verificação de TRIM não têm volta, e a tela avisa. Só volta o que o ART registrou ao aplicar: ajustes de versões antigas dele não têm original guardado, e para esses vale o ponto de restauração.
