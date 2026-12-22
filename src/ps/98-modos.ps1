@@ -21,6 +21,12 @@ switch ($mode) {
     'igpu_revert' { Invoke-IgpuRevert }
     'dvr_apply' { Invoke-DvrApply }
     'dvr_revert' { Invoke-DvrRevert }
+    'fax_off' { Remove-ArtRecurso 'fax' }
+    'fax_on' { Restore-ArtRecurso 'fax' }
+    'wmp_off' { Remove-ArtRecurso 'wmp' }
+    'wmp_on' { Restore-ArtRecurso 'wmp' }
+    'hyperv_off' { Disable-ArtHyperV }
+    'hyperv_on' { Enable-ArtHyperV }
     'game_profile' { Invoke-GameProfile }
     'game_revert' { Invoke-GameRevert }
     'svc_apply' { Invoke-SvcApply }
