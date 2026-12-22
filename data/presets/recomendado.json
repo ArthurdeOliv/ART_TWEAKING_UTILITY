@@ -53,6 +53,10 @@
     "disco-mover-temp",
     "rede-placa-tcp",
     "rede-dns",
-    "rede-wifi"
+    "rede-wifi",
+    "ia-clicktodo",
+    "ia-paint",
+    "ia-pacotes",
+    "ia-arquivos"
   ]
 }
