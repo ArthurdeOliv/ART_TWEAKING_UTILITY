@@ -5,10 +5,25 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Perfil Recomendado: novos ajustes
+- Passa a desativar o Sensor de Armazenamento, preferir IPv4 e limitar o Defender a 25% de CPU. O Isolamento de Núcleo fica de fora.
+- Passa a remover Fax e Digitalização e o Windows Media Player e a desativar o Hyper-V (menu 11, opções 11 a 13).
+- **Corrigido:** o **R** do perfil não apaga mais o registro de Fax, Media Player e Hyper-V sem restaurar.
+
+### Disco e Rede
+- **Menu 12, opção 7:** desativar o Sensor de Armazenamento.
+- **Menu 14, opção 4:** preferir IPv4 em vez de IPv6, sem desativar o IPv6.
+- Cada uma tem o item de mesmo número no menu **R**.
+
+### CPU e Privacidade
+- **Menu 8, opção 2:** limitar o Defender a 25% de CPU nas verificações.
+- **Menu 17, opção 10:** desativar o Isolamento de Núcleo (Integridade da Memória), com confirmação. Fica só no Manual.
+- Cada uma tem o item de mesmo número no menu **R**.
+
 ### Debloat
 - **Menu 11, opções 11 e 12:** remover Fax e Digitalização e remover o Windows Media Player, com confirmação.
 - **Menu 11, opção 13:** desativar o Hyper-V, com confirmação.
-- Cada uma tem o item de mesmo número no menu **R**, que só restaura o que o ART removeu ou desativou. Ficam fora do **Aplicar tudo** e dos perfis. Exigem reiniciar o PC.
+- Cada uma tem o item de mesmo número no menu **R**, que só restaura o que o ART removeu ou desativou. Ficam fora do **Aplicar tudo** e do perfil Escritório. Exigem reiniciar o PC.
 
 ### Corrigido
 - **Menu 1, opção 1:** depois de aplicar, a execução caía na tela de reversão, o que parava o perfil Recomendado no primeiro passo. Volta a passar pelo submenu de mitigações de CPU, que os perfis pulam.
