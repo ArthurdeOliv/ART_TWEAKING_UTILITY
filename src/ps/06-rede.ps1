@@ -212,7 +212,7 @@ function Restart-NetAdaptersUp {
 # Reverter tudo do menu 14. O grupo 'net' e o antigo (placa e DNS juntos, de antes de cada funcao ter o seu).
 function Invoke-NetRevert {
     Write-Title 'REDE: revertendo ajustes'
-    $n = @(Restore-ArtState @('net', 'net-placa', 'net-dns', 'wifi'))[-1]
+    $n = @(Restore-ArtState @('net', 'net-placa', 'net-dns', 'wifi', 'net-ipv4'))[-1]
     Reset-NetTcpGlobal
     Restart-NetAdaptersUp
     & ipconfig /flushdns | Out-Null
@@ -241,6 +241,26 @@ function Invoke-NetWifiRevert {
     $n = @(Restore-ArtState @('wifi'))[-1]
     if ([int]$n -gt 0) { Restart-NetAdaptersUp }
     Show-RevertResult $n 'O adaptador reiniciou e a conexao pode ter caido por alguns segundos.'
+}
+
+# Opcao 4 do menu 14: preferir IPv4 (grupo net-ipv4). Liga so o bit 0x20 de DisabledComponents,
+# sem desativar o IPv6 e sem perder outros bits que ja estivessem marcados.
+function Invoke-NetPreferIpv4 {
+    Write-Title 'REDE: preferir IPv4 em vez de IPv6'
+    $path = 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters'
+    $cur = 0
+    $v = (Get-ItemProperty -LiteralPath $path -Name 'DisabledComponents' -ErrorAction SilentlyContinue).DisabledComponents
+    if ($null -ne $v) { $cur = [int]$v }
+    Set-RegVal 'net-ipv4' $path 'DisabledComponents' ($cur -bor 0x20) 'DWord'
+    Write-Ok 'Windows vai preferir IPv4. O IPv6 continua ativo'
+    Write-Host '   Reinicie o PC para valer.' -ForegroundColor Yellow
+}
+
+# Opcao 4 do menu de reversao: grupo net-ipv4.
+function Invoke-NetIpv4Revert {
+    Write-Title 'REDE: restaurando a preferencia de IPv6'
+    $n = @(Restore-ArtState @('net-ipv4'))[-1]
+    Show-RevertResult $n 'Reinicie o PC.'
 }
 
 # ---------- WI-FI ----------
