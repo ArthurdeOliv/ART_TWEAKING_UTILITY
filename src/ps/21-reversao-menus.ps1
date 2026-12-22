@@ -250,7 +250,7 @@ function Invoke-UsbRevert {
     Invoke-GroupRevert 'USB: restaurando os valores originais' @('usb') 'Reinicie o PC.'
 }
 
-# ===== Menu 12: Disco (grupos disk-cache, disk-storport, disk-ssd, disk-temp) =====
+# ===== Menu 12: Disco (grupos disk-cache, disk-storport, disk-ssd, disk-temp, disk-storsense) =====
 # Cache de gravacao do usuario: mesmas chaves que o .cmd encontra (classe de disco no Enum).
 function Save-DiskCacheSnap {
     foreach ($ln in @(& reg query 'HKLM\SYSTEM\CurrentControlSet\Enum' /f '{4d36e967-e325-11ce-bfc1-08002be10318}' /d /s 2>$null)) {
@@ -278,6 +278,10 @@ function Invoke-DiskStorportRevert {
 
 function Invoke-DiskSsdRevert {
     Invoke-GroupRevert 'DISCO: restaurando indexacao e desfragmentacao agendada' @('disk-ssd') 'O TRIM nao e desfeito: ele ja e o padrao do Windows.'
+}
+
+function Invoke-DiskStorageSenseRevert {
+    Invoke-GroupRevert 'DISCO: restaurando o Sensor de Armazenamento' @('disk-storsense') 'Confira em Configuracoes > Sistema > Armazenamento.'
 }
 
 function Invoke-DiskTempRevert {
