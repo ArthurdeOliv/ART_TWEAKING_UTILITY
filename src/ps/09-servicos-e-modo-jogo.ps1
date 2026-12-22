@@ -24,6 +24,23 @@ function Invoke-SvcApply {
     Write-Host '   Servicos do Xbox, audio, rede e Bluetooth nao foram tocados.' -ForegroundColor Gray
 }
 
+# Perfil Escritorio: lista propria. RemoteRegistry (suporte de TI) e WerSvc (relatorios de erro) ficam como estao.
+# Usa o mesmo grupo 'svc' do preset seguro, entao a reversao e a mesma.
+function Invoke-SvcOffice {
+    Write-Title 'SERVICOS: perfil Escritorio'
+    $list = @('Fax', 'WMPNetworkSvc', 'RetailDemo')
+    if (Test-SystemSsd) { $list += 'SysMain' } else { Write-Host '   SysMain (Superfetch) mantido: o sistema nao esta em SSD.' -ForegroundColor Gray }
+    foreach ($n in $list) {
+        $s = Get-Service -Name $n
+        if (-not $s) { continue }
+        $path = 'HKLM:\SYSTEM\CurrentControlSet\Services\' + $n
+        Set-RegVal 'svc' $path 'Start' 4 'DWord'
+        Stop-Service -Name $n -Force
+        Write-Ok ('Desativado: ' + $n)
+    }
+    Write-Host '   RemoteRegistry e relatorios de erro foram mantidos.' -ForegroundColor Gray
+}
+
 function Invoke-SvcRevert {
     Write-Title 'SERVICOS: revertendo preset'
     $n = @(Restore-ArtState @('svc'))[-1]
