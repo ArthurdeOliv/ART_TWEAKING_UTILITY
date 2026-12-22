@@ -1,8 +1,9 @@
 # ---------- INTERFACE DO WINDOWS (Explorer, barra de tarefas, Iniciar, Configuracoes) ----------
-# Grupos de estado: um por ajuste (ui-ext, ui-homegal, ui-endtask, ui-left, ui-recent, ui-sethome, ui-snap), para o menu 3
+# Grupos de estado: um por ajuste (ui-ext, ui-homegal, ui-endtask, ui-left, ui-recent, ui-sethome, ui-snap, ui-dark, ui-bsod), para o menu 3
 # reverter item por item. Cada ajuste guarda o valor original com Set-RegVal e volta com Restore-ArtState.
 # O grupo antigo 'ui' (tudo junto) continua sendo restaurado por Invoke-UiRevert.
-# O .cmd escolhe o que aplicar pela variavel ART_UI: all, ext, homegal, endtask, left, recent, sethome ou snap.
+# O .cmd escolhe o que aplicar pela variavel ART_UI: all, ext, homegal, endtask, left, recent, sethome, snap, dark ou bsod.
+# O modo escuro (dark) fica fora do 'all' de proposito: os perfis usam o 'all' e nao devem trocar o tema.
 # Itens que so existem no Windows 11 sao pulados, com aviso, em builds mais antigas.
 
 function Get-UiBuild {
@@ -105,10 +106,22 @@ function Invoke-UiApply {
             Write-Ok 'Menu de Snap Layout do botao maximizar desativado'
         }
     }
+
+    if ($what -eq 'dark') {
+        $tema = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+        Set-RegVal 'ui-dark' $tema 'AppsUseLightTheme' 0 'DWord'
+        Set-RegVal 'ui-dark' $tema 'SystemUsesLightTheme' 0 'DWord'
+        Write-Ok 'Modo escuro ativado nos apps e no sistema'
+    }
+
+    if (($what -eq 'all') -or ($what -eq 'bsod')) {
+        Set-RegVal 'ui-bsod' 'HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl' 'DisplayParameters' 1 'DWord'
+        Write-Ok 'BSOD detalhado ativado (vale apos reiniciar o PC)'
+    }
 }
 
 function Invoke-UiRevert {
     Write-Title 'INTERFACE DO WINDOWS: voltando ao padrao'
-    $n = @(Restore-ArtState @('ui', 'ui-ext', 'ui-homegal', 'ui-endtask', 'ui-left', 'ui-recent', 'ui-sethome', 'ui-snap'))[-1]
+    $n = @(Restore-ArtState @('ui', 'ui-ext', 'ui-homegal', 'ui-endtask', 'ui-left', 'ui-recent', 'ui-sethome', 'ui-snap', 'ui-dark', 'ui-bsod'))[-1]
     Write-Ok ('Itens restaurados: ' + $n)
 }
