@@ -26,6 +26,10 @@ echo.                                                       %p%[%w%9%p%]%w% Modo
 echo.
 echo.                                                       %p%[%w%10%p%]%w% Desativar Game DVR e Game Bar
 echo.
+echo.                                                       %p%[%w%11%p%]%w% Remover Fax e Digitalizacao            %p%[%w%12%p%]%w% Remover Windows Media Player
+echo.
+echo.                                                       %p%[%w%13%p%]%w% Desativar Hyper-V
+echo.
 echo.
 echo.
 echo.
@@ -53,6 +57,9 @@ if /i %input% == 7 goto d10
 if /i %input% == 8 goto d11
 if /i %input% == 9 goto d12
 if /i %input% == 10 goto d13
+if /i %input% == 11 goto d_fax
+if /i %input% == 12 goto d_wmp
+if /i %input% == 13 goto d_hyperv
 if /i %input% == M cls & goto menu
 if /i %input% == R cls & goto debloat_revert
 ) ELSE (
@@ -112,6 +119,39 @@ goto :11
 :d13
 cls
 call :artps dvr_apply
+call :art_done
+goto :11
+
+:d_fax
+cls
+echo.
+echo %w% Remover Fax e Digitalizacao: o app Fax e Scanner do Windows deixa de funcionar%b%
+echo.
+choice /c:SN /n /m "   [S] Remover   [N] Voltar  "
+if errorlevel 2 cls & goto :11
+call :artps fax_off
+call :art_done
+goto :11
+
+:d_wmp
+cls
+echo.
+echo %w% Remover Windows Media Player: o player classico deixa de estar disponivel%b%
+echo.
+choice /c:SN /n /m "   [S] Remover   [N] Voltar  "
+if errorlevel 2 cls & goto :11
+call :artps wmp_off
+call :art_done
+goto :11
+
+:d_hyperv
+cls
+echo.
+echo %w% Desativar Hyper-V: maquinas virtuais do Hyper-V e o Windows Sandbox podem parar de funcionar%b%
+echo.
+choice /c:SN /n /m "   [S] Desativar   [N] Voltar  "
+if errorlevel 2 cls & goto :11
+call :artps hyperv_off
 call :art_done
 goto :11
 
@@ -788,6 +828,10 @@ echo.                                                        %p%[%w%9%p%]%w% Ret
 echo.
 echo.                                                        %p%[%w%10%p%]%w% Reativar Game DVR e Game Bar
 echo.
+echo.                                                        %p%[%w%11%p%]%w% Reinstalar Fax e Digitalizacao        %p%[%w%12%p%]%w% Reinstalar Windows Media Player
+echo.
+echo.                                                        %p%[%w%13%p%]%w% Reativar Hyper-V
+echo.
 echo.
 echo.                                                        %p%[%w%M%p%]%w% Voltar ao Debloat
 echo.
@@ -809,6 +853,9 @@ if "!input!"=="7" call :rvd_exp & goto rvd_done
 if "!input!"=="8" call :rvd_svc & goto rvd_done
 if "!input!"=="9" call :rvd_gm & goto rvd_done
 if "!input!"=="10" call :rvd_dvr & goto rvd_done
+if "!input!"=="11" call :rvd_fax & goto rvd_done
+if "!input!"=="12" call :rvd_wmp & goto rvd_done
+if "!input!"=="13" call :rvd_hyperv & goto rvd_done
 if /i "!input!"=="M" cls & goto debloat
 echo Entrada invalida
 timeout /t 1 /nobreak >nul
@@ -825,6 +872,9 @@ call :rvd_exp
 call :rvd_svc
 call :rvd_gm
 call :rvd_dvr
+call :rvd_fax
+call :rvd_wmp
+call :rvd_hyperv
 
 :rvd_done
 echo.
@@ -840,6 +890,21 @@ goto debloat_revert
 
 :rvd_dvr
 call :artps dvr_revert
+exit /b
+
+::Reverte Fax e Digitalizacao (opcao 11)
+:rvd_fax
+call :artps fax_on
+exit /b
+
+::Reverte Windows Media Player (opcao 12)
+:rvd_wmp
+call :artps wmp_on
+exit /b
+
+::Reverte Hyper-V (opcao 13): reativa somente o que o ART desativou
+:rvd_hyperv
+call :artps hyperv_on
 exit /b
 
 :rvd_svc
