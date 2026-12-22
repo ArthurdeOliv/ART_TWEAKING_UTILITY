@@ -305,6 +305,8 @@ echo.                                                   %b%║   %w%    Foco em 
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%    Nao mexe em GPU, CPU, Mouse/Teclado, Gerais, DNS, Wi-Fi, hibernacao nem cache de gravacao.%b%             ║
 echo.                                                   %b%║   %w%    Teams, Outlook, OneNote e OneDrive continuam instalados.%b%                                               ║
+echo.                                                   %b%║   %w%    Desktop usa Alto desempenho; HD e desfragmentado (pode demorar).%b%                                       ║
+echo.                                                   %b%║   %w%    Mede o ANTES sozinho. Compare depois no menu 16, opcao 3.%b%                                              ║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
 echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
@@ -604,6 +606,8 @@ echo. %w% Perfil: Escritorio    %b%
 echo.
 echo %w% - Aplicando os ajustes de escritorio automaticamente. Nao feche esta janela, pode levar alguns minutos.%b%
 echo.
+::Mede o ANTES para comparar depois no menu 16
+call :artps before_auto
 goto reco_next
 
 ::Windows 2
@@ -666,48 +670,53 @@ goto usb1
 :off_s15
 goto p3
 
-::Debloat 1
+::Energia: Alto desempenho so em desktop
 :off_s16
+call :artps office_plan
+goto reco_next
+
+::Debloat 1
+:off_s17
 goto d2
 
 ::Debloat 3
-:off_s17
+:off_s18
 goto d5
 
 ::Debloat 5
-:off_s18
+:off_s19
 goto d7
 
 ::Debloat 6
-:off_s19
+:off_s20
 goto d9
 
 ::Debloat 7
-:off_s20
+:off_s21
 goto d10
 
-::Debloat 8
-:off_s21
-goto d11
+::Servicos: lista propria do Escritorio
+:off_s22
+goto off_svc
 
 ::Debloat 10
-:off_s22
+:off_s23
 goto d13
 
 ::Debloat: desativar Modo Jogo (retomar servicos)
-:off_s23
+:off_s24
 goto off_gm
 
 ::Disco 3
-:off_s24
+:off_s25
 goto s3
 
 ::Disco 4
-:off_s25
+:off_s26
 goto s4
 
-::Disco 1 (Trim/Desfragmentar) se o TRIM for seguro
-:off_s26
+::Disco 1 (Trim/Desfragmentar): SSD com TRIM ativo, ou PC so com HD
+:off_s27
 set "OFF_TRIM=0"
 set "ART_OUT=%TEMP%\ART_trim.txt"
 del "%ART_OUT%" >nul 2>&1
@@ -715,16 +724,17 @@ call :artps disk_trim_safe >nul 2>&1
 if exist "%ART_OUT%" set /p OFF_TRIM=<"%ART_OUT%"
 del "%ART_OUT%" >nul 2>&1
 if "!OFF_TRIM!"=="1" goto s1
-echo %w% - TRIM nao confirmado como seguro neste PC, pulando o Trim/Desfragmentar%b%
+echo %w% - Tipo de disco ou TRIM nao confirmado neste PC, pulando o Trim/Desfragmentar%b%
 goto reco_next
 
-:off_s27
+:off_s28
 set "ART_RECO="
 cls
 echo.
 echo.
 echo.
 echo %w% - Ajustes do perfil Escritorio aplicados. Reinicie o PC para finalizar.%b%
+echo %w% - Depois de reiniciar, use o menu 16, opcao 3, para comparar o antes e o depois.%b%
 echo.
 echo.                                                                                  %b%╔═══════════════════════════════════════════════════════════════╗
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
@@ -732,6 +742,13 @@ echo.                                                                           
 pause > nul
 cls
 goto menu
+
+::Servicos do perfil Escritorio
+:off_svc
+cls
+call :artps svc_office
+call :art_done
+goto :11
 
 ::Debloat, Modo Jogo: desativa (retoma os servicos pausados), sem perguntar
 :off_gm
