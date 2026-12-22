@@ -153,6 +153,7 @@ call :ensure_explorer
 
 timeout 3 > nul
 cls 
+goto miti
 
 
 :geral_rev
