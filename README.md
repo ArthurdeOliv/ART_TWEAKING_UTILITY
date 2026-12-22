@@ -56,6 +56,7 @@ O que cada perfil executa está em [Perfis](docs/user/perfis.md).
 | **14** | [Ajustes de rede](docs/user/menus/14-ajustes-de-rede.md) |
 | **15** | [Windows Update](docs/user/menus/15-windows-update.md) |
 | **16** | [IA do Windows](docs/user/menus/16-ia-do-windows.md) |
+| **17** | [Privacidade e Segurança](docs/user/menus/17-privacidade-e-seguranca.md) |
 | **C** | [Relatório / Checagens](docs/user/menus/C-relatorio-e-checagens.md) |
 | **P** | [Backup / Restauração](docs/user/menus/P-backup-e-restauracao.md) |
 | **X** | Sair do utilitário |
