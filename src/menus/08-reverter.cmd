@@ -45,13 +45,13 @@ echo.                                               %p%[%w%15%p%]%w% Reverter to
 echo.
 echo.                                               %p%[%w%16%p%]%w% Reativar Gerenciamento de Energia Ocioso do StorPort
 echo.
-echo.                                               %p%[%w%17%p%]%w% Reverter Ajustes de Rede (placa, Nagle, DNS, TCP)
+echo.                                               %p%[%w%17%p%]%w% Reverter Ajustes de Rede (placa, Nagle, DNS, TCP, IPv4)
 echo.
 echo.                                               %p%[%w%18%p%]%w% Reverter Jogos e Tela (HAGS, MPO, tela cheia, perfis por jogo)
 echo.
-echo.                                               %p%[%w%19%p%]%w% Reverter Disco (cache de gravacao, StorPort, indexacao, defrag agendado, pasta Temp)
+echo.                                               %p%[%w%19%p%]%w% Reverter Disco (cache de gravacao, StorPort, indexacao, defrag agendado, pasta Temp, Sensor)
 echo.
-echo.                                               %p%[%w%20%p%]%w% Reverter CPU (nucleos, resfriamento, boost, EPP, afinidade de interrupcoes)
+echo.                                               %p%[%w%20%p%]%w% Reverter CPU (nucleos, resfriamento, boost, EPP, afinidade de interrupcoes, Defender)
 echo.
 echo.                                               %p%[%w%21%p%]%w% Reverter GPU integrada Intel (plano grafico, efeitos visuais, memoria de video)
 echo.
@@ -149,7 +149,7 @@ goto :e
 
 :r_cpu
 cls
-call :artps cpu_revert
+call :artps cpu_revert_all
 call :art_done
 goto :e
 
