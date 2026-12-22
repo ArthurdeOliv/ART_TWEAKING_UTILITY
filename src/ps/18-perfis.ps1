@@ -33,12 +33,19 @@ function Invoke-PerfilRevert {
     if ((Read-Host '   Digite S para reverter').Trim() -notmatch '^[SsYy]$') { Write-Host '   Cancelado.' -ForegroundColor Yellow; return }
     Restore-ArtBackupDir (Get-Item -LiteralPath $dir)
     $appx = @('ia-pacotes', 'ia-arquivos')
-    $groups = @(Get-ArtState | ForEach-Object { $_.G } | Where-Object { $appx -notcontains $_ } | Sort-Object -Unique)
+    # fax, wmp e hyperv usam os tipos cap/feat, que o Restore-ArtState nao trata (apagaria o registro sem restaurar).
+    $recursos = @('fax', 'wmp', 'hyperv')
+    $groups = @(Get-ArtState | ForEach-Object { $_.G } | Where-Object { ($appx + $recursos) -notcontains $_ } | Sort-Object -Unique)
     if ($groups.Count) {
         $n = @(Restore-ArtState $groups)[-1]
         Write-Ok ('Ajustes do historico do ART desfeitos: ' + $n)
     }
-    if ($env:ART_PERFIL -ne 'office') { foreach ($g in $appx) { [void](Restore-IaPackages $g) } }
+    if ($env:ART_PERFIL -ne 'office') {
+        foreach ($g in $appx) { [void](Restore-IaPackages $g) }
+        $feitos = @(Get-ArtState | ForEach-Object { $_.G })
+        foreach ($g in @('fax', 'wmp')) { if ($feitos -contains $g) { Restore-ArtRecurso $g } }
+        if ($feitos -contains 'hyperv') { Enable-ArtHyperV }
+    }
     Remove-Item -LiteralPath $ptr -Force
     Set-Content -LiteralPath $env:ART_OUT -Value '1' -Encoding ASCII
 }
