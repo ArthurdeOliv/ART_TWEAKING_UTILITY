@@ -5,7 +5,7 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e
 - **Recomendado:** aplica sozinho, em sequência e sem pausas nem perguntas, o conjunto recomendado de ajustes de todos os menus. No fim, pede para reiniciar o PC. O que é aplicado:
   - **1 Otimizações gerais:** opção 1.
   - **2 Mouse e teclado:** opção 1 e fila de dados no perfil 14.
-  - **3 Windows:** **A** (aplicar tudo), que inclui a interface do Windows: extensões de arquivos visíveis, Home e Galeria fora do Explorer, "Finalizar tarefa" na barra, barra à esquerda, apps recentes ocultos no Iniciar, Home das Configurações oculta e Snap Layout desativado. Quem não quiser essas mudanças pode desfazê-las no menu 3, opção **R**, item 22.
+  - **3 Windows:** **A** (aplicar tudo), que inclui a interface do Windows: extensões de arquivos visíveis, Home e Galeria fora do Explorer, "Finalizar tarefa" na barra, barra à esquerda, apps recentes ocultos no Iniciar, Home das Configurações oculta, Snap Layout desativado e BSOD detalhado. O modo escuro não é aplicado. Quem não quiser essas mudanças pode desfazê-las no menu 3, opção **R**, item 22.
   - **4 Limpeza:** opção 1.
   - **5 RAM:** detecta a memória instalada e aplica o perfil equivalente (4, 8, 12, 16, 24, 32, 48, 64 ou 128 GB).
   - **7 GPU:** detecta a marca (NVIDIA, AMD ou Intel, inclusive vídeo integrado) e aplica o ajuste equivalente, mais **Jogos e Tela**. Em GPU integrada Intel, aplica também o ajuste de GPU integrada.
@@ -17,7 +17,7 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e
   - **6 Gerenciador de inicialização e 13 Corrigir arquivos** não são executados, e o submenu de mitigações de CPU é ignorado.
   - Nas etapas que pediam confirmação (teste de DNS e mover a pasta Temp), o Recomendado confirma sozinho. O DNS só muda se um servidor for mais rápido e sem falhas, e a pasta Temp só muda se houver outra unidade mais rápida com 20 GB livres.
 - **Escritório:** para PC de trabalho, estudo e uso leve. Também aplica sozinho, em sequência e sem pausas nem perguntas, e no fim pede para reiniciar o PC. Não mexe em GPU, CPU, Mouse e teclado nem Otimizações gerais. O que é aplicado, na ordem:
-  - **3 Windows:** opções 2, 5, 8, 9, 10, 12, 13, 15 e 16 (animações, transparência, diagnósticos, apps em segundo plano, experimentos, pop-ups, feed de atividades, reinstalação de apps pré-instalados e experiências compartilhadas).
+  - **3 Windows:** opções 2, 5, 8, 9, 10, 12, 13, 15, 16 e 26 (animações, transparência, diagnósticos, apps em segundo plano, experimentos, pop-ups, feed de atividades, reinstalação de apps pré-instalados experiências compartilhadas e BSOD detalhado).
   - **4 Limpeza:** opções 1 e 2. A opção 2 abre a **Limpeza de Disco do Windows** e espera você fechar a janela; o perfil só segue depois disso.
   - **5 RAM:** detecta a memória instalada e aplica o perfil equivalente (4, 8, 12, 16, 24, 32, 48, 64 ou 128 GB).
   - **9 USB:** opção 1.
