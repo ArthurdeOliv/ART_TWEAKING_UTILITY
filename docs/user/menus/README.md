@@ -19,7 +19,8 @@ O menu principal tem as opções numeradas de 1 a 16, mais as letras **P** e **X
 | **13** | [Corrigir arquivos](13-corrigir-arquivos.md) |
 | **14** | [Ajustes de rede](14-ajustes-de-rede.md) |
 | **15** | [Windows Update](15-windows-update.md) |
-| **16** | [Relatório / Checagens](16-relatorio-e-checagens.md) |
+| **16** | [IA do Windows](16-ia-do-windows.md) |
+| **C** | [Relatório / Checagens](C-relatorio-e-checagens.md) |
 | **P** | [Backup / Restauração](P-backup-e-restauracao.md) |
 | **X** | Sair do utilitário |
 
