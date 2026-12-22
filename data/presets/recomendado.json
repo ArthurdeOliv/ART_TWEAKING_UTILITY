@@ -62,6 +62,12 @@
     "priv-feedback",
     "priv-bio",
     "priv-bitlocker",
-    "priv-updaters"
+    "priv-updaters",
+    "disco-sensor-armazenamento",
+    "rede-preferir-ipv4",
+    "cpu-defender-limite",
+    "debloat-fax",
+    "debloat-media-player",
+    "debloat-hyper-v"
   ]
 }
