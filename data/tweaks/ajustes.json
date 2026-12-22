@@ -71,5 +71,9 @@
   {"id": "disco-mover-temp", "nome": "Mover a pasta Temp para a unidade mais rápida", "menu": "12", "opcao": "6", "label": "s6", "descricao": "Move a pasta Temp para a unidade mais rápida.", "risco": "Moderado", "build_minimo": 0},
   {"id": "rede-placa-tcp", "nome": "Otimizações de rede (placa e TCP)", "menu": "14", "opcao": "1", "label": "net_do1", "descricao": "Otimizações de rede (placa e TCP).", "risco": "Moderado", "build_minimo": 0},
   {"id": "rede-dns", "nome": "Testar e aplicar o DNS mais rápido", "menu": "14", "opcao": "2", "label": "net_do2", "descricao": "Testar e aplicar o DNS mais rápido.", "risco": "Moderado", "build_minimo": 0},
-  {"id": "rede-wifi", "nome": "Aprimorar Wi-Fi", "menu": "14", "opcao": "3", "label": "net_do3", "descricao": "Aprimorar Wi-Fi.", "risco": "Moderado", "build_minimo": 0}
+  {"id": "rede-wifi", "nome": "Aprimorar Wi-Fi", "menu": "14", "opcao": "3", "label": "net_do3", "descricao": "Aprimorar Wi-Fi.", "risco": "Moderado", "build_minimo": 0},
+  {"id": "ia-clicktodo", "nome": "Desativar Click To Do", "menu": "16", "opcao": "1", "label": "reco_s37", "descricao": "Desativar Click To Do (menu IA do Windows).", "risco": "Moderado", "build_minimo": 26100},
+  {"id": "ia-paint", "nome": "Desativar IA no Paint", "menu": "16", "opcao": "3", "label": "reco_s37", "descricao": "Desativar IA no Paint (menu IA do Windows).", "risco": "Moderado", "build_minimo": 22000},
+  {"id": "ia-pacotes", "nome": "Remover pacotes de IA", "menu": "16", "opcao": "4", "label": "reco_s37", "descricao": "Remover pacotes de IA (menu IA do Windows).", "risco": "Avançado", "build_minimo": 0},
+  {"id": "ia-arquivos", "nome": "Remover arquivos de IA", "menu": "16", "opcao": "5", "label": "reco_s37", "descricao": "Remover arquivos de IA (menu IA do Windows).", "risco": "Avançado", "build_minimo": 0}
 ]
