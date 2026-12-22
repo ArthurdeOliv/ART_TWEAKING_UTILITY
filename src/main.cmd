@@ -306,7 +306,7 @@ echo.                                                   %b%║                  
 echo.                                                   %b%║   %w%    Nao mexe em GPU, CPU, Mouse/Teclado, Gerais, DNS, Wi-Fi, hibernacao nem cache de gravacao.%b%             ║
 echo.                                                   %b%║   %w%    Teams, Outlook, OneNote e OneDrive continuam instalados.%b%                                               ║
 echo.                                                   %b%║   %w%    Desktop usa Alto desempenho; HD e desfragmentado (pode demorar).%b%                                       ║
-echo.                                                   %b%║   %w%    Mede o ANTES sozinho. Compare depois no menu 16, opcao 3.%b%                                              ║
+echo.                                                   %b%║   %w%    Mede o ANTES sozinho. Compare depois no menu C, opcao 3.%b%                                               ║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
 echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
@@ -606,7 +606,7 @@ echo. %w% Perfil: Escritorio    %b%
 echo.
 echo %w% - Aplicando os ajustes de escritorio automaticamente. Nao feche esta janela, pode levar alguns minutos.%b%
 echo.
-::Mede o ANTES para comparar depois no menu 16
+::Mede o ANTES para comparar depois no menu C
 call :artps before_auto
 goto reco_next
 
@@ -734,7 +734,7 @@ echo.
 echo.
 echo.
 echo %w% - Ajustes do perfil Escritorio aplicados. Reinicie o PC para finalizar.%b%
-echo %w% - Depois de reiniciar, use o menu 16, opcao 3, para comparar o antes e o depois.%b%
+echo %w% - Depois de reiniciar, use o menu C, opcao 3, para comparar o antes e o depois.%b%
 echo.
 echo.                                                                                  %b%╔═══════════════════════════════════════════════════════════════╗
 echo.                                                                                  %b%║  %w% * Concluido * Pressione qualquer tecla para continuar...  %b%  %b%║
@@ -888,11 +888,11 @@ echo.                                             %b%║         %p%[%w%10%p%]%w
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║         %p%[%w%13%p%]%w% Corrigir Arquivos            %p%[%w%14%p%]%w% Ajustes de Rede                   %p%[%w%15%p%]%w% Windows Update                      %b%         %b%║
 echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║         %p%[%w%16%p%]%w% Relatorio / Checagens                                                                                                 %b%║
+echo.                                             %b%║         %p%[%w%16%p%]%w% IA do Windows                                                                                                         %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%╠════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║         %p%[%w%P%p%]%w% Backup / Restauracao          %p%[%w%X%p%]%w% Sair do Utilitario                                                          %b%         %b%║
+echo.                                             %b%║         %p%[%w%P%p%]%w% Backup / Restauracao          %p%[%w%X%p%]%w% Sair do Utilitario                 %p%[%w%C%p%]%w% Relatorio / Checagens                %b%         %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║                                                                                                                                    ║
@@ -919,7 +919,8 @@ if /i %input% == 12 goto 12
 if /i %input% == 13 goto 13
 if /i %input% == 14 goto 15
 if /i %input% == 15 goto wupd
-if /i %input% == 16 goto 14
+if /i %input% == 16 goto iawin
+if /i %input% == C goto 14
 
 if /i %input% == P goto backupmenu
 if /i %input% == X goto Exit
