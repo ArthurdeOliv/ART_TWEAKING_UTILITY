@@ -40,6 +40,8 @@ switch ($mode) {
     'domain_check' { Get-PcDomain }
     'ui_apply' { Invoke-UiApply }
     'ui_revert' { Invoke-UiRevert }
+    'priv_apply' { Invoke-PrivApply }
+    'priv_revert' { Invoke-PrivRevert }
     'ia_apply' { Invoke-IaApply }
     'ia_revert' { Invoke-IaRevert }
     'wu_apply' { Invoke-WuApply }
