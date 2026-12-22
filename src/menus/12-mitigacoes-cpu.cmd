@@ -20,10 +20,11 @@ echo.                                                      Mitigacoes protegem c
 echo.                                                 Isto desativa varias basicas que causam perda de desempenho mas nao sao tao importantes
 echo.                                              %b%═════════════════════════════════════════════════════════════════════════════════════════════%w%
          
+set "input="
 set /p input=:
-if /i %input% == 1 goto mitioff
-if /i %input% == 2 goto mition
-if /i %input% == X goto menu
+if /i "!input!"=="1" goto mitioff
+if /i "!input!"=="2" goto mition
+if /i "!input!"=="X" goto menu
 
 ) ELSE (
 echo %w%- Entrada invalida %b% & goto MisspellRedirect14
