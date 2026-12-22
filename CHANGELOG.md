@@ -5,6 +5,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Alterado
+- **Perfil Escritório, serviços:** lista própria (Fax, WMPNetworkSvc, RetailDemo e, em SSD, SysMain). RemoteRegistry e relatórios de erro são mantidos.
+- **Perfil Escritório, energia:** plano Alto desempenho só em desktop.
+- **Perfil Escritório, disco:** PC só com HD também é desfragmentado.
+- **Perfil Escritório, medição:** salva o ANTES automaticamente, sem substituir uma medição existente.
+
 ### Adicionado
 - **Menu 3, opção 25:** modo escuro nos apps e no sistema. Entra na opção **A** do menu, mas não nos perfis.
 - **Menu 3, opção 26:** BSOD detalhado. É aplicado também pelos perfis **Recomendado** e **Escritório**.
