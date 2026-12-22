@@ -142,6 +142,15 @@ function Restore-ArtState($groups) {
                 Enable-PnpDevice -InstanceId ([string]$x.P) -Confirm:$false
                 $n++
             }
+            'mpcpu' {
+                try {
+                    Set-MpPreference -ScanAvgCPULoadFactor ([int]$x.V) -ErrorAction Stop
+                    $n++
+                } catch {
+                    $keep += $x
+                    Write-Warn2 'Nao foi possivel restaurar o limite de CPU do Defender. O registro foi mantido para tentar de novo.'
+                }
+            }
             'plan' {
                 & powercfg /setactive ([string]$x.V) | Out-Null
                 $n++
