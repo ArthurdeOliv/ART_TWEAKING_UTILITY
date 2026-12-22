@@ -5,6 +5,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Perfil Recomendado
+- Passa a aplicar as opções 1, 3, 4 e 5 do menu 16 (IA do Windows), sem a IA do Bloco de Notas. O resumo do perfil avisa que os dados do Recall são apagados.
+
+### Privacidade e Segurança
+- **Menu 17:** limitar o acesso dos apps (submenu), câmera na tela de bloqueio, DRM e fala na nuvem, feedback, WPBT, biometria, BitLocker automático, atualizadores do Google e da Adobe e telemetria de terceiros, com reversão por item.
+
 ### IA do Windows
 - **Menu 16, IA do Windows:** desativar Click To Do, IA no Bloco de Notas e IA no Paint, remover pacotes de IA e arquivos de IA (modelos locais e dados do Recall). Menu **R** com um item de reversão por função. Fica só no Manual.
 - **Relatório / Checagens** saiu do número 16 e passou para a letra **C**, ao lado de Sair.
