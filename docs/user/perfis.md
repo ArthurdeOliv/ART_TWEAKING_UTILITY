@@ -24,7 +24,7 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e
   - **10 Energia:** opção 3 e, só em desktop, o plano **Alto desempenho** (notebook ou tipo não confirmado mantém o plano atual). Não desativa a hibernação.
   - **11 Debloat:** opções 1, 3, 5, 6, 7 e 10 (não remove apps; a opção 1 mantém o envio de relatórios de erro), serviços próprios (Fax, WMPNetworkSvc, RetailDemo e, em SSD, SysMain; mantém RemoteRegistry e relatórios de erro), e depois **desativa o Modo Jogo** (retoma os serviços pesados, se estiverem pausados).
   - **12 Disco:** opções 3 e 4, nessa ordem, e por último a opção 1 (Trim/desfragmentar), se houver SSD/NVMe com TRIM ativo, ou se o PC só tiver HD (pode demorar). A opção 4 vem antes porque ela ativa o TRIM quando está desativado e há SSD.
-  - Antes de aplicar, o perfil salva a medição **ANTES** (se ainda não houver uma). Depois de reiniciar, use o menu 16, opção 3.
+  - Antes de aplicar, o perfil salva a medição **ANTES** (se ainda não houver uma). Depois de reiniciar, use o menu C, opção 3.
   - Os menus **1, 2, 6, 7, 8, 13 e 14** não são executados. Ficam de fora de propósito: remover apps (Teams, Outlook, OneNote, OneDrive), DNS e Wi-Fi, cache de gravação, mover a pasta Temp, desativar a indexação do SSD e desativar a hibernação.
 - **Manual:** segue direto para o menu principal, para você escolher o que aplicar, categoria por categoria. O relatório do que está pesando no sistema fica na opção 15.
 
