@@ -14,7 +14,7 @@ echo.                                                       %p%[%w%1%p%]%w% Nao 
 echo.
 echo.                                                       %p%[%w%3%p%]%w% Nao Instalar Drivers pelo Windows Update      %p%[%w%4%p%]%w% Adiar Atualizacoes de Recursos por 1 Ano
 echo.
-echo.                                                       %p%[%w%5%p%]%w% Permitir Pausar Atualizacoes por Mais Tempo
+echo.                                                       %p%[%w%5%p%]%w% Permitir Pausar Atualizacoes por Mais Tempo   %p%[%w%6%p%]%w% Desativar o Windows Update (Risco Alto)
 echo.
 echo.
 echo.
@@ -27,7 +27,7 @@ echo.                                             %b%═════════
 echo.                                                         %w%Em Windows Home ou PC de empresa algumas politicas podem ser ignoradas
 echo.
 echo.                                                             %w%Controla como o Windows Update baixa e instala as atualizacoes
-echo.                                                          %w%Nao desativa o Windows Update, e tudo pode ser revertido na opcao R
+echo.                                                          %w%O item 6 desativa o Windows Update. Tudo pode ser revertido na opcao R
 echo.                                             %b%══════════════════════════════════════════════════════════════════════════════════════════════%w%
 echo.
 
@@ -38,6 +38,7 @@ if /i "!input!"=="2" goto wu2
 if /i "!input!"=="3" goto wu3
 if /i "!input!"=="4" goto wu4
 if /i "!input!"=="5" goto wu5
+if /i "!input!"=="6" goto wu6
 if /i "!input!"=="M" cls & goto menu
 if /i "!input!"=="R" cls & goto wupd_rev
 cls
@@ -70,6 +71,19 @@ cls
 set "ART_WU=pausa"
 goto wu_run
 
+::Risco alto: pede confirmacao antes de desativar
+:wu6
+cls
+echo.
+echo %w% - ATENCAO: o PC deixa de receber correcoes de seguranca.%b%
+echo %w%   A Microsoft Store e a instalacao de recursos do Windows tambem podem parar de funcionar.%b%
+echo %w%   Para voltar: Windows Update, opcao R, item 6.%b%
+echo.
+choice /c:SN /n /m "   Desativar o Windows Update? [S] Sim  [N] Nao "
+if errorlevel 2 cls & goto wupd
+set "ART_WU=desativar"
+goto wu_run
+
 ::Aplica a funcao do Windows Update escolhida (ART_WU) e volta para o menu
 :wu_run
 call :artps wu_apply
@@ -96,7 +110,7 @@ echo.                                                       %p%[%w%1%p%]%w% Rest
 echo.
 echo.                                                       %p%[%w%3%p%]%w% Restaurar Drivers pelo Windows Update         %p%[%w%4%p%]%w% Restaurar Atualizacoes de Recursos
 echo.
-echo.                                                       %p%[%w%5%p%]%w% Restaurar o Limite de Pausa das Atualizacoes
+echo.                                                       %p%[%w%5%p%]%w% Restaurar o Limite de Pausa das Atualizacoes  %p%[%w%6%p%]%w% Reativar o Windows Update
 echo.
 echo.
 echo.                                                       %p%[%w%M%p%]%w% Voltar ao Windows Update
@@ -114,6 +128,7 @@ if "!input!"=="2" set "ART_WU=limitada" & goto wur_run
 if "!input!"=="3" set "ART_WU=drivers" & goto wur_run
 if "!input!"=="4" set "ART_WU=seguranca" & goto wur_run
 if "!input!"=="5" set "ART_WU=pausa" & goto wur_run
+if "!input!"=="6" set "ART_WU=desativar" & goto wur_run
 if /i "!input!"=="M" cls & goto wupd
 echo Entrada invalida
 timeout /t 1 /nobreak >nul
