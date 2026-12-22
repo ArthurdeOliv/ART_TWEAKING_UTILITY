@@ -18,7 +18,7 @@ echo.                                                      %p%[%w%5%p%]%w% Bloqu
 echo.
 echo.                                                      %p%[%w%7%p%]%w% Impedir Criptografia Automatica                     %p%[%w%8%p%]%w% Desativar Atualizacao Automatica Google/Adobe
 echo.
-echo.                                                      %p%[%w%9%p%]%w% Desativar Envio de Dados de Outros Programas
+echo.                                                      %p%[%w%9%p%]%w% Desativar Envio de Dados de Outros Programas         %p%[%w%10%p%]%w% Desativar Isolamento de Nucleo
 echo.
 echo.
 echo.                                                      %p%[%w%M%p%]%w% Voltar ao menu                                      %p%[%w%R%p%]%w% Reverter Categoria
@@ -33,9 +33,10 @@ echo.                                                      %p%6%w% - Desliga o W
 echo.                                                      %p%7%w% - Impede o BitLocker de ligar sozinho (Risco Alto)
 echo.                                                      %p%8%w% - Chrome e Acrobat param de se atualizar
 echo.                                                      %p%9%w% - Adobe, VS Code, Media Player, PowerShell e CCleaner
+echo.                                                      %p%10%w% - Desliga a Integridade da Memoria; menos protecao (Risco Alto)
 echo.
 echo.                                                      %w%Cada ajuste guarda o valor original e pode ser desfeito na opcao R
-echo.                                                      %w%Os itens 6, 7 e 8 pedem confirmacao
+echo.                                                      %w%Os itens 6, 7, 8 e 10 pedem confirmacao
 echo.                                            %b%════════════════════════════════════════════════════════════════════════════════════════════════════════%w%
 echo.
 set "input="
@@ -49,6 +50,7 @@ if /i "!input!"=="6" goto priv6
 if /i "!input!"=="7" goto priv7
 if /i "!input!"=="8" goto priv8
 if /i "!input!"=="9" set "ART_PV=telemetry" & set "ART_PVBACK=priv" & goto priv_run
+if /i "!input!"=="10" goto priv10
 if /i "!input!"=="M" cls & goto menu
 if /i "!input!"=="R" cls & goto priv_rev
 cls
@@ -92,6 +94,18 @@ set "ART_PV=updaters"
 set "ART_PVBACK=priv"
 goto priv_run
 
+:priv10
+cls
+echo.
+echo %w% - ATENCAO: o PC fica mais exposto a drivers maliciosos.%b%
+echo %w%   Alguns jogos com anti-cheat podem exigir este recurso ligado.%b%
+echo.
+choice /c:SN /n /m "   Desativar o Isolamento de Nucleo? [S] Sim  [N] Nao "
+if errorlevel 2 cls & goto priv
+set "ART_PV=isolation"
+set "ART_PVBACK=priv"
+goto priv_run
+
 :priv_run
 cls
 call :artps priv_apply
@@ -120,7 +134,7 @@ echo.                                                      %p%[%w%5%p%]%w% Resta
 echo.
 echo.                                                      %p%[%w%7%p%]%w% Restaurar Criptografia Automatica                       %p%[%w%8%p%]%w% Restaurar Atualizacao Automatica Google/Adobe
 echo.
-echo.                                                      %p%[%w%9%p%]%w% Restaurar Envio de Dados de Outros Programas
+echo.                                                      %p%[%w%9%p%]%w% Restaurar Envio de Dados de Outros Programas            %p%[%w%10%p%]%w% Restaurar Isolamento de Nucleo
 echo.
 echo.
 echo.                                                      %p%[%w%A%p%]%w% Reverter tudo                                       %p%[%w%M%p%]%w% Voltar ao menu de Privacidade
@@ -141,6 +155,7 @@ if /i "!input!"=="6" set "ART_PV=bio" & set "ART_PVBACK=priv_rev" & goto priv_un
 if /i "!input!"=="7" set "ART_PV=bitlocker" & set "ART_PVBACK=priv_rev" & goto priv_undo
 if /i "!input!"=="8" set "ART_PV=updaters" & set "ART_PVBACK=priv_rev" & goto priv_undo
 if /i "!input!"=="9" set "ART_PV=telemetry" & set "ART_PVBACK=priv_rev" & goto priv_undo
+if /i "!input!"=="10" set "ART_PV=isolation" & set "ART_PVBACK=priv_rev" & goto priv_undo
 if /i "!input!"=="M" cls & goto priv
 cls
 echo Erro de digitacao detectado
