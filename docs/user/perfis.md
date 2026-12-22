@@ -17,6 +17,7 @@ Ao abrir, o utilitário pergunta se você quer criar um ponto de restauração e
   - **6 Gerenciador de inicialização e 13 Corrigir arquivos** não são executados, e o submenu de mitigações de CPU é ignorado.
   - Nas etapas que pediam confirmação (teste de DNS e mover a pasta Temp), o Recomendado confirma sozinho. O DNS só muda se um servidor for mais rápido e sem falhas, e a pasta Temp só muda se houver outra unidade mais rápida com 20 GB livres.
   - **16 IA do Windows** (só no Recomendado): opções 1, 3, 4 e 5, como último passo. A opção 2 (IA do Bloco de Notas) não é aplicada. A opção 5 **apaga os dados do Recall**, sem volta.
+  - **17 Privacidade e Segurança** (só no Recomendado): opções 2, 4, 6, 7 e 8. A 6 desliga o **Windows Hello** (entre com senha ou PIN), a 7 impede a **criptografia automática** do disco e a 8 faz Google e Adobe **pararem de se atualizar**. O **R** do perfil desfaz.
 - **Escritório:** para PC de trabalho, estudo e uso leve. Também aplica sozinho, em sequência e sem pausas nem perguntas, e no fim pede para reiniciar o PC. Não mexe em GPU, CPU, Mouse e teclado nem Otimizações gerais. O que é aplicado, na ordem:
   - **3 Windows:** opções 2, 5, 8, 9, 10, 12, 13, 15, 16 e 26 (animações, transparência, diagnósticos, apps em segundo plano, experimentos, pop-ups, feed de atividades, reinstalação de apps pré-instalados experiências compartilhadas e BSOD detalhado).
   - **4 Limpeza:** opções 1 e 2. A opção 2 abre a **Limpeza de Disco do Windows** e espera você fechar a janela; o perfil só segue depois disso.
