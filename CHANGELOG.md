@@ -5,7 +5,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
-### Perfil Recomendado: novos ajustes
+## [0.2.6] - 2026-12-22
+
+### Perfil Recomendado
+- Passa a aplicar as opções 1, 3, 4 e 5 do menu 16 (IA do Windows), sem a IA do Bloco de Notas. O resumo do perfil avisa que os dados do Recall são apagados.
+- Passa a aplicar as opções 2, 4, 6, 7 e 8 do menu 17 (Privacidade e Segurança), com aviso no resumo sobre Windows Hello, BitLocker e atualizadores.
 - Passa a desativar o Sensor de Armazenamento, preferir IPv4 e limitar o Defender a 25% de CPU. O Isolamento de Núcleo fica de fora.
 - Passa a remover Fax e Digitalização e o Windows Media Player e a desativar o Hyper-V (menu 11, opções 11 a 13).
 - **Corrigido:** o **R** do perfil não apaga mais o registro de Fax, Media Player e Hyper-V sem restaurar.
@@ -28,10 +32,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### Corrigido
 - **Menu 1, opção 1:** depois de aplicar, a execução caía na tela de reversão, o que parava o perfil Recomendado no primeiro passo. Volta a passar pelo submenu de mitigações de CPU, que os perfis pulam.
 - **Mitigações de CPU:** Enter sem escolher nada não repete mais a opção anterior.
-
-### Perfil Recomendado
-- Passa a aplicar as opções 1, 3, 4 e 5 do menu 16 (IA do Windows), sem a IA do Bloco de Notas. O resumo do perfil avisa que os dados do Recall são apagados.
-- Passa a aplicar as opções 2, 4, 6, 7 e 8 do menu 17 (Privacidade e Segurança), com aviso no resumo sobre Windows Hello, BitLocker e atualizadores.
 
 ### Privacidade e Segurança
 - **Menu 17:** limitar o acesso dos apps (submenu), câmera na tela de bloqueio, DRM e fala na nuvem, feedback, WPBT, biometria, BitLocker automático, atualizadores do Google e da Adobe e telemetria de terceiros, com reversão por item.
