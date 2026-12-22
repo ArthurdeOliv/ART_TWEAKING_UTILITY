@@ -265,6 +265,8 @@ echo.                                                   %b%║   %w%    APAGA os
 echo.                                                   %b%║   %w%    Privacidade: sem camera no bloqueio e sem pedidos de avaliacao.%b%                                        ║
 echo.                                                   %b%║   %w%    ATENCAO: desliga digital e rosto (use senha ou PIN) e o BitLocker automatico.%b%                          ║
 echo.                                                   %b%║   %w%    ATENCAO: Google e Adobe param de se atualizar sozinhos.%b%                                                ║
+echo.                                                   %b%║   %w%    Desliga o Sensor de Armazenamento, prefere IPv4 e limita o Defender a 25%% de CPU.%b%                      ║
+echo.                                                   %b%║   %w%    ATENCAO: remove Fax e Media Player e desativa o Hyper-V (VMs e Sandbox param).%b%                         ║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
 echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
@@ -599,6 +601,19 @@ set "ART_PV="
 goto reco_next
 
 :reco_s39
+::Sensor de Armazenamento (menu 12, opcao 7), preferir IPv4 (menu 14, opcao 4) e Defender a 25%% (menu 8, opcao 2)
+echo %w% - Ajustando armazenamento, rede e Defender%b%
+call :artps disk_storsense
+call :artps net_ipv4
+call :artps cpu_defender
+::Menu 11, opcoes 11 a 13, sem perguntas. O resumo do perfil avisa
+echo %w% - Removendo Fax e Media Player e desativando o Hyper-V%b%
+call :artps fax_off
+call :artps wmp_off
+call :artps hyperv_off
+goto reco_next
+
+:reco_s40
 set "ART_RECO="
 cls
 echo.
