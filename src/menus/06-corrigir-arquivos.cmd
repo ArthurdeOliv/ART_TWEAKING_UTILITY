@@ -42,6 +42,7 @@ cls
 goto :13
 
 :f1
+call :art_log f1
 echo %w% - Etapa 1 de 3: DISM RestoreHealth, verifica e repara a imagem do Windows, pode parecer travado em 20 a 40 porcento, e normal%b%
 DISM /Online /Cleanup-Image /RestoreHealth
 set "DISM_ERR=!errorlevel!"
