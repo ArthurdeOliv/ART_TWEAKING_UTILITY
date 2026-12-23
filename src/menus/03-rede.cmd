@@ -21,6 +21,8 @@ echo.                                                         %p%[%w%3%p%]%w% Ap
 echo.
 echo.                                                         %p%[%w%4%p%]%w% Preferir IPv4 em vez de IPv6
 echo.
+echo.                                                         %p%[%w%5%p%]%w% Redefinir rede (limpar cache DNS e renovar o IP)
+echo.
 echo.                                                         %p%[%w%R%p%]%w% Reverter Categoria
 echo.
 echo.
@@ -38,31 +40,51 @@ if /i "%input%"=="1" goto net_do1
 if /i "%input%"=="2" goto net_do2
 if /i "%input%"=="3" goto net_do3
 if /i "%input%"=="4" goto net_do4
+if /i "%input%"=="5" goto net_do5
 if /i "%input%"=="R" cls & goto net_rev
 if /i "%input%"=="M" cls & goto menu
 goto network
 
 :net_do1
+call :art_log net_do1
 cls
 call :artps net_apply
 call :art_done
 goto network
 
 :net_do2
+call :art_log net_do2
 cls
 call :artps net_dns
 call :art_done
 goto network
 
 :net_do3
+call :art_log net_do3
 cls
 call :artps wifi_apply
 call :art_done
 goto network
 
 :net_do4
+call :art_log net_do4
 cls
 call :artps net_ipv4
+call :art_done
+goto network
+
+:net_do5
+cls
+echo.
+echo %w% A conexao vai cair por alguns segundos. Em acesso remoto, voce pode ser desconectado.%b%
+echo.
+choice /c SN /n /m "Continuar? [S] Sim  [N] Nao "
+if errorlevel 2 goto network
+call :art_log net_do5
+echo %w% - Limpando o cache DNS...%b%
+ipconfig /flushdns >nul 2>&1
+echo %w% - Liberando e renovando o IP...%b%
+ipconfig /release >nul 2>&1 & ipconfig /renew >nul 2>&1
 call :art_done
 goto network
 
@@ -111,6 +133,10 @@ timeout 1 >nul
 goto net_rev
 
 :net_rev_a
+call :art_log -net_do1
+call :art_log -net_do2
+call :art_log -net_do3
+call :art_log -net_do4
 cls
 call :artps net_revert
 call :art_done
@@ -118,6 +144,7 @@ cls
 goto net_rev
 
 :net_rev1
+call :art_log -net_do1
 cls
 call :artps net_rev_placa
 call :art_done
@@ -125,6 +152,7 @@ cls
 goto net_rev
 
 :net_rev2
+call :art_log -net_do2
 cls
 call :artps net_rev_dns
 call :art_done
@@ -132,6 +160,7 @@ cls
 goto net_rev
 
 :net_rev3
+call :art_log -net_do3
 cls
 call :artps net_rev_wifi
 call :art_done
@@ -139,6 +168,7 @@ cls
 goto net_rev
 
 :net_rev4
+call :art_log -net_do4
 cls
 call :artps net_rev_ipv4
 call :art_done
