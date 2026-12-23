@@ -1,4 +1,5 @@
 :g1
+call :art_log g1
 cls
 echo.
 echo.
@@ -88,6 +89,7 @@ exit /b
 
 
 :g2
+call :art_log g2
 cls
 echo.
 echo.
