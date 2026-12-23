@@ -64,6 +64,7 @@ goto :power
 
 
 :p1
+call :art_log p1
 cls
 call :artps snap_pwr_plan
 echo %w% - Aplicando Ultimate Performance power plan%b%
@@ -85,6 +86,7 @@ cls
 goto :power
 
 :p5
+call :art_log p5
 cls
 call :artps snap_pwr_hib
 echo %w% - Desativando Inicializacao Rapida (prejudica o PC, mesmo acelerando o boot em poucos segundos) %b%
@@ -110,6 +112,7 @@ cls
 goto :power
 
 :p3
+call :art_log p3
 call :artps snap_pwr_tel
 echo %w% - Desativando Log de Energia + Telemetria de Energia%b%
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\TaggedEnergy" /v "DisableTaggedEnergyLogging" /t REG_DWORD /d "1" /f 
@@ -128,6 +131,7 @@ cls
 goto :power
 
 :P2
+call :art_log p2
 cls
 call :artps snap_pwr_link
 echo %w%- Desativando Link State Power Management %b%
@@ -208,6 +212,10 @@ timeout 1 >nul
 goto power_rev
 
 :power_rev_a
+call :art_log -p1
+call :art_log -p2
+call :art_log -p3
+call :art_log -p5
 cls
 call :artps pwr_rev_all
 call :art_done
@@ -215,6 +223,7 @@ cls
 goto power_rev
 
 :power_rev1
+call :art_log -p1
 cls
 call :artps pwr_rev_plan
 call :art_done
@@ -222,6 +231,7 @@ cls
 goto power_rev
 
 :power_rev2
+call :art_log -p2
 cls
 call :artps pwr_rev_link
 call :art_done
@@ -229,6 +239,7 @@ cls
 goto power_rev
 
 :power_rev3
+call :art_log -p3
 cls
 call :artps pwr_rev_tel
 call :art_done
@@ -236,6 +247,7 @@ cls
 goto power_rev
 
 :power_rev4
+call :art_log -p5
 cls
 call :artps pwr_rev_hib
 call :art_done
