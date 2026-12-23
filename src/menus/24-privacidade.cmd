@@ -107,6 +107,7 @@ set "ART_PVBACK=priv"
 goto priv_run
 
 :priv_run
+call :art_log pv:!ART_PV!
 cls
 call :artps priv_apply
 set "ART_PV="
@@ -163,6 +164,7 @@ timeout 1 >nul
 goto priv_rev
 
 :priv_undo
+call :art_log -pv:!ART_PV!
 cls
 call :artps priv_revert
 set "ART_PV="
