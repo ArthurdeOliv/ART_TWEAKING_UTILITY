@@ -42,6 +42,7 @@ cls
 goto :1
 
 :general
+call :art_log general
 CLS
 echo.
 echo.
@@ -188,6 +189,9 @@ timeout 1 >nul
 goto geral_rev
 
 :geral_rev1
+call :art_log -general
+call :art_log -mitioff
+call :art_log -mition
 cls
 call :artps geral_revert
 call :art_done
