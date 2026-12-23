@@ -99,6 +99,7 @@ cls
 goto :kbm
 
 :14v
+call :art_log 14v
 call :artps snap_kbmq
 echo %w% - 14 %b%
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\mouclass\Parameters" /v "MouseDataQueueSize" /t REG_DWORD /d "20" /f
@@ -116,6 +117,7 @@ cls
 goto menu
 
 :17v
+call :art_log 17v
 call :artps snap_kbmq
 echo %w% - 17 %b%
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\mouclass\Parameters" /v "MouseDataQueueSize" /t REG_DWORD /d "23" /f
@@ -135,6 +137,7 @@ goto menu
 
 
 :20v
+call :art_log 20v
 call :artps snap_kbmq
 echo %w% - 20 %b%
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\mouclass\Parameters" /v "MouseDataQueueSize" /t REG_DWORD /d "32" /f
@@ -191,6 +194,10 @@ timeout 1 >nul
 goto kbm_rev
 
 :kbm_rev_a
+call :art_log -k1
+call :art_log -14v
+call :art_log -17v
+call :art_log -20v
 cls
 call :artps kbm_rev_all
 call :art_done
@@ -198,6 +205,7 @@ cls
 goto kbm_rev
 
 :kbm_rev1
+call :art_log -k1
 cls
 call :artps kbm_rev_reg
 call :art_done
@@ -205,6 +213,9 @@ cls
 goto kbm_rev
 
 :kbm_rev2
+call :art_log -14v
+call :art_log -17v
+call :art_log -20v
 cls
 call :artps kbm_rev_fila
 call :art_done
