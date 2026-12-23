@@ -34,6 +34,7 @@ if not defined IMP_ID goto imp_end
 if "!IMP_ID:~0,3!"=="ia:" set "ART_IA=!IMP_ID:~3!" & call :art_log !IMP_ID! & call :artps ia_apply & set "ART_IA=" & goto reco_next
 if "!IMP_ID:~0,3!"=="pv:" set "ART_PV=!IMP_ID:~3!" & call :art_log !IMP_ID! & call :artps priv_apply & set "ART_PV=" & goto reco_next
 if "!IMP_ID:~0,3!"=="wu:" set "ART_WU=!IMP_ID:~3!" & call :art_log !IMP_ID! & call :artps wu_apply & set "ART_WU=" & goto reco_next
+if "!IMP_ID:~0,3!"=="dx:" set "ART_DX=!IMP_ID:~3!" & call :artps debloat_extra & set "ART_DX=" & goto reco_next
 if "!IMP_ID!"=="pf:office_plan" call :art_log !IMP_ID! & call :artps office_plan & goto reco_next
 goto !IMP_ID!
 

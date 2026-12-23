@@ -126,6 +126,7 @@ function Get-ArtChoiceNames {
     'wu:seguranca' = 'Windows Update: so atualizacoes de seguranca'
   }
   foreach ($k in $src.Keys) { $t[$k] = $src[$k] }
+  foreach ($d in Get-ArtDbxTable) { $t[$d.Id] = 'Debloat: ' + $d.Name }
   return $t
 }
 
@@ -222,7 +223,7 @@ function Import-ArtChoices {
     catch { Write-Warn2 'Arquivo nao encontrado ou invalido.'; return }
     if ($data.app -ne 'ART') { Write-Warn2 'Este arquivo nao foi gerado pelo ART.'; return }
     $names = Get-ArtChoiceNames
-    $risk = @('mitioff', 'pv:isolation', 'pv:bio', 'pv:bitlocker', 'pv:updaters', 'pv:acc-all', 'wu:desativar', 'ia:pacotes', 'ia:arquivos')
+    $risk = @('mitioff', 'pv:isolation', 'pv:bio', 'pv:bitlocker', 'pv:updaters', 'pv:acc-all', 'wu:desativar', 'ia:pacotes', 'ia:arquivos') + @(Get-ArtDbxTable | Where-Object { $_.Group -eq 'media' -or $_.Key -in 'default0', 'store', 'edge', 'webexp' } | ForEach-Object { $_.Id })
     $ok = New-Object System.Collections.Generic.List[string]
     foreach ($i in @($data.ids)) {
         $key = @($names.Keys | Where-Object { $_ -eq [string]$i })

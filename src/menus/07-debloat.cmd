@@ -29,6 +29,11 @@ echo.
 echo.                                                       %p%[%w%11%p%]%w% Remover Fax e Digitalizacao            %p%[%w%12%p%]%w% Remover Windows Media Player
 echo.
 echo.                                                       %p%[%w%13%p%]%w% Desativar Hyper-V
+echo.                                                       %p%[%w%14%p%]%w% Apps do Windows                 %p%[%w%15%p%]%w% Parar update da Store
+echo.                                                       %p%[%w%16%p%]%w% Apagar usuario default0         %p%[%w%17%p%]%w% Debloat do Brave
+echo.                                                       %p%[%w%18%p%]%w% Debloat do Edge                 %p%[%w%19%p%]%w% Web Experience (Win11)
+echo.                                                       %p%[%w%20%p%]%w% Apps de terceiros               %p%[%w%21%p%]%w% Extensoes de midia
+echo.                                                       %p%[%w%22%p%]%w% [!] Remover Store               %p%[%w%23%p%]%w% [!] Remover Edge
 echo.
 echo.
 echo.
@@ -60,6 +65,16 @@ if /i %input% == 10 goto d13
 if /i %input% == 11 goto d_fax
 if /i %input% == 12 goto d_wmp
 if /i %input% == 13 goto d_hyperv
+if /i %input% == 14 set "ART_DX=g:win" & goto dx_run
+if /i %input% == 15 set "ART_DX=store-au" & goto dx_run
+if /i %input% == 16 set "ART_DX=default0" & goto dx_run
+if /i %input% == 17 set "ART_DX=brave" & goto dx_run
+if /i %input% == 18 set "ART_DX=edge-pol" & goto dx_run
+if /i %input% == 19 set "ART_DX=g:webexp" & goto dx_run
+if /i %input% == 20 set "ART_DX=g:third" & goto dx_run
+if /i %input% == 21 set "ART_DX=g:media" & goto dx_run
+if /i %input% == 22 set "ART_DX=store" & goto dx_run
+if /i %input% == 23 set "ART_DX=edge" & goto dx_run
 if /i %input% == M cls & goto menu
 if /i %input% == R cls & goto debloat_revert
 ) ELSE (
@@ -147,6 +162,13 @@ if errorlevel 2 cls & goto :11
 call :art_log d_wmp
 call :artps wmp_off
 call :art_done
+goto :11
+
+:dx_run
+cls
+call :artps debloat_extra
+set "ART_DX="
+pause
 goto :11
 
 :d_hyperv
@@ -853,6 +875,9 @@ echo.
 echo.                                                        %p%[%w%11%p%]%w% Reinstalar Fax e Digitalizacao        %p%[%w%12%p%]%w% Reinstalar Windows Media Player
 echo.
 echo.                                                        %p%[%w%13%p%]%w% Reativar Hyper-V
+echo.                                                        %p%[%w%15%p%]%w% Restaurar update da Store
+echo.                                                        %p%[%w%17%p%]%w% Reverter debloat do Brave
+echo.                                                        %p%[%w%18%p%]%w% Reverter debloat do Edge
 echo.
 echo.
 echo.                                                        %p%[%w%M%p%]%w% Voltar ao Debloat
@@ -878,6 +903,9 @@ if "!input!"=="10" call :art_log -d13 & call :rvd_dvr & goto rvd_done
 if "!input!"=="11" call :art_log -d_fax & call :rvd_fax & goto rvd_done
 if "!input!"=="12" call :art_log -d_wmp & call :rvd_wmp & goto rvd_done
 if "!input!"=="13" call :art_log -d_hyperv & call :rvd_hyperv & goto rvd_done
+if "!input!"=="15" set "ART_DX=rev:store-au" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
+if "!input!"=="17" set "ART_DX=rev:brave" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
+if "!input!"=="18" set "ART_DX=rev:edge-pol" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
 if /i "!input!"=="M" cls & goto debloat
 echo Entrada invalida
 timeout /t 1 /nobreak >nul
@@ -912,6 +940,9 @@ call :rvd_dvr
 call :rvd_fax
 call :rvd_wmp
 call :rvd_hyperv
+set "ART_DX=rev:all"
+call :artps debloat_extra
+set "ART_DX="
 
 :rvd_done
 echo.

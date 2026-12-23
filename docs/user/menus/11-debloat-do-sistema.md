@@ -14,6 +14,12 @@
   - **12, Remover Windows Media Player:** remove o player clássico.
   - **13, Desativar Hyper-V:** máquinas virtuais do Hyper-V e o Windows Sandbox podem parar de funcionar. Não altera a Plataforma de Máquina Virtual (usada pelo WSL2) nem o `bcdedit`.
   - A reversão (itens **11** a **13**) só restaura o que o ART removeu ou desativou. Reinstalar o Fax ou o Media Player pode exigir internet e o Windows Update ativo.
+- **14 a 23**, cada uma com confirmação e tentativa de ponto de restauração antes:
+  - **14** apps do Windows (inclui Clipchamp, Groove, Mail e Calendário e Whiteboard), **19** Web Experience (Windows 11), **20** apps de terceiros e **21** extensões de mídia. Os apps voltam pela Microsoft Store.
+  - **15** parar a atualização automática da Store (pode não ter efeito no Windows Home), **17** Brave e **18** Edge. Revertidas pelo **R**, nos mesmos números.
+  - **16** apagar o usuário `default0` (sem volta).
+  - **22** remover a Store e **23** remover o Edge (risco alto; o Windows pode bloquear).
+  - Todas entram no Exportar/Importar escolhas, e nenhuma entra no **A – Aplicar tudo** nem nos perfis.
 - Reversão própria (opção **R**), com **A – Reverter tudo** ou item por item. Ela registra de novo apps que ainda existem no disco, mas não reinstala o que já foi removido de vez: para isso, use o ponto de restauração.
 
 ---
