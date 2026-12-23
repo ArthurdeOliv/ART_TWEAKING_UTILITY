@@ -39,6 +39,7 @@ goto RedirectMenu14
 goto miti
 
 :mitioff
+call :art_log mitioff
 ::disable basic mitigations
 echo %w% - Desativando VirtualizationBasedSecurity%b%
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard" /v "EnableVirtualizationBasedSecurity" /t REG_DWORD /d "0" /f 
@@ -62,6 +63,7 @@ goto :menu
 
 
 :mition
+call :art_log mition
 echo %w% - Ativando Isolation Memory Integrity%b%
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" /v "Enabled" /t REG_DWORD /d "1" /f
 echo %w% - Ativando VirtualizationBasedSecurity%b%
