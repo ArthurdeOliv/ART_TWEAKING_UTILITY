@@ -58,6 +58,7 @@ cls
 goto :5
 
 :4GB
+call :art_log ram
 call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Ativando Compressao de Memoria%b%
@@ -71,6 +72,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :8GB
+call :art_log ram
 call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Ativando Compressao de Memoria%b%
@@ -84,6 +86,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :12GB
+call :art_log ram
 call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Ativando Compressao de Memoria%b%
@@ -97,6 +100,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :16GB
+call :art_log ram
 call :artps snap_ram
 
 chcp 437 >nul 2>&1
@@ -111,6 +115,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :24GB
+call :art_log ram
 call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
@@ -124,6 +129,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :32GB
+call :art_log ram
 call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
@@ -137,6 +143,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :48GB
+call :art_log ram
 call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
@@ -150,6 +157,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :64GB
+call :art_log ram
 call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
@@ -163,6 +171,7 @@ Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInK
 goto rest
 
 :128GB
+call :art_log ram
 call :artps snap_ram
 chcp 437 >nul 2>&1
 echo %w% - Desativando Compressao de Memoria%b%
@@ -232,6 +241,7 @@ timeout 1 >nul
 goto ram_rev
 
 :ram_rev1
+call :art_log -ram
 cls
 call :artps ram_revert
 call :art_done
