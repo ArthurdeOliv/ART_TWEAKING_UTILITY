@@ -205,7 +205,7 @@ echo.                                                   %p%╚═╝░░░░
 echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 echo.                                                   %b%║                   %w% Qual perfil descreve o seu PC?                                         %b%                   %b%║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║               %p%[%w%1%p%]%w% Recomendado          %p%[%w%2%p%]%w% Escritorio          %p%[%w%3%p%]%w% Manual                                    %b%║
+echo.                                                   %b%║               %p%[%w%1%p%]%w% Recomendado          %p%[%w%2%p%]%w% Escritorio          %p%[%w%3%p%]%w% Importar          %p%[%w%4%p%]%w% Manual              %b%║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                                   %b%║   %w%[1] Aplica sozinho os ajustes recomendados de todos os menus, com foco em desempenho para jogos            %b%%b%║
@@ -216,15 +216,18 @@ echo.                                                   %b%║   %w%[2] Aplica s
 echo.                                                   %b%║   %w%    Windows, Limpeza, RAM (detecta a sua), USB, Energia, Debloat e Disco.       Nao mexe em GPU,           %b%%b%║
 echo.                                                   %b%║   %w%    CPU, Mouse/Teclado nem Gerais. A Limpeza de Disco do Windows abre uma janela: feche-a para seguir.     %b%%b%║
 echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║   %w%[3] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%%b%║
-echo.                                                   %b%║   %w%    Nada e aplicado sem voce pedir.                                                                        %b%%b%║
+echo.                                                   %b%║   %w%[3] Repete neste PC as opcoes salvas com Exportar (menu principal, letra E). Mostra a lista antes.         %b%║
+echo.                                                   %b%║                                                                                                              ║
+echo.                                                   %b%║   %w%[4] Abre o menu principal para voce escolher, categoria por categoria, o que aplicar.                      %b%║
+echo.                                                   %b%║   %w%    Nada e aplicado sem voce pedir.                                                                        %b%║
 echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 echo. 
 set "input="
 set /p input=:
 if "!input!"=="1" goto pf_sum_reco
 if "!input!"=="2" goto pf_sum_office
-if "!input!"=="3" goto pf_used
+if "!input!"=="3" goto pf_import
+if "!input!"=="4" goto pf_used
 cls
 echo Erro de digitacao detectado
 timeout 1 >nul
@@ -379,6 +382,7 @@ cls
 goto profile
 
 :pf_rev_run
+call :art_log -*
 echo %w% - Desfazendo os ajustes do Debloat e da Energia%b%
 if "!ART_PERFIL!"=="office" goto pf_rev_office
 call :rvd_tasks
@@ -434,6 +438,7 @@ goto reco_next
 
 :reco_next
 set /a RECO_STEP+=1
+if /i "!PROFILE!"=="import" goto imp_next
 if /i "!PROFILE!"=="office" goto off_s!RECO_STEP!
 goto reco_s!RECO_STEP!
 
@@ -571,6 +576,10 @@ goto net_do2
 goto net_do3
 
 :reco_s37
+call :art_log ia:clicktodo
+call :art_log ia:paint
+call :art_log ia:pacotes
+call :art_log ia:arquivos
 ::IA do Windows (menu 16): opcoes 1, 3, 4 e 5, sem perguntas. A IA do Bloco de Notas fica de fora
 echo %w% - Desativando e removendo recursos de IA do Windows%b%
 set "ART_IA=clicktodo"
@@ -585,6 +594,10 @@ set "ART_IA="
 goto reco_next
 
 :reco_s38
+call :art_log pv:camlock
+call :art_log pv:feedback
+call :art_log pv:bitlocker
+call :art_log pv:updaters
 ::Privacidade (menu 17): opcoes 2, 4, 7 e 8, sem perguntas. O resumo do perfil avisa os riscos
 echo %w% - Ajustando privacidade e seguranca%b%
 set "ART_PV=camlock"
@@ -599,6 +612,11 @@ set "ART_PV="
 goto reco_next
 
 :reco_s39
+call :art_log s7
+call :art_log net_do4
+call :art_log cpu2
+call :art_log d_fax
+call :art_log d_wmp
 ::Sensor de Armazenamento (menu 12, opcao 7), preferir IPv4 (menu 14, opcao 4) e Defender a 25%% (menu 8, opcao 2)
 echo %w% - Ajustando armazenamento, rede e Defender%b%
 call :artps disk_storsense
@@ -627,6 +645,7 @@ goto menu
 
 ::Opcao 9 do Debloat (Modo Jogo) no perfil Recomendado: pausa os servicos pesados sem perguntar
 :reco_gm
+call :art_log reco_gm
 cls
 call :artps gm_on
 call :art_done
@@ -719,6 +738,7 @@ goto p3
 
 ::Energia: Alto desempenho so em desktop
 :off_s16
+call :art_log pf:office_plan
 call :artps office_plan
 goto reco_next
 
@@ -792,6 +812,7 @@ goto menu
 
 ::Servicos do perfil Escritorio
 :off_svc
+call :art_log off_svc
 cls
 call :artps svc_office
 call :art_done
@@ -799,6 +820,8 @@ goto :11
 
 ::Debloat, Modo Jogo: desativa (retoma os servicos pausados), sem perguntar
 :off_gm
+call :art_log -reco_gm
+call :art_log -d12
 cls
 call :artps gm_off
 call :art_done
@@ -895,6 +918,7 @@ cls
 goto menu
 
 :restore
+call :art_log -*
 cls
 rstrui.exe
 echo.
@@ -941,10 +965,10 @@ echo.                                             %b%╠════════
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║         %p%[%w%P%p%]%w% Backup / Restauracao          %p%[%w%X%p%]%w% Sair do Utilitario                 %p%[%w%C%p%]%w% Relatorio / Checagens                %b%         %b%║
 echo.                                             %b%║                                                                                                                                    ║
+echo.                                             %b%║         %p%[%w%E%p%]%w% Exportar Escolhas                                                    %p%[%w%F%p%]%w% Atalhos do Sistema                            %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║                   %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.2.6 * Atualizado em 22 de Dezembro de 2026 %b%                   %b%║
+echo.                                             %b%║                   %w%Feito e distribuido por ART TWEAKS, 2026 * Versao 0.2.6 * Atualizado em 22 de Dezembro de 2026 %b%                  %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%╚════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
@@ -969,6 +993,8 @@ if /i %input% == 15 goto wupd
 if /i %input% == 16 goto iawin
 if /i %input% == 17 goto priv
 if /i %input% == C goto 14
+if /i %input% == E goto exportar
+if /i %input% == F goto atalhos
 
 if /i %input% == P goto backupmenu
 if /i %input% == X goto Exit
