@@ -94,6 +94,7 @@ if /i %input% == N cls & goto debloat
 cls & goto debloat
 
 :d11
+call :art_log d11
 cls
 call :artps svc_apply
 call :art_done
@@ -107,6 +108,7 @@ echo.
 choice /c:PRM /n /m "   [P] Pausar   [R] Retomar   [M] Voltar  "
 if errorlevel 3 cls & goto :11
 if errorlevel 2 goto d12r
+call :art_log d12
 call :artps gm_on
 call :art_done
 goto :11
@@ -117,6 +119,7 @@ call :art_done
 goto :11
 
 :d13
+call :art_log d13
 cls
 call :artps dvr_apply
 call :art_done
@@ -129,6 +132,7 @@ echo %w% Remover Fax e Digitalizacao: o app Fax e Scanner do Windows deixa de fu
 echo.
 choice /c:SN /n /m "   [S] Remover   [N] Voltar  "
 if errorlevel 2 cls & goto :11
+call :art_log d_fax
 call :artps fax_off
 call :art_done
 goto :11
@@ -140,6 +144,7 @@ echo %w% Remover Windows Media Player: o player classico deixa de estar disponiv
 echo.
 choice /c:SN /n /m "   [S] Remover   [N] Voltar  "
 if errorlevel 2 cls & goto :11
+call :art_log d_wmp
 call :artps wmp_off
 call :art_done
 goto :11
@@ -151,11 +156,13 @@ echo %w% Desativar Hyper-V: maquinas virtuais do Hyper-V e o Windows Sandbox pod
 echo.
 choice /c:SN /n /m "   [S] Desativar   [N] Voltar  "
 if errorlevel 2 cls & goto :11
+call :art_log d_hyperv
 call :artps hyperv_off
 call :art_done
 goto :11
 
 :d2
+call :art_log d2
 echo %w% - Desativando Telemetria pelo Agendador de Tarefas %b%
 schtasks /end /tn "\Microsoft\Windows\Customer Experience Improvement Program\Consolidator" >nul 2>&1
 schtasks /change /tn "\Microsoft\Windows\Customer Experience Improvement Program\Consolidator" /Disable >nul 2>&1
@@ -229,6 +236,7 @@ cls
 
 goto :debloat
 :d9
+call :art_log d9
 echo %w% - Desativando Autologgers%b%
 Reg.exe query "HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\AppModel" >nul 2>&1 && Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\AppModel" /v "Start" /t REG_DWORD /d "0" /f
 Reg.exe query "HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Cellcore" >nul 2>&1 && Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Cellcore" /v "Start" /t REG_DWORD /d "0" /f
@@ -282,6 +290,7 @@ cls
 goto :debloat
 
 :DA
+call :art_log DA
 call :artps svc_apply
 call :artps dvr_apply
 ::1
@@ -476,6 +485,7 @@ goto :menu
 
 
 :d6 
+call :art_log d6
 cls
 echo %w% - Desativando Servicos de Impressao e Mapas  %b%
 Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\Spooler" /v "Start" /t REG_DWORD /d "4" /f
@@ -494,6 +504,7 @@ cls
 goto :debloat
 
 :d5
+call :art_log d5
 cls
 echo %w% - Desativando Telemetria do Office  %b%
 Reg.exe add "HKCU\Software\Microsoft\Office\Common\ClientTelemetry" /v "DisableTelemetry" /t REG_DWORD /d "1" /f
@@ -539,6 +550,7 @@ cls
 goto :debloat
 
 :w8
+call :art_log w8
 cls
 call :win_snap sync
 echo %w% - Desativando Sincronizacao de Configuracoes%b%
@@ -565,6 +577,7 @@ cls
 goto :windows
 
 :w7
+call :art_log w7
 call :win_snap erros
 echo %w% - Desativando Relatorio de Erros do Windows%b%
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /t REG_DWORD /d "1" /f 
@@ -585,6 +598,7 @@ cls
 goto :windows
 
 :w9
+call :art_log w9
 call :win_snap diag
 echo %w% - Desativando Servicos de Diagnostico%b%
 sc stop DiagTrack > nul 2>&1
@@ -606,6 +620,7 @@ cls
 goto :windows
 
 :w2
+call :art_log w2
 cls
 call :win_snap notif
 echo %w% - Desativando Notificacoes%b%
@@ -632,6 +647,7 @@ cls
 goto :windows
 
 :d7
+call :art_log d7
 cls
 echo %w% - Desativando Cortana%b%
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /t REG_DWORD /d "0" /f 
@@ -661,6 +677,7 @@ cls
 goto :debloat
 
 :w3
+call :art_log w3
 cls 
 
 call :vfx_apply
@@ -687,6 +704,7 @@ echo %w% - Alguns efeitos so aparecem apos sair e entrar na conta ou reiniciar o
 exit /b
 
 :d10
+call :art_log d10
 cls
 echo %w% - Desativando Programa de Melhoria da Experiencia do Cliente%b%
 schtasks /end /tn "\Microsoft\Windows\Customer Experience Improvement Program\Consolidator" > nul 2>&1
@@ -725,6 +743,7 @@ cls
 goto :debloat
 
 :w16
+call :art_log w16
 call :win_snap feed
 echo %w% - Desativando Feed de Atividades%b%
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds" /v "EnableFeeds" /t REG_DWORD /d "0" /f
@@ -744,6 +763,7 @@ cls
 goto :windows
 
 :w15
+call :art_log w15
 call :win_snap popup
 echo %w% - Desativando Pop-ups, baloes de dica e mais%b%
 Reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "DisallowShaking" /t REG_DWORD /d "1" /f
@@ -765,6 +785,7 @@ goto :windows
 
 
 :w11
+call :art_log w11
 call :win_snap exp
 echo %w% - Desativando Experimentos do Windows Insider%b%
 Reg.exe add "HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\System" /v "AllowExperimentation" /t REG_DWORD /d "0" /f 
@@ -785,6 +806,7 @@ goto :windows
 
 
 :d4
+call :art_log d4
 cls
 call :artps apps_remove
 
@@ -843,25 +865,40 @@ echo.
 set "input="
 set /p input=:
 if /i "!input!"=="A" goto rvd_all
-if "!input!"=="1" call :rvd_tasks & goto rvd_done
-if "!input!"=="2" call :rvd_apps & goto rvd_done
-if "!input!"=="3" call :rvd_office & goto rvd_done
-if "!input!"=="4" call :rvd_print & goto rvd_done
-if "!input!"=="5" call :rvd_cortana & goto rvd_done
-if "!input!"=="6" call :rvd_autolog & goto rvd_done
-if "!input!"=="7" call :rvd_exp & goto rvd_done
-if "!input!"=="8" call :rvd_svc & goto rvd_done
-if "!input!"=="9" call :rvd_gm & goto rvd_done
-if "!input!"=="10" call :rvd_dvr & goto rvd_done
-if "!input!"=="11" call :rvd_fax & goto rvd_done
-if "!input!"=="12" call :rvd_wmp & goto rvd_done
-if "!input!"=="13" call :rvd_hyperv & goto rvd_done
+if "!input!"=="1" call :art_log -d2 & call :rvd_tasks & goto rvd_done
+if "!input!"=="2" call :art_log -d4 & call :rvd_apps & goto rvd_done
+if "!input!"=="3" call :art_log -d5 & call :rvd_office & goto rvd_done
+if "!input!"=="4" call :art_log -d6 & call :rvd_print & goto rvd_done
+if "!input!"=="5" call :art_log -d7 & call :rvd_cortana & goto rvd_done
+if "!input!"=="6" call :art_log -d9 & call :rvd_autolog & goto rvd_done
+if "!input!"=="7" call :art_log -d10 & call :rvd_exp & goto rvd_done
+if "!input!"=="8" call :art_log -d11 & call :rvd_svc & goto rvd_done
+if "!input!"=="9" call :art_log -d12 & call :art_log -reco_gm & call :rvd_gm & goto rvd_done
+if "!input!"=="10" call :art_log -d13 & call :rvd_dvr & goto rvd_done
+if "!input!"=="11" call :art_log -d_fax & call :rvd_fax & goto rvd_done
+if "!input!"=="12" call :art_log -d_wmp & call :rvd_wmp & goto rvd_done
+if "!input!"=="13" call :art_log -d_hyperv & call :rvd_hyperv & goto rvd_done
 if /i "!input!"=="M" cls & goto debloat
 echo Entrada invalida
 timeout /t 1 /nobreak >nul
 goto debloat_revert
 
 :rvd_all
+call :art_log -d2
+call :art_log -d4
+call :art_log -d5
+call :art_log -d6
+call :art_log -d7
+call :art_log -d9
+call :art_log -d10
+call :art_log -d11
+call :art_log -d12
+call :art_log -reco_gm
+call :art_log -d13
+call :art_log -d_fax
+call :art_log -d_wmp
+call :art_log -d_hyperv
+call :art_log -DA
 call :rvd_tasks
 call :rvd_apps
 call :rvd_office
