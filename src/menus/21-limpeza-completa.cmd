@@ -24,6 +24,7 @@ echo.
 echo.                                    %b%════════════════════════════════════════════════════════════════════════════════════════════════════════════════%w%
 choice /c SN /n /m "                                                          Continuar? [S] Sim  [N] Nao "
 if errorlevel 2 goto c3_cancel
+call :art_log c3
 cls
 set "FREE_BEFORE=0"
 set "FREE_AFTER=0"
