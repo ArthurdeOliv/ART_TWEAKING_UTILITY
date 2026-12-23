@@ -42,6 +42,9 @@ switch ($mode) {
     'disk_storsense' { Invoke-DiskStorageSense }
     'disk_rev_storsense' { Invoke-DiskStorageSenseRevert }
     'net_ipv4' { Invoke-NetPreferIpv4 }
+    'choices_export' { Export-ArtChoices }
+    'choices_import' { Import-ArtChoices }
+    'hist_clean' { Clear-ArtBrowserHistory }
     'net_rev_ipv4' { Invoke-NetIpv4Revert }
     'cpu_extra' { Invoke-CpuExtra }
     'cpu_revert' { Invoke-CpuRevert }
