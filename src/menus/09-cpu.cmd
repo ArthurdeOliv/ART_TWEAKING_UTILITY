@@ -46,6 +46,7 @@ timeout 1 >nul
 goto cpu
 
 :cpu1
+call :art_log cpu1
 cls
 echo.  
 echo.  
@@ -95,6 +96,7 @@ goto menu
 
 
 :cpu2
+call :art_log cpu2
 cls
 call :artps cpu_defender
 call :art_done
@@ -140,6 +142,8 @@ timeout 1 >nul
 goto cpu_rev
 
 :cpu_rev_a
+call :art_log -cpu1
+call :art_log -cpu2
 cls
 call :artps cpu_revert_all
 call :art_done
@@ -147,6 +151,7 @@ cls
 goto cpu_rev
 
 :cpu_rev2
+call :art_log -cpu2
 cls
 call :artps cpu_rev_defender
 call :art_done
@@ -154,6 +159,7 @@ cls
 goto cpu_rev
 
 :cpu_rev1
+call :art_log -cpu1
 cls
 call :artps cpu_revert
 call :art_done
