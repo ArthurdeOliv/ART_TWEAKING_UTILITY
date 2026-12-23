@@ -8,3 +8,4 @@
 ---
 
 [← Índice dos menus](README.md) · [Níveis de risco](../niveis-de-risco.md) · [Como reverter](../../help/reverter-alteracoes.md)
+- Histórico do Chrome, Edge, Brave e Firefox (opção 4). Senhas e favoritos são mantidos. Não há reversão.
