@@ -62,30 +62,35 @@ cls
 goto :12
 
 :s4
+call :art_log s4
 cls
 call :artps disk_check
 call :art_done
 goto :12
 
 :s5
+call :art_log s5
 cls
 call :artps disk_ssd
 call :art_done
 goto :12
 
 :s6
+call :art_log s6
 cls
 call :artps disk_temp
 call :art_done
 goto :12
 
 :s7
+call :art_log s7
 cls
 call :artps disk_storsense
 call :art_done
 goto :12
 
 :s3
+call :art_log s3
 call :artps snap_storport
 echo %w% - Desativando Idle Power Management do StorPort, pode levar alguns segundos %b%
 set "SP_COUNT=0"
@@ -107,6 +112,7 @@ cls
 goto :12
 
 :s1
+call :art_log s1
 cls
 echo %w% - Otimizando todas as unidades encontradas, Trim nos SSDs e desfragmentacao nos HDs%b%
 echo %w% - Pode levar alguns minutos, nao feche esta janela%b%
@@ -130,6 +136,7 @@ cls
 goto :12
 
 :s2
+call :art_log s2
 cls
 call :artps snap_cache
 echo %w% - Ativando User Write Cache %b%
@@ -201,6 +208,13 @@ timeout 1 >nul
 goto disk_rev
 
 :disk_rev_a
+call :art_log -s1
+call :art_log -s2
+call :art_log -s3
+call :art_log -s4
+call :art_log -s5
+call :art_log -s6
+call :art_log -s7
 cls
 call :artps disk_revert
 call :art_done
@@ -208,6 +222,7 @@ cls
 goto disk_rev
 
 :disk_rev1
+call :art_log -s1
 cls
 echo.
 echo %w% - Trim e desfragmentacao apenas otimizam as unidades e nao mudam configuracoes: nao ha o que restaurar%b%
@@ -218,6 +233,7 @@ cls
 goto disk_rev
 
 :disk_rev2
+call :art_log -s2
 cls
 call :artps disk_rev_cache
 call :art_done
@@ -225,6 +241,7 @@ cls
 goto disk_rev
 
 :disk_rev3
+call :art_log -s3
 cls
 call :artps disk_rev_storport
 call :art_done
@@ -232,6 +249,7 @@ cls
 goto disk_rev
 
 :disk_rev4
+call :art_log -s4
 cls
 echo.
 echo %w% - Esta opcao so le informacoes do PC e nao altera nada: nao ha o que restaurar%b%
@@ -242,6 +260,7 @@ cls
 goto disk_rev
 
 :disk_rev5
+call :art_log -s5
 cls
 call :artps disk_rev_ssd
 call :art_done
@@ -249,6 +268,7 @@ cls
 goto disk_rev
 
 :disk_rev6
+call :art_log -s6
 cls
 call :artps disk_rev_temp
 call :art_done
@@ -256,6 +276,7 @@ cls
 goto disk_rev
 
 :disk_rev7
+call :art_log -s7
 cls
 call :artps disk_rev_storsense
 call :art_done
