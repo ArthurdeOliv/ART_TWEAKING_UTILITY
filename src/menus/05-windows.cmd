@@ -95,6 +95,7 @@ goto :3
 
 
 :w4
+call :art_log w4
 call :win_snap search
 echo %w% - Otimizando Pesquisa do Windows%b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v "BingSearchEnabled" /t REG_DWORD /d "0" /f
@@ -127,6 +128,7 @@ cls
 goto windows
 
 :w20
+call :art_log w20
 call :win_snap audit
 echo %w% - Registrando apenas eventos de falha importantes %b%
 Auditpol /set /subcategory:"Process Termination" /success:Disable /failure:Enable
@@ -173,6 +175,7 @@ if /i %input% == N cls & goto windows
 
 
 :waa
+call :art_log WAA
 cls
 call :win_snap all
 
@@ -329,6 +332,7 @@ goto menu
 
 
 :w19
+call :art_log w19
 call :win_snap share
 echo %w%- Desativando Experiencias Compartilhadas %b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CDP" /v "CdpSessionUserAuthzPolicy" /t REG_DWORD /d "0" /f 
@@ -344,6 +348,7 @@ cls
 goto :windows
 
 :w17
+call :art_log w17
 call :win_snap smart
 echo %w%- Desativando SmartScreen do Windows %b%
 Reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "EnableSmartScreen" /t REG_DWORD /d "0" /f 
@@ -360,6 +365,7 @@ cls
 goto :windows
 
 :w18
+call :art_log w18
 call :win_snap preinst
 echo %w%- Impedindo a reinstalacao de apps pre-instalados %b%
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "PreInstalledAppsEnabled" /t REG_DWORD /d "0" /f 
@@ -382,6 +388,7 @@ goto :windows
 
 
 :w10
+call :art_log w10
 cls
 call :win_snap bg
 echo %w%- Desativando Apps em Segundo Plano %b%
@@ -401,6 +408,7 @@ goto :windows
 
  
 :w1
+call :art_log w1
 cls
 call :win_snap transp
 echo %w%- Desativando Transparencia %b%
@@ -420,6 +428,7 @@ goto :windows
 
 
 :w14
+call :art_log w14
 cls
 call :win_snap track
 echo %w% - Desativando Rastreamento e alguns diagnosticos%b%
@@ -451,46 +460,55 @@ cls
 goto :windows
 
 :ui1
+call :art_log ui1
 cls
 set "ART_UI=ext"
 goto ui_run
 
 :ui2
+call :art_log ui2
 cls
 set "ART_UI=homegal"
 goto ui_run
 
 :ui3
+call :art_log ui3
 cls
 set "ART_UI=endtask"
 goto ui_run
 
 :ui4
+call :art_log ui4
 cls
 set "ART_UI=left"
 goto ui_run
 
 :ui5
+call :art_log ui5
 cls
 set "ART_UI=recent"
 goto ui_run
 
 :ui6
+call :art_log ui6
 cls
 set "ART_UI=sethome"
 goto ui_run
 
 :ui7
+call :art_log ui7
 cls
 set "ART_UI=snap"
 goto ui_run
 
 :ui8
+call :art_log ui8
 cls
 set "ART_UI=dark"
 goto ui_run
 
 :ui9
+call :art_log ui9
 cls
 set "ART_UI=bsod"
 goto ui_run
@@ -591,6 +609,37 @@ timeout 1 >nul
 goto win_rev
 
 :win_rev_a
+call :art_log -w11_all
+call :art_log -w11_1
+call :art_log -w11_2
+call :art_log -w11_3
+call :art_log -w11_4
+call :art_log -w3
+call :art_log -w2
+call :art_log -w4
+call :art_log -w1
+call :art_log -w7
+call :art_log -w8
+call :art_log -w9
+call :art_log -w10
+call :art_log -w11
+call :art_log -w14
+call :art_log -w15
+call :art_log -w16
+call :art_log -w17
+call :art_log -w18
+call :art_log -w19
+call :art_log -w20
+call :art_log -ui1
+call :art_log -ui2
+call :art_log -ui3
+call :art_log -ui4
+call :art_log -ui5
+call :art_log -ui6
+call :art_log -ui7
+call :art_log -ui8
+call :art_log -ui9
+call :art_log -WAA
 cls
 set "ART_WIN=all"
 call :artps win_revert
@@ -601,6 +650,11 @@ cls
 goto win_rev
 
 :win_rev1
+call :art_log -w11_all
+call :art_log -w11_1
+call :art_log -w11_2
+call :art_log -w11_3
+call :art_log -w11_4
 cls
 if %WINBUILD% LSS 22000 goto win_rev1_old
 call :w11_revert_run
@@ -616,126 +670,151 @@ cls
 goto win_rev
 
 :win_rev2
+call :art_log -w3
 cls
 call :win_rev_do vfx
 goto win_rev
 
 :win_rev3
+call :art_log -w2
 cls
 call :win_rev_do notif
 goto win_rev
 
 :win_rev4
+call :art_log -w4
 cls
 call :win_rev_do search
 goto win_rev
 
 :win_rev5
+call :art_log -w1
 cls
 call :win_rev_do transp
 goto win_rev
 
 :win_rev6
+call :art_log -w7
 cls
 call :win_rev_do erros
 goto win_rev
 
 :win_rev7
+call :art_log -w8
 cls
 call :win_rev_do sync
 goto win_rev
 
 :win_rev8
+call :art_log -w9
 cls
 call :win_rev_do diag
 goto win_rev
 
 :win_rev9
+call :art_log -w10
 cls
 call :win_rev_do bg
 goto win_rev
 
 :win_rev10
+call :art_log -w11
 cls
 call :win_rev_do exp
 goto win_rev
 
 :win_rev11
+call :art_log -w14
 cls
 call :win_rev_do track
 goto win_rev
 
 :win_rev12
+call :art_log -w15
 cls
 call :win_rev_do popup
 goto win_rev
 
 :win_rev13
+call :art_log -w16
 cls
 call :win_rev_do feed
 goto win_rev
 
 :win_rev14
+call :art_log -w17
 cls
 call :win_rev_do smart
 goto win_rev
 
 :win_rev15
+call :art_log -w18
 cls
 call :win_rev_do preinst
 goto win_rev
 
 :win_rev16
+call :art_log -w19
 cls
 call :win_rev_do share
 goto win_rev
 
 :win_rev17
+call :art_log -w20
 cls
 call :win_rev_do audit
 goto win_rev
 
 :win_rev18
+call :art_log -ui1
 cls
 call :win_rev_do ext exp
 goto win_rev
 
 :win_rev19
+call :art_log -ui2
 cls
 call :win_rev_do homegal exp
 goto win_rev
 
 :win_rev20
+call :art_log -ui3
 cls
 call :win_rev_do endtask exp
 goto win_rev
 
 :win_rev21
+call :art_log -ui4
 cls
 call :win_rev_do left exp
 goto win_rev
 
 :win_rev22
+call :art_log -ui5
 cls
 call :win_rev_do recent exp
 goto win_rev
 
 :win_rev23
+call :art_log -ui6
 cls
 call :win_rev_do sethome
 goto win_rev
 
 :win_rev24
+call :art_log -ui7
 cls
 call :win_rev_do snap exp
 goto win_rev
 
 :win_rev25
+call :art_log -ui8
 cls
 call :win_rev_do dark exp
 goto win_rev
 
 :win_rev26
+call :art_log -ui9
 cls
 call :win_rev_do bsod
 goto win_rev
