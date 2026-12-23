@@ -86,6 +86,7 @@ goto wu_run
 
 ::Aplica a funcao do Windows Update escolhida (ART_WU) e volta para o menu
 :wu_run
+call :art_log wu:!ART_WU!
 call :artps wu_apply
 set "ART_WU="
 call :art_done
@@ -135,6 +136,7 @@ timeout /t 1 /nobreak >nul
 goto wupd_rev
 
 :wur_run
+call :art_log -wu:!ART_WU!
 call :artps wu_revert
 set "ART_WU="
 call :art_done
