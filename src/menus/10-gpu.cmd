@@ -63,24 +63,28 @@ goto :7
 
 
 :gm_apply
+call :art_log gm_apply
 cls
 call :artps game_apply
 call :art_done
 goto :7
 
 :gm_igpu
+call :art_log gm_igpu
 cls
 call :artps igpu_apply
 call :art_done
 goto :7
 
 :gm_prof
+call :art_log gm_prof
 cls
 call :artps game_profile
 call :art_done
 goto :7
 
 :g3
+call :art_log g3
 cls
 echo.
 echo.
@@ -171,6 +175,12 @@ timeout 1 >nul
 goto gpu_rev
 
 :gpu_rev_a
+call :art_log -g1
+call :art_log -g2
+call :art_log -g3
+call :art_log -gm_apply
+call :art_log -gm_prof
+call :art_log -gm_igpu
 cls
 call :artps gpu_rev_all
 call :art_done
@@ -178,6 +188,7 @@ cls
 goto gpu_rev
 
 :gpu_rev1
+call :art_log -g1
 cls
 call :artps gpu_rev_nvidia
 call :art_done
@@ -185,6 +196,7 @@ cls
 goto gpu_rev
 
 :gpu_rev2
+call :art_log -g2
 cls
 call :artps gpu_rev_amd
 call :art_done
@@ -192,6 +204,7 @@ cls
 goto gpu_rev
 
 :gpu_rev3
+call :art_log -g3
 cls
 call :artps gpu_rev_intel
 call :art_done
@@ -199,6 +212,7 @@ cls
 goto gpu_rev
 
 :gpu_rev4
+call :art_log -gm_apply
 cls
 call :artps game_rev_tela
 call :art_done
@@ -206,6 +220,7 @@ cls
 goto gpu_rev
 
 :gpu_rev5
+call :art_log -gm_prof
 cls
 call :artps game_rev_perfil
 call :art_done
@@ -213,6 +228,7 @@ cls
 goto gpu_rev
 
 :gpu_rev6
+call :art_log -gm_igpu
 cls
 call :artps igpu_revert
 call :art_done
