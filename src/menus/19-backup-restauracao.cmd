@@ -59,6 +59,7 @@ if not defined ART_RECO pause > nul
 goto backupmenu
 
 :bk_restore
+call :art_log -*
 cls
 call :artps restore
 echo.
