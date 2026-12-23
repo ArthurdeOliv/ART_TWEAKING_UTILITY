@@ -64,6 +64,7 @@ set "ART_IA=arquivos"
 goto ia_run
 
 :ia_run
+call :art_log ia:!ART_IA!
 cls
 call :artps ia_apply
 set "ART_IA="
@@ -113,6 +114,7 @@ timeout /t 1 /nobreak >nul
 goto iawin_rev
 
 :iar_run
+call :art_log -ia:!ART_IA!
 cls
 call :artps ia_revert
 set "ART_IA="
