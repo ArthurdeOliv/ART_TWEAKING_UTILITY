@@ -52,18 +52,23 @@ cls
 goto windows
 
 :w11_1
+call :art_log w11_1
 call :w11_copilot
 goto w11_done
 :w11_2
+call :art_log w11_2
 call :w11_recall
 goto w11_done
 :w11_3
+call :art_log w11_3
 call :w11_widgets
 goto w11_done
 :w11_4
+call :art_log w11_4
 call :w11_ctx
 goto w11_done
 :w11_all
+call :art_log w11_all
 call :w11_copilot
 call :w11_recall
 call :w11_widgets
@@ -114,6 +119,11 @@ call :restart_explorer
 exit /b
 
 :r12
+call :art_log -w11_all
+call :art_log -w11_1
+call :art_log -w11_2
+call :art_log -w11_3
+call :art_log -w11_4
 cls
 call :w11_revert_run
 echo.
