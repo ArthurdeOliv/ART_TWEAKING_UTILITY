@@ -491,7 +491,7 @@ goto menu
 
 :r1
 call :art_log -p1
-call :art_log -P2
+call :art_log -p2
 call :art_log -p3
 call :art_log -p5
 echo %w% - Redefinindo planos de energia%b%
