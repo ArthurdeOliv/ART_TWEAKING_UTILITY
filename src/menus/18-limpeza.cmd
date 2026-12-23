@@ -16,6 +16,8 @@ echo.                           %p%[%w%1%p%]%w% Limpar Dados Temporarios        
 echo.
 echo.                           %p%[%w%3%p%]%w% Limpeza Completa: temp, cache do Update, shaders, navegadores, lixeira, DNS
 echo.
+echo.                           %p%[%w%4%p%]%w% Limpar Historico dos Navegadores: Chrome, Edge, Brave e Firefox
+echo.
 echo.
 echo.                           %p%[%w%M%p%]%w% Voltar ao menu
 echo.
@@ -28,6 +30,7 @@ set /p input=:
 if /i %input% == 1 goto c1
 if /i %input% == 2 goto c2
 if /i %input% == 3 goto c3
+if /i %input% == 4 goto c4
 
 if /i %input% == M cls & goto menu
 
@@ -47,6 +50,7 @@ goto :4
 
 
 :c1
+call :art_log c1
 cls
 echo %w% - Limpando arquivos temporarios do usuario...%b%
 del /f /s /q "%TEMP%\*" >nul 2>&1
@@ -72,7 +76,15 @@ if not defined ART_RECO pause > nul
 cls
 goto :4
 
+:c4
+call :art_log c4
+cls
+call :artps hist_clean
+call :art_done
+goto :4
+
 :c2
+call :art_log c2
 cls
 start /wait cleanmgr.exe
 echo.
