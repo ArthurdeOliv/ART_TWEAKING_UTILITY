@@ -164,13 +164,21 @@ function Select-ArtSaveFile {
             if ($dlg.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK) { return $dlg.FileName }
             return ''
         } finally { $dlg.Dispose(); $owner.Dispose() }
-    } catch { return $def }
+    } catch {
+        Write-Warn2 ('A janela nao abriu: ' + $_.Exception.Message)
+        Write-Warn2 ('Salvando em ' + $def)
+        return $def
+    }
 }
 
 function Export-ArtChoices {
     Write-Title 'EXPORTAR ESCOLHAS'
-    $ids = @(Get-ArtChoices (Join-Path $env:USERPROFILE 'ART_Backups\ART_escolhas.log'))
-    if (-not $ids.Count) { Write-Warn2 'Nenhuma escolha registrada ainda. Aplique as opcoes e exporte depois.'; return }
+    $log = Join-Path $env:USERPROFILE 'ART_Backups\ART_escolhas.log'
+    $ids = @(Get-ArtChoices $log)
+    if (-not $ids.Count) {
+        Write-Warn2 'Nenhuma escolha registrada ainda: o arquivo sera salvo vazio.'
+        Write-Warn2 ('Registro: ' + $log)
+    }
     $names = Get-ArtChoiceNames
     foreach ($i in $ids) { Write-Host ('   ' + $names[$i]) }
     Write-Host '   Escolha na janela a pasta onde salvar.' -ForegroundColor Cyan
