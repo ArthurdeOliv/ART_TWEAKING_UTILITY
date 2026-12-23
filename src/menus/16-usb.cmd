@@ -37,6 +37,7 @@ timeout 1 >nul
 goto usb
 
 :usb1
+call :art_log usb1
 cls
 echo.  
 echo.  
@@ -71,6 +72,7 @@ cls
 goto menu
 
 :k1
+call :art_log k1
 cls
 call :artps snap_kbm
 echo.
@@ -147,6 +149,7 @@ timeout 1 >nul
 goto usb_rev
 
 :usb_rev1
+call :art_log -usb1
 cls
 call :artps usb_revert
 call :art_done
