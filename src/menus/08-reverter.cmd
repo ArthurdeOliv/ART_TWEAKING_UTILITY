@@ -109,24 +109,47 @@ cls
 goto :e
 
 :r_net
+call :art_log -net_do1
+call :art_log -net_do2
+call :art_log -net_do3
+call :art_log -net_do4
 cls
 call :artps net_revert
 call :art_done
 goto :e
 
 :r_game
+call :art_log -g1
+call :art_log -g2
+call :art_log -g3
+call :art_log -gm_apply
+call :art_log -gm_prof
 cls
 call :artps game_revert
 call :art_done
 goto :e
 
 :r_disk
+call :art_log -s2
+call :art_log -s3
+call :art_log -s5
+call :art_log -s6
+call :art_log -s7
 cls
 call :artps disk_revert
 call :art_done
 goto :e
 
 :r_ui
+call :art_log -ui1
+call :art_log -ui2
+call :art_log -ui3
+call :art_log -ui4
+call :art_log -ui5
+call :art_log -ui6
+call :art_log -ui7
+call :art_log -ui8
+call :art_log -ui9
 cls
 call :artps ui_revert
 call :restart_explorer
@@ -134,6 +157,12 @@ call :art_done
 goto :e
 
 :r_wu
+call :art_log -wu:entrega
+call :art_log -wu:limitada
+call :art_log -wu:drivers
+call :art_log -wu:seguranca
+call :art_log -wu:pausa
+call :art_log -wu:desativar
 cls
 set "ART_WU=all"
 call :artps wu_revert
@@ -142,18 +171,22 @@ call :art_done
 goto :e
 
 :r_igpu
+call :art_log -gm_igpu
 cls
 call :artps igpu_revert
 call :art_done
 goto :e
 
 :r_cpu
+call :art_log -cpu1
+call :art_log -cpu2
 cls
 call :artps cpu_revert_all
 call :art_done
 goto :e
 
 :r_storport
+call :art_log -s3
 echo %w% - Restaurando Idle Power Management do StorPort ao padrao%b%
 for /f "tokens=*" %%s in ('reg query "HKLM\SYSTEM\CurrentControlSet\Enum" /s /f "StorPort" ^| findstr /b "HKEY" ^| findstr /e "StorPort"') do Reg.exe delete "%%s" /v "EnableIdlePowerManagement" /f >nul 2>&1
 echo.
@@ -441,6 +474,7 @@ cls
 goto menu
 
 :r2
+call :art_log -d4
 call :rvd_apps
 
 echo.
@@ -456,6 +490,10 @@ cls
 goto menu
 
 :r1
+call :art_log -p1
+call :art_log -P2
+call :art_log -p3
+call :art_log -p5
 echo %w% - Redefinindo planos de energia%b%
 powercfg -restoredefaultschemes
 echo.
