@@ -1,6 +1,6 @@
 # Menus
 
-O menu principal tem as opções numeradas de 1 a 16, mais as letras **P** e **X**.
+O menu principal tem as opções numeradas de 1 a 16, mais as letras **C**, **F**, **P** e **X**.
 
 | Opção | Menu |
 | --- | --- |
@@ -22,6 +22,7 @@ O menu principal tem as opções numeradas de 1 a 16, mais as letras **P** e **X
 | **16** | [IA do Windows](16-ia-do-windows.md) |
 | **17** | [Privacidade e Segurança](17-privacidade-e-seguranca.md) |
 | **C** | [Relatório / Checagens](C-relatorio-e-checagens.md) |
+| **F** | [Atalhos do Sistema](F-atalhos-do-sistema.md) |
 | **P** | [Backup / Restauração](P-backup-e-restauracao.md) |
 | **X** | Sair do utilitário |
 
