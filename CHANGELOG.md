@@ -5,6 +5,21 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Exportar e importar escolhas
+- **Menu principal, letra E:** salva as opções aplicadas em `ART_escolhas.json`, na área de trabalho.
+- **Tela de perfil, opção 3:** importa o arquivo e repete as opções neste PC. O Manual passa a ser a opção 4.
+- Só entram opções aplicadas a partir desta versão.
+
+### Atalhos do Sistema
+- **Menu F:** 18 atalhos para telas do Windows, entre elas Configurações, Gerenciador de Dispositivos, Memória Virtual, dxdiag e Gerenciamento de Disco.
+
+### Rede e Limpeza
+- **Menu 14, opção 5:** redefinir a rede (cache DNS e renovação do IP), com confirmação.
+- **Menu 4, opção 4:** apagar o histórico do Chrome, Edge, Brave e Firefox, com confirmação. Senhas e favoritos são mantidos.
+
+### Corrigido
+- **Menu principal:** a borda direita da linha do rodapé voltou a ficar alinhada.
+
 ## [0.2.6] - 2026-12-22
 
 ### Perfil Recomendado
