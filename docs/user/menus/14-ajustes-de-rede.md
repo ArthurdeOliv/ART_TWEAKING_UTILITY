@@ -9,3 +9,4 @@
 ---
 
 [← Índice dos menus](README.md) · [Níveis de risco](../niveis-de-risco.md) · [Como reverter](../../help/reverter-alteracoes.md)
+- Redefinir rede (opção 5): limpa o cache DNS e renova o IP. A conexão cai por alguns segundos.
