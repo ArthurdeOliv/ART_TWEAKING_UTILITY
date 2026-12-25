@@ -68,6 +68,7 @@
   {"nome": ".NET Desktop Runtime", "categoria": ".NET SDKs e Runtimes", "winget": "Microsoft.DotNet.DesktopRuntime.10", "choco": "dotnet-desktopruntime"},
   {"nome": ".NET ASP.NET Core Runtime", "categoria": ".NET SDKs e Runtimes", "winget": "Microsoft.DotNet.AspNetCore.10", "choco": "dotnet-aspnetruntime"},
   {"nome": "Intel Driver & Support Assistant", "categoria": "Drivers", "winget": "Intel.IntelDriverAndSupportAssistant", "choco": "intel-dsa"},
-  {"nome": "NVIDIA App (site)", "categoria": "Drivers", "winget": "", "choco": "", "url": "https://www.nvidia.com/en-us/software/nvidia-app/"},
-  {"nome": "AMD chipset Ryzen e Radeon (site)", "categoria": "Drivers", "winget": "", "choco": "", "url": "https://www.amd.com/en/support/download/drivers.html"}
+  {"nome": "NVIDIA App", "categoria": "Drivers", "winget": "", "choco": "nvidia-app"},
+  {"nome": "AMD Chipset Ryzen", "categoria": "Drivers", "winget": "", "choco": "amd-ryzen-chipset"},
+  {"nome": "AMD Radeon (site)", "categoria": "Drivers", "winget": "", "choco": "", "url": "https://www.amd.com/en/support/download/drivers.html"}
 ]
