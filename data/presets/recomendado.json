@@ -1,7 +1,7 @@
 {
   "id": "recomendado",
   "nome": "Recomendado",
-  "versaoArt": "0.2.6",
+  "versaoArt": "0.2.7",
   "ajustes": [
     "gerais-latencia",
     "mouse-teclado-registro",
