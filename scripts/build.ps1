@@ -49,6 +49,10 @@ foreach ($p in $parts) {
     # Cada peca precisa terminar em quebra de linha; senao o primeiro label da peca seguinte gruda na ultima linha.
     if (($b.Length -gt 0) -and ($b[$b.Length - 1] -ne 10) -and ($p -notlike '*.txt')) { $ms.Write([byte[]](13, 10), 0, 2) }
 }
+# Lista de apps do menu 18: data\apps.json vai no fim do .cmd, entre marcadores, em CRLF.
+$json = [System.IO.File]::ReadAllText((Join-Path $root 'data\apps.json'), [System.Text.Encoding]::UTF8).TrimEnd() -replace "`r?`n", "`r`n"
+$apps = [System.Text.Encoding]::UTF8.GetBytes("`r`n#APPS_BEGIN`r`n$json`r`n#APPS_END`r`n")
+$ms.Write($apps, 0, $apps.Length)
 $bytes = $ms.ToArray()
 $ms.Dispose()
 
