@@ -959,7 +959,7 @@ echo.                                             %b%║         %p%[%w%10%p%]%w
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%║         %p%[%w%13%p%]%w% Corrigir Arquivos            %p%[%w%14%p%]%w% Ajustes de Rede                   %p%[%w%15%p%]%w% Windows Update                      %b%         %b%║
 echo.                                             %b%║                                                                                                                                    ║
-echo.                                             %b%║         %p%[%w%16%p%]%w% IA do Windows                %p%[%w%17%p%]%w% Privacidade e Seguranca                                                             %b%║
+echo.                                             %b%║         %p%[%w%16%p%]%w% IA do Windows                %p%[%w%17%p%]%w% Privacidade e Seguranca           %p%[%w%18%p%]%w% Instalar Apps                                %b%║
 echo.                                             %b%║                                                                                                                                    ║
 echo.                                             %b%╠════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
 echo.                                             %b%║                                                                                                                                    ║
@@ -992,6 +992,7 @@ if /i %input% == 14 goto 15
 if /i %input% == 15 goto wupd
 if /i %input% == 16 goto iawin
 if /i %input% == 17 goto priv
+if /i %input% == 18 goto apps
 if /i %input% == C goto 14
 if /i %input% == E goto exportar
 if /i %input% == F goto atalhos
