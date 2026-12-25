@@ -5,6 +5,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Instalar Apps
+- **Menu 18:** instalação de apps por categoria com Winget ou Chocolatey, atualização geral, log e Exportar/Importar.
+
 ## [0.2.7] - 2026-12-24
 
 ### Debloat
