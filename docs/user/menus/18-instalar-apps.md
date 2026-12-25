@@ -14,7 +14,8 @@ Instala programas a partir da lista de `data/apps.json`: navegadores, comunicaç
 | **M** | Voltar ao menu |
 
 - Se o Winget não responder, o utilitário oferece o App Installer.
-- O Chocolatey precisa já estar instalado e baixa pacotes da internet.
+- O Chocolatey baixa pacotes da internet, mantidos pela comunidade. Para escolhê-lo com **G**, ele precisa já estar instalado.
+- **NVIDIA App** e **AMD Chipset Ryzen** não têm pacote no Winget e são instalados pelo Chocolatey. Se ele faltar, o utilitário oferece instalar pelo Winget.
 - Itens marcados com **(site)** abrem a página oficial para download manual.
 - Alguns instaladores (o Spotify, por exemplo) recusam rodar como administrador. Nesse caso, instale fora do utilitário.
 - O log fica em `%temp%\ART_apps.log`.
