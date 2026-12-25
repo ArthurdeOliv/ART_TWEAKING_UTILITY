@@ -49,6 +49,7 @@ Cada arquivo cobre um assunto. As funções são chamadas pelo `switch ($mode)` 
 | `21-reversao-menus.ps1` | Guarda o valor original antes de aplicar (`Save-*Snap`, modos `snap_*`) e reverte por menu: Otimizações gerais, RAM, GPU, CPU, USB e Disco |
 | `24-hyperv.ps1` | Desativar e reativar o Hyper-V (menu Debloat, opção 13) |
 | `25-fax-e-media-player.ps1` | Remover e reinstalar Fax e Media Player (menu Debloat, opções 11 e 12) |
+| `29-debloat-extra.ps1` | Debloat: opções 14 a 23 do menu 11 |
 | `98-modos.ps1` | O `switch ($mode)`: liga cada modo à sua função |
 | `99-fim.ps1` | Fechamento do bloco (`#PS_ART_END`) |
 
