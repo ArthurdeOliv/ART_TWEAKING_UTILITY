@@ -1,7 +1,7 @@
 {
   "id": "escritorio",
   "nome": "Escritório",
-  "versaoArt": "0.2.6",
+  "versaoArt": "0.2.7",
   "ajustes": [
     "windows-animacoes",
     "windows-transparencia",
