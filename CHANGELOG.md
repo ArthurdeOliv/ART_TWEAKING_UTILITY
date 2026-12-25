@@ -5,6 +5,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [0.2.7] - 2026-12-24
+
 ### Debloat
 - **Menu 11, opções 14 a 23:** remoção individual de apps, atualização da Store, usuário default0, Brave, Edge, Web Experience, apps de terceiros, extensões de mídia e remoção da Store e do Edge. Entram no Exportar/Importar.
 
