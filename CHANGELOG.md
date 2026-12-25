@@ -5,6 +5,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Debloat
+- **Menu 11, opções 14 a 23:** remoção individual de apps, atualização da Store, usuário default0, Brave, Edge, Web Experience, apps de terceiros, extensões de mídia e remoção da Store e do Edge. Entram no Exportar/Importar.
+
 ### Exportar e importar escolhas
 - **Menu principal, letra E:** salva as opções aplicadas em `ART_escolhas.json`, na área de trabalho.
 - **Tela de perfil, opção 3:** importa o arquivo e repete as opções neste PC. O Manual passa a ser a opção 4.
