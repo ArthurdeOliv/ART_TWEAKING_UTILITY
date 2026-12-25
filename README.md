@@ -59,6 +59,7 @@ O que cada perfil executa está em [Perfis](docs/user/perfis.md).
 | **17** | [Privacidade e Segurança](docs/user/menus/17-privacidade-e-seguranca.md) |
 | **C** | [Relatório / Checagens](docs/user/menus/C-relatorio-e-checagens.md) |
 | **P** | [Backup / Restauração](docs/user/menus/P-backup-e-restauracao.md) |
+| **18** | [Instalar Apps](docs/user/menus/18-instalar-apps.md) |
 | **X** | Sair do utilitário |
 
 ## Segurança e restauração
