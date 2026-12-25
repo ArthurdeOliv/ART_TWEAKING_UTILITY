@@ -7,6 +7,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Instalar Apps
 - **Menu 18:** instalação de apps por categoria com Winget ou Chocolatey, atualização geral, log e Exportar/Importar.
+- **Drivers:** NVIDIA App e chipset AMD Ryzen instalam pelo Chocolatey; se ele faltar, o utilitário oferece instalar pelo Winget.
 
 ## [0.2.7] - 2026-12-24
 
