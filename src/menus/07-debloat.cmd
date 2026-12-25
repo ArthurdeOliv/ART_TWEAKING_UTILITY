@@ -26,17 +26,19 @@ echo.                                                       %p%[%w%9%p%]%w% Modo
 echo.
 echo.                                                       %p%[%w%10%p%]%w% Desativar Game DVR e Game Bar
 echo.
-echo.                                                       %p%[%w%11%p%]%w% Remover Fax e Digitalizacao            %p%[%w%12%p%]%w% Remover Windows Media Player
+echo.                                                       %p%[%w%11%p%]%w% Remover Fax e Digitalizacao           %p%[%w%12%p%]%w% Remover Windows Media Player
 echo.
-echo.                                                       %p%[%w%13%p%]%w% Desativar Hyper-V
-echo.                                                       %p%[%w%14%p%]%w% Apps do Windows                 %p%[%w%15%p%]%w% Parar update da Store
-echo.                                                       %p%[%w%16%p%]%w% Apagar usuario default0         %p%[%w%17%p%]%w% Debloat do Brave
-echo.                                                       %p%[%w%18%p%]%w% Debloat do Edge                 %p%[%w%19%p%]%w% Web Experience (Win11)
-echo.                                                       %p%[%w%20%p%]%w% Apps de terceiros               %p%[%w%21%p%]%w% Extensoes de midia
-echo.                                                       %p%[%w%22%p%]%w% [!] Remover Store               %p%[%w%23%p%]%w% [!] Remover Edge
+echo.                                                       %p%[%w%13%p%]%w% Desativar Hyper-V                     %p%[%w%14%p%]%w% Remover Apps do Windows
 echo.
+echo.                                                       %p%[%w%15%p%]%w% Desativar Update da Store             %p%[%w%16%p%]%w% Apagar Usuario default0
 echo.
+echo.                                                       %p%[%w%17%p%]%w% Debloat do Brave                      %p%[%w%18%p%]%w% Debloat do Edge
 echo.
+echo.                                                       %p%[%w%19%p%]%w% Remover Web Experience (Win11)        %p%[%w%20%p%]%w% Remover Apps de Terceiros
+echo.
+echo.                                                       %p%[%w%21%p%]%w% Remover Extensoes de Midia            %p%[%w%22%p%]%w% Remover Microsoft Store (Risco Alto)
+echo.
+echo.                                                       %p%[%w%23%p%]%w% Remover Microsoft Edge (Risco Alto)
 echo.
 echo.                                                       %p%[%w%M%p%]%w% Voltar ao menu
 echo.
