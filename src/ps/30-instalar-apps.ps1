@@ -20,18 +20,37 @@ function Test-ArtWinget {
     return $false
 }
 
+# Caminho do choco.exe. Se faltar, oferece instalar o Chocolatey pelo Winget.
+function Get-ArtChoco {
+    $exe = Join-Path $env:ProgramData 'chocolatey\bin\choco.exe'
+    if (Get-Command choco -ErrorAction SilentlyContinue) { return 'choco' }
+    if (Test-Path -LiteralPath $exe) { return $exe }
+    Write-Warn2 'Este item precisa do Chocolatey, que baixa pacotes da internet mantidos pela comunidade.'
+    if ((Read-Host '   Instalar o Chocolatey agora pelo Winget? [S/N]').Trim() -ne 'S') { return $null }
+    if (-not (Test-ArtWinget)) { return $null }
+    & winget install --id Chocolatey.Chocolatey -e --source winget --silent --accept-package-agreements --accept-source-agreements | Out-Host
+    Add-ArtAppLog "Chocolatey | winget | codigo $LASTEXITCODE"
+    if (Test-Path -LiteralPath $exe) { return $exe }
+    Write-Warn2 'O Chocolatey nao foi instalado.'
+    return $null
+}
+
 # Instala um app e devolve $true se deu certo (ou se ja estava instalado).
 function Install-ArtApp($app, $manager) {
     Write-Host ''
     Write-Host ('   >> ' + $app.Name) -ForegroundColor Cyan
+    # Sem pacote no Winget, mas com pacote no Chocolatey (NVIDIA App e chipset Ryzen): usa o Chocolatey.
+    if (-not $app.Winget -and $app.Choco) { $manager = 'choco' }
     $id = if ($manager -eq 'choco') { $app.Choco } else { $app.Winget }
     if (-not $id) {
         if ($app.Url) { Start-Process explorer.exe $app.Url; Write-Host '   Pagina oficial aberta: baixe por la.'; Add-ArtAppLog "$($app.Name) | pagina aberta"; return $false }
         Write-Warn2 'Sem pacote neste gerenciador.'; Add-ArtAppLog "$($app.Name) | sem pacote no $manager"; return $false
     }
     if ($manager -eq 'choco') {
-        & choco install $id -y | Out-Host
-        $ok = $LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq 3010
+        $choco = Get-ArtChoco
+        if (-not $choco) { Add-ArtAppLog "$($app.Name) | sem Chocolatey"; return $false }
+        & $choco install $id -y | Out-Host
+        $ok = $LASTEXITCODE -in 0, 1641, 3010
     } else {
         $source = if ($id -cmatch '^9[A-Z0-9]{11}$') { 'msstore' } else { 'winget' }
         & winget install --id $id -e --source $source --silent --accept-package-agreements --accept-source-agreements | Out-Host
