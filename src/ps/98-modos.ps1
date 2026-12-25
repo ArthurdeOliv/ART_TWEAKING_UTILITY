@@ -2,6 +2,7 @@
 # Quem escolhe o que rodar: o .cmd chama `call :artps <modo>` e este switch aponta para a funcao.
 # Fica depois de todos os arquivos de funcoes, por isso o numero alto.
 switch ($mode) {
+    'apps' { Invoke-ArtApps }
     'debloat_extra' { Invoke-ArtDbx }
     'startup' { Show-StartupManager }
     'backup'  { Invoke-ARTBackup }
