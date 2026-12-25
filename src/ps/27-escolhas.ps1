@@ -127,6 +127,7 @@ function Get-ArtChoiceNames {
   }
   foreach ($k in $src.Keys) { $t[$k] = $src[$k] }
   foreach ($d in Get-ArtDbxTable) { $t[$d.Id] = 'Debloat: ' + $d.Name }
+  foreach ($p in Get-ArtAppList) { $t[$p.Id] = 'Instalar: ' + $p.Name }
   return $t
 }
 
