@@ -2,7 +2,8 @@
 # Grupos de estado: um por ajuste (ui-ext, ui-homegal, ui-endtask, ui-left, ui-recent, ui-sethome, ui-snap, ui-dark, ui-bsod), para o menu 3
 # reverter item por item. Cada ajuste guarda o valor original com Set-RegVal e volta com Restore-ArtState.
 # O grupo antigo 'ui' (tudo junto) continua sendo restaurado por Invoke-UiRevert.
-# O .cmd escolhe o que aplicar pela variavel ART_UI: all, ext, homegal, endtask, left, recent, sethome, snap, dark ou bsod.
+# O .cmd escolhe o que aplicar pela variavel ART_UI: all, ext, homegal, endtask, left, recent, sethome, snap, dark, bsod,
+# hidden, utc ou verbose.
 # O modo escuro (dark) fica fora do 'all' de proposito: os perfis usam o 'all' e nao devem trocar o tema.
 # Itens que so existem no Windows 11 sao pulados, com aviso, em builds mais antigas.
 
@@ -114,6 +115,23 @@ function Invoke-UiApply {
         Write-Ok 'Modo escuro ativado nos apps e no sistema'
     }
 
+    # hidden, utc e verbose, como o dark, ficam fora do 'all': os perfis nao devem liga-los.
+    if ($what -eq 'hidden') {
+        Set-RegVal 'ui-hidden' $adv 'Hidden' 1 'DWord'
+        Write-Ok 'Arquivos e pastas ocultos visiveis no Explorer'
+    }
+
+    if ($what -eq 'utc') {
+        Set-RegVal 'ui-utc' 'HKLM:\SYSTEM\CurrentControlSet\Control\TimeZoneInformation' 'RealTimeIsUniversal' 1 'DWord'
+        Write-Ok 'Relogio da placa-mae tratado como UTC (reinicie e sincronize a hora)'
+        Write-Warn2 'Use so em dual boot. O outro sistema tambem precisa usar UTC.'
+    }
+
+    if ($what -eq 'verbose') {
+        Set-RegVal 'ui-verbose' 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' 'verbosestatus' 1 'DWord'
+        Write-Ok 'Mensagens detalhadas ao ligar, desligar e entrar na conta'
+    }
+
     if (($what -eq 'all') -or ($what -eq 'bsod')) {
         Set-RegVal 'ui-bsod' 'HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl' 'DisplayParameters' 1 'DWord'
         Write-Ok 'BSOD detalhado ativado (vale apos reiniciar o PC)'
@@ -122,6 +140,6 @@ function Invoke-UiApply {
 
 function Invoke-UiRevert {
     Write-Title 'INTERFACE DO WINDOWS: voltando ao padrao'
-    $n = @(Restore-ArtState @('ui', 'ui-ext', 'ui-homegal', 'ui-endtask', 'ui-left', 'ui-recent', 'ui-sethome', 'ui-snap', 'ui-dark', 'ui-bsod'))[-1]
+    $n = @(Restore-ArtState @('ui', 'ui-ext', 'ui-homegal', 'ui-endtask', 'ui-left', 'ui-recent', 'ui-sethome', 'ui-snap', 'ui-dark', 'ui-bsod', 'ui-hidden', 'ui-utc', 'ui-verbose'))[-1]
     Write-Ok ('Itens restaurados: ' + $n)
 }
