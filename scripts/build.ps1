@@ -45,6 +45,12 @@ $parts += @(Get-Parts 'src\data'  '*.txt')
 $ms = New-Object System.IO.MemoryStream
 foreach ($p in $parts) {
     $b = [System.IO.File]::ReadAllBytes($p)
+    # "::#incluir <arquivo>" no main.cmd vira o conteudo do arquivo, no mesmo lugar (partes que rodam em sequencia).
+    if ($p -like '*main.cmd') {
+        $t = [System.Text.Encoding]::UTF8.GetString($b)
+        $t = [regex]::Replace($t, '(?m)^::#incluir (\S+)\r\n', { param($m) [System.IO.File]::ReadAllText((Join-Path $root $m.Groups[1].Value), [System.Text.Encoding]::UTF8) })
+        $b = (New-Object System.Text.UTF8Encoding $false).GetBytes($t)
+    }
     $ms.Write($b, 0, $b.Length)
     # Cada peca precisa terminar em quebra de linha; senao o primeiro label da peca seguinte gruda na ultima linha.
     if (($b.Length -gt 0) -and ($b[$b.Length - 1] -ne 10) -and ($p -notlike '*.txt')) { $ms.Write([byte[]](13, 10), 0, 2) }
