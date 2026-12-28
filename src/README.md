@@ -6,6 +6,7 @@ Edite os arquivos daqui.
 | Pasta | Conteúdo | Ordem de montagem |
 | --- | --- | --- |
 | `main.cmd` | Cabeçalho, perfil, perfil Recomendado e menu principal | 1º |
+| `lib/inline/` | Cores, administrador e ponto de restauração, inseridos no `main.cmd` por `::#incluir` | no lugar da marca |
 | `lib/` | Sub-rotinas chamadas com `call` (PowerShell, aviso de concluído, Explorer) | 2º |
 | `menus/` | Código em Batch, um arquivo por menu | 3º |
 | `ps/` | Bloco PowerShell embutido (entre `#PS_ART_BEGIN` e `#PS_ART_END`) | 2º |
