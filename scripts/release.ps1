@@ -39,7 +39,9 @@ if ($Version -and $Version -ne $old) {
     $date = $today.ToString("dd 'de' MMMM 'de' yyyy", [Globalization.CultureInfo]'pt-BR')
     $date = [regex]::Replace($date, 'de (\w)', { param($m) 'de ' + $m.Groups[1].Value.ToUpper() })
     $date = $date.Replace([string][char]0x00E7, 'c')
-    foreach ($file in @($main, (Join-Path $root 'README.md'))) {
+    # src\lib\inline tambem mostra a versao (tela de abertura), entao entra na troca.
+    $inline = @(Get-ChildItem -LiteralPath (Join-Path $root 'src\lib\inline') -Filter '*.cmd' -File | ForEach-Object { $_.FullName })
+    foreach ($file in @($main, (Join-Path $root 'README.md')) + $inline) {
         $c = [IO.File]::ReadAllText($file).Replace($old, $Version)
         $c = [regex]::Replace($c, 'Atualizado em \d{1,2} de \w+ de \d{4}', "Atualizado em $date")
         [IO.File]::WriteAllText($file, $c, $utf8)
