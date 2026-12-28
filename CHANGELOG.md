@@ -5,6 +5,19 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Instalador de apps
+- **Menu 18:** catálogo ampliado para 414 itens em 22 categorias.
+- **B** busca na lista e no Winget; **D** instala por ID do Winget.
+- Com o Chocolatey escolhido, apps sem pacote nele são instalados pelo Winget.
+
+### Ajustes novos
+- **Rede:** OpenDNS e AdGuard no teste de DNS, também no perfil Recomendado.
+- **Perfil Recomendado:** passa a impedir o download e a atualização automática de mapas.
+- **Energia, opção 5:** relatório de bateria.
+- **Windows, opções 27 a 29:** arquivos ocultos, relógio em UTC e logon detalhado.
+- **Mouse e Teclado, opção 3:** NumLock ao iniciar.
+- **Debloat, opções 24 a 26:** telemetria do VS Code, download de mapas e apps do Xbox.
+
 ### Projeto
 - Cores, administrador e ponto de restauração saíram do `main.cmd` para `src/lib/inline/`.
 - `tests/smoke.ps1 -DryRun` lista os comandos das opções do Debloat sem executá-los.
