@@ -1,6 +1,6 @@
 # data/
 
-Pasta reservada para **listas e configurações**, ou seja, dados e não lógica. Hoje tem o preset Recomendado, o catálogo de ids dele e a lista de apps. Nada daqui é lido pelo `build.ps1` ainda: mudar estes arquivos não muda o `.cmd`.
+Pasta reservada para **listas e configurações**, ou seja, dados e não lógica. Hoje tem o preset Recomendado, o catálogo de ids dele e a lista de apps. O `build.ps1` cola o `apps.json` no fim do `.cmd`; o restante ainda não é lido por ele.
 
 > Não confunda com `src/data/`. Aquela pasta guarda arquivos que o `build.ps1` já cola dentro do `.cmd` (hoje, `backup-keys.txt`). Esta aqui é para dados novos, que ainda não são lidos pelo build.
 
@@ -8,7 +8,7 @@ Pasta reservada para **listas e configurações**, ou seja, dados e não lógica
 
 | Arquivo ou pasta | Para quê |
 | --- | --- |
-| `apps.json` | Lista do instalador de apps. Uma entrada por app: nome, categoria, ID do Winget e nome do Chocolatey (deixe vazio o gerenciador em que o app não existe; só com Chocolatey, o menu usa o Chocolatey). O campo opcional `url` abre a página oficial quando não há pacote. Acrescentar um app é acrescentar uma linha. |
+| `apps.json` | Lista do instalador de apps. Uma entrada por app: nome, categoria, ID do Winget e nome do Chocolatey (deixe vazio o gerenciador em que o app não existe; só com Chocolatey, o menu usa o Chocolatey; só com Winget, o menu usa o Winget). O campo opcional `url` abre a página oficial quando não há pacote. Acrescentar um app é acrescentar uma linha. |
 | `presets/` | Um arquivo por preset, com a lista de ids de ajustes que ele marca. Hoje existem `recomendado.json` e `escritorio.json`; `basico`, `rigoroso` e `extremo` ainda não foram feitos. |
 | `tweaks/ajustes.json` | Um id por opção de menu usada no preset (ou passo exclusivo de um perfil, com `menu` igual a `perfil`), com nome, menu, opção, label no `.cmd` e a condição (`quando`) de RAM ou GPU. Tem também `descricao`, `risco` e `build_minimo`, do [modelo de ajuste novo](../docs/architecture/novo-ajuste.md). |
 
@@ -20,7 +20,7 @@ Pasta reservada para **listas e configurações**, ou seja, dados e não lógica
 
 ## Exemplo de uma entrada de `apps.json`
 
-O arquivo começa com poucos apps; o instalador que vai lê-lo ainda não existe.
+Cada entrada ocupa uma linha.
 
 ```json
 { "nome": "7-Zip", "categoria": "Compressão", "winget": "7zip.7zip", "choco": "7zip" }
@@ -29,6 +29,6 @@ O arquivo começa com poucos apps; o instalador que vai lê-lo ainda não existe
 ## Regras
 
 - **Dados aqui, lógica em `src/`.** Nenhum comando de aplicar ou reverter fica neste diretório.
-- Confira cada ID com `winget search` antes de incluir, e mantenha a lista enxuta, só com o que você realmente usa.
+- Confira cada ID com `winget search` antes de incluir,.
 - Os presets citam **ids** de ajustes, nunca comandos.
 - Arquivos em UTF-8 sem BOM e final de linha LF (o `.editorconfig` cuida disso).
