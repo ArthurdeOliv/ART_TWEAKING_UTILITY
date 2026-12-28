@@ -60,6 +60,7 @@ O que cada perfil executa está em [Perfis](docs/user/perfis.md).
 | **C** | [Relatório / Checagens](docs/user/menus/C-relatorio-e-checagens.md) |
 | **P** | [Backup / Restauração](docs/user/menus/P-backup-e-restauracao.md) |
 | **18** | [Instalar Apps](docs/user/menus/18-instalar-apps.md) |
+| **E** | [Exportar e importar](docs/user/menus/E-exportar-e-importar.md) |
 | **X** | Sair do utilitário |
 
 ## Segurança e restauração
