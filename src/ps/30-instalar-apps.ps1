@@ -41,6 +41,12 @@ function Install-ArtApp($app, $manager) {
     Write-Host ('   >> ' + $app.Name) -ForegroundColor Cyan
     # Sem pacote no Winget, mas com pacote no Chocolatey (NVIDIA App e chipset Ryzen): usa o Chocolatey.
     if (-not $app.Winget -and $app.Choco) { $manager = 'choco' }
+    # O contrario: escolhido o Chocolatey e o app so tem pacote no Winget.
+    elseif ($manager -eq 'choco' -and -not $app.Choco -and $app.Winget) {
+        Write-Warn2 'Sem pacote no Chocolatey: usando o Winget.'
+        if (-not (Test-ArtWinget)) { return $false }
+        $manager = 'winget'
+    }
     $id = if ($manager -eq 'choco') { $app.Choco } else { $app.Winget }
     if (-not $id) {
         if ($app.Url) { Start-Process explorer.exe $app.Url; Write-Host '   Pagina oficial aberta: baixe por la.'; Add-ArtAppLog "$($app.Name) | pagina aberta"; return $false }
@@ -52,17 +58,19 @@ function Install-ArtApp($app, $manager) {
         & $choco install $id -y | Out-Host
         $ok = $LASTEXITCODE -in 0, 1641, 3010
     } else {
-        $source = if ($id -cmatch '^9[A-Z0-9]{11}$') { 'msstore' } else { 'winget' }
+        $source = if ($id -cmatch '^(9[A-Z0-9]{11}|XP[A-Z0-9]{10,12})$') { 'msstore' } else { 'winget' }
         & winget install --id $id -e --source $source --silent --accept-package-agreements --accept-source-agreements | Out-Host
         # -1978335189 e -1978335135: ja instalado / sem atualizacao
         $ok = $LASTEXITCODE -in 0, -1978335189, -1978335135
     }
     Add-ArtAppLog "$($app.Name) | $manager $id | codigo $LASTEXITCODE | $(if ($ok) { 'ok' } else { 'FALHOU' })"
-    if ($ok) {
+    # Instalacao por ID digitado nao tem id do catalogo, entao nao entra no Exportar.
+    if ($ok -and $app.Id) {
         $dir = Join-Path $env:USERPROFILE 'ART_Backups'
         if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
         Add-Content -LiteralPath (Join-Path $dir 'ART_escolhas.log') -Value $app.Id -Encoding ASCII
-    } else { Write-Warn2 'Falhou.' }
+    }
+    if (-not $ok) { Write-Warn2 'Falhou.' }
     return $ok
 }
 
@@ -96,8 +104,9 @@ function Write-ArtKey($key, $text) {
     Write-Host " $text" -NoNewline -ForegroundColor White
 }
 
-# Recebe @(@(tecla, texto)) e mostra em duas colunas, com uma linha em branco entre os pares.
-function Show-ArtColumns($items) {
+# Recebe @(@(tecla, texto)) e mostra em duas colunas, com uma linha em branco entre os pares
+# (-Compact tira a linha em branco, para as listas grandes caberem na tela).
+function Show-ArtColumns($items, [switch]$Compact) {
     for ($i = 0; $i -lt $items.Count; $i += 2) {
         Write-Host (' ' * 55) -NoNewline
         Write-ArtKey $items[$i][0] $items[$i][1]
@@ -106,7 +115,7 @@ function Show-ArtColumns($items) {
             Write-ArtKey $items[$i + 1][0] $items[$i + 1][1]
         }
         Write-Host ''
-        Write-Host ''
+        if (-not $Compact) { Write-Host '' }
     }
 }
 
@@ -117,6 +126,47 @@ function Read-ArtOption($hint) {
     Write-Host ''
     Write-Host ':' -NoNewline -ForegroundColor White
     (Read-Host).Trim()
+}
+
+# Marcar e desmarcar apps de uma lista (categoria ou resultado da busca).
+function Select-ArtApps($title, $list) {
+    while ($true) {
+        Show-ArtHead $title
+        $items = @(for ($i = 0; $i -lt $list.Count; $i++) { , @("$($i + 1)", ('{0} {1}' -f $(if ($list[$i].On) { '(x)' } else { '( )' }), $list[$i].Name)) })
+        Show-ArtColumns $items -Compact:($list.Count -gt 16)
+        Show-ArtRule
+        Write-Host ''
+        Show-ArtColumns (, @('M', 'Voltar'))
+        $a = Read-ArtOption 'Digite os numeros para marcar ou desmarcar (ex.: 1 3)'
+        if (-not $a -or $a -eq 'M') { return }
+        foreach ($p in ($a -split '[ ,]+')) { $k = 0; if ([int]::TryParse($p, [ref]$k) -and $k -ge 1 -and $k -le $list.Count) { $list[$k - 1].On = -not $list[$k - 1].On } }
+    }
+}
+
+# Um ID do Winget so tem letras, numeros, ponto, hifen, _ e +. Nunca comeca com simbolo (nao vira parametro).
+function Test-ArtWingetId($id) { $id -match '^[A-Za-z0-9][A-Za-z0-9._+-]{1,127}$' }
+
+function Install-ArtById($id) {
+    if (-not (Test-ArtWingetId $id)) { Write-Warn2 'ID invalido. Exemplo de ID: Mozilla.Firefox'; return }
+    if (-not (Test-ArtWinget)) { return }
+    if ((Read-Host ('   Instalar "' + $id + '", aceitando os acordos do app? [S/N]')).Trim() -ne 'S') { return }
+    $app = [pscustomobject]@{ Id = ''; Name = $id; Winget = $id; Choco = ''; Url = $null }
+    if (Install-ArtApp $app 'winget') { Write-Ok "$id instalado" }
+}
+
+# Procura na lista do ART (nome ou ID) e, se quiser, no Winget.
+function Find-ArtApp($apps) {
+    $term = (Read-Host '   Nome ou parte do nome do app (Enter cancela)').Trim().Replace('"', '')
+    if (-not $term) { return }
+    $like = '*' + [Management.Automation.WildcardPattern]::Escape($term) + '*'
+    $hits = @($apps | Where-Object { $_.Name -like $like -or $_.Winget -like $like })
+    if ($hits.Count) { Select-ArtApps ('Na lista do ART: ' + $hits.Count + ' app(s). Marque e depois use [I]') $hits }
+    else { Write-Warn2 'Nada com esse nome na lista do ART.' }
+    if ((Read-Host '   Procurar tambem no Winget? [S/N]').Trim() -ne 'S') { return }
+    if ($term.StartsWith('-') -or -not (Test-ArtWinget)) { return }
+    & winget search --query $term --accept-source-agreements | Out-Host
+    $id = (Read-Host '   Digite o ID para instalar (Enter volta)').Trim()
+    if ($id) { Install-ArtById $id }
 }
 
 function Invoke-ArtApps {
@@ -135,28 +185,23 @@ function Invoke-ArtApps {
             $sel = @($apps | Where-Object { $_.Cat -eq $cats[$i] -and $_.On }).Count
             , @("$($i + 1)", ($cats[$i] + $(if ($sel) { " ($sel)" })))
         })
-        Show-ArtColumns $items
+        Show-ArtColumns $items -Compact
         Show-ArtRule
         Write-Host ''
-        Show-ArtColumns @(@('I', 'Instalar Marcados'), @('U', 'Atualizar Todos os Apps'), @('G', "Gerenciador: $manager"), @('L', 'Abrir Log'))
+        Show-ArtColumns @(@('I', 'Instalar Marcados'), @('U', 'Atualizar Todos os Apps'), @('B', 'Buscar App'), @('D', 'Instalar por ID do Winget'), @('G', "Gerenciador: $manager"), @('L', 'Abrir Log'))
         Show-ArtColumns (, @('M', 'Voltar ao menu'))
         $c = (Read-ArtOption 'Os instaladores sao baixados das fontes do gerenciador escolhido').ToUpper()
         $n = 0
         if ($c -eq 'M') { return }
         elseif ([int]::TryParse($c, [ref]$n) -and $n -ge 1 -and $n -le $cats.Count) {
-            $list = @($apps | Where-Object { $_.Cat -eq $cats[$n - 1] })
-            while ($true) {
-                Show-ArtHead $cats[$n - 1]
-                $items = @(for ($i = 0; $i -lt $list.Count; $i++) { , @("$($i + 1)", ('{0} {1}' -f $(if ($list[$i].On) { '(x)' } else { '( )' }), $list[$i].Name)) })
-                Show-ArtColumns $items
-                Show-ArtRule
-                Write-Host ''
-                Show-ArtColumns (, @('M', 'Voltar'))
-                $a = Read-ArtOption 'Digite os numeros para marcar ou desmarcar (ex.: 1 3)'
-                if (-not $a -or $a -eq 'M') { break }
-                foreach ($p in ($a -split '[ ,]+')) { $k = 0; if ([int]::TryParse($p, [ref]$k) -and $k -ge 1 -and $k -le $list.Count) { $list[$k - 1].On = -not $list[$k - 1].On } }
-            }
+            Select-ArtApps $cats[$n - 1] @($apps | Where-Object { $_.Cat -eq $cats[$n - 1] })
             continue
+        }
+        elseif ($c -eq 'B') { Find-ArtApp $apps }
+        elseif ($c -eq 'D') {
+            $id = (Read-Host '   ID do Winget, ex.: Mozilla.Firefox (Enter cancela)').Trim()
+            if (-not $id) { continue }
+            Install-ArtById $id
         }
         elseif ($c -eq 'G') {
             if ($manager -eq 'choco') { $manager = 'winget' }
