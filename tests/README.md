@@ -38,7 +38,7 @@ O teste complementa o `scripts/lint.ps1` e não repete o que ele já confere: fi
 
 | Tipo de teste | Situação |
 | --- | --- |
-| Simulação (`-DryRun`) | O utilitário **não tem** modo de simulação na versão atual, então não há o que testar. Se o modo for implementado, o teste do Debloat e das reversões fica aqui. |
+| Reversões e execução real | `.\tests\smoke.ps1 -DryRun` só lista os comandos das opções do Debloat (menu 11), lendo o código. Não simula o Windows nem as reversões. |
 | Geradores | Quando existirem, conferir o `autounattend.xml` gerado (XML válido, escape correto) e a lista de apps (IDs sem duplicados). |
 | Menus completos | Digitar opções no `.cmd` continua sendo manual, em máquina virtual. |
 
