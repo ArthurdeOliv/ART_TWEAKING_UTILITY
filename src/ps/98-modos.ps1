@@ -3,6 +3,9 @@
 # Fica depois de todos os arquivos de funcoes, por isso o numero alto.
 switch ($mode) {
     'apps' { Invoke-ArtApps }
+    'battery_report' { Show-BatteryReport }
+    'numlock_on' { Set-ArtNumLock }
+    'kbm_rev_num' { Invoke-KbmNumRevert }
     'debloat_extra' { Invoke-ArtDbx }
     'startup' { Show-StartupManager }
     'backup'  { Invoke-ARTBackup }
