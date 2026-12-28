@@ -149,9 +149,11 @@ function Invoke-DnsTest {
     $list = @(
         [pscustomobject]@{ Name = 'Cloudflare'; Ips = @('1.1.1.1', '1.0.0.1') },
         [pscustomobject]@{ Name = 'Google'; Ips = @('8.8.8.8', '8.8.4.4') },
-        [pscustomobject]@{ Name = 'Quad9'; Ips = @('9.9.9.9', '149.112.112.112') }
+        [pscustomobject]@{ Name = 'Quad9'; Ips = @('9.9.9.9', '149.112.112.112') },
+        [pscustomobject]@{ Name = 'OpenDNS'; Ips = @('208.67.222.222', '208.67.220.220') },
+        [pscustomobject]@{ Name = 'AdGuard'; Ips = @('94.140.14.14', '94.140.15.15') }
     )
-    if ($curIp -and ($curIp -notin @('1.1.1.1', '8.8.8.8', '9.9.9.9'))) {
+    if ($curIp -and ($curIp -notin @($list | ForEach-Object { $_.Ips[0] }))) {
         $list = @([pscustomobject]@{ Name = 'Atual'; Ips = @($curIp) }) + $list
     }
     $sites = @('google.com', 'youtube.com', 'facebook.com', 'amazon.com', 'wikipedia.org', 'microsoft.com', 'steampowered.com', 'netflix.com')
@@ -184,6 +186,7 @@ function Invoke-DnsTest {
     Write-Host ''
     if (-not $best) { Write-Warn2 'Nenhum servidor respondeu sem falhas, DNS nao alterado.'; return }
     if ($best.Name -eq 'Atual') { Write-Ok 'Seu DNS atual ja e o mais rapido, nada a fazer.'; return }
+    if ($best.Name -eq 'AdGuard') { Write-Warn2 'O AdGuard DNS bloqueia anuncios e rastreadores: algum site pode nao abrir direito.' }
     $ans = if ($env:ART_RECO -eq '1') { 'S' } else { (Read-Host ('   Aplicar ' + $best.Name + ' (' + ($best.Ips -join ', ') + ') nos adaptadores conectados? Digite S para confirmar')).Trim() }
     if ($ans -notmatch '^[SsYy]$') { Write-Host '   DNS nao alterado.' -ForegroundColor Yellow; return }
     foreach ($a in $ads) {
