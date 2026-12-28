@@ -317,7 +317,21 @@ function Invoke-KbmFilaRevert {
 }
 
 function Invoke-KbmAllRevert {
-    Invoke-GroupRevert 'MOUSE E TECLADO: restaurando todos os ajustes do menu' @('kbm-reg', 'kbm-fila') 'Faca logoff ou reinicie o PC.'
+    Invoke-GroupRevert 'MOUSE E TECLADO: restaurando todos os ajustes do menu' @('kbm-reg', 'kbm-fila', 'kbm-num') 'Faca logoff ou reinicie o PC.'
+}
+
+# Opcao 3: NumLock ligado. .DEFAULT vale para a tela de entrada; HKCU, para a conta. 2 = NumLock ligado.
+function Set-ArtNumLock {
+    Write-Title 'MOUSE E TECLADO: NumLock ao iniciar'
+    foreach ($root in @('Registry::HKEY_USERS\.DEFAULT', (Get-WinUserRoot))) {
+        Set-RegVal 'kbm-num' ($root + '\Control Panel\Keyboard') 'InitialKeyboardIndicators' '2' 'String'
+    }
+    Write-Ok 'NumLock ligado ao iniciar (vale apos reiniciar)'
+    Write-Warn2 'Com a Inicializacao Rapida ligada, o Windows pode ignorar este ajuste.'
+}
+
+function Invoke-KbmNumRevert {
+    Invoke-GroupRevert 'MOUSE E TECLADO: restaurando o NumLock' @('kbm-num') 'Reinicie o PC.'
 }
 
 # ===== Menu 3: Ajustes do Windows (um grupo por opcao: win-*, e ui-* nas opcoes 18 a 26) =====
@@ -489,6 +503,9 @@ function Save-WinSnap {
 # Opcao do menu 3 -> grupos de estado, titulo e aviso final. As opcoes 18 a 26 usam os mesmos nomes do ART_UI.
 function Get-WinRevertMap {
     return @{
+        'hidden'  = @{ G = @('ui-hidden'); T = 'ARQUIVOS OCULTOS: restaurando o valor original'; X = '' }
+        'utc'     = @{ G = @('ui-utc'); T = 'RELOGIO: voltando ao horario local'; X = 'Reinicie o PC e sincronize a hora.' }
+        'verbose' = @{ G = @('ui-verbose'); T = 'LOGON DETALHADO: restaurando o valor original'; X = '' }
         'vfx'     = @{ G = @('win-vfx'); T = 'ANIMACOES: restaurando os efeitos visuais'; X = 'Faca logoff ou reinicie o PC.' }
         'notif'   = @{ G = @('win-notif'); T = 'NOTIFICACOES: restaurando os valores originais'; X = 'Faca logoff ou reinicie o PC.' }
         'search'  = @{ G = @('win-search'); T = 'PESQUISA DO WINDOWS: restaurando os valores originais'; X = 'Reinicie o PC.' }
