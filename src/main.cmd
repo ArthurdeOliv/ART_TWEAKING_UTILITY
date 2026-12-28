@@ -146,6 +146,8 @@ echo.                                                   %b%║   %w%    ATENCAO:
 echo.                                                   %b%║   %w%    ATENCAO: Google e Adobe param de se atualizar sozinhos.%b%                                                ║
 echo.                                                   %b%║   %w%    Desliga o Sensor de Armazenamento, prefere IPv4 e limita o Defender a 25%% de CPU.%b%                      ║
 echo.                                                   %b%║   %w%    ATENCAO: remove o Fax e o Windows Media Player.%b%                                                        ║
+echo.                                                   %b%║   %w%    O teste de DNS pode escolher o AdGuard, que bloqueia anuncios e rastreadores.%b%                          ║
+echo.                                                   %b%║   %w%    Desativa o download e a atualizacao automatica de mapas.%b%                                               ║
 echo.                                                   %b%║                                                                                                              ║
 echo.                                                   %b%║   %w%[R] Restaura o backup salvo antes de aplicar e desfaz os ajustes que o ART registrou.%b%                      ║
 echo.                                                   %b%║   %w%    Apps apagados pelo Debloat nao voltam por aqui.%b%                                                        ║
@@ -502,6 +504,11 @@ call :artps cpu_defender
 echo %w% - Removendo Fax e Media Player%b%
 call :artps fax_off
 call :artps wmp_off
+::Menu 11, opcao 25: download e atualizacao automatica de mapas. O R do perfil desfaz
+echo %w% - Desativando o download automatico de mapas%b%
+set "ART_DX=maps"
+call :artps debloat_extra
+set "ART_DX="
 goto reco_next
 
 :reco_s40
