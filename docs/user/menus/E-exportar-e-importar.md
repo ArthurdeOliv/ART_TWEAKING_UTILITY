@@ -13,5 +13,5 @@ Na tela de perfil, escolha a opção **3** e selecione o arquivo. O utilitário 
 ## O que saber
 
 - Só são aceitos ids conhecidos. O arquivo nunca é executado como comando.
-- Entram as opções aplicadas pelos menus, o Debloat (inclusive as opções 14 a 23) e os apps do **18**.
+- Entram as opções aplicadas pelos menus, o Debloat (inclusive as opções 14 a 26) e os apps do **18**.
 - Importar não é reversão: para desfazer, use o menu Reverter ou o **R** de cada categoria.
