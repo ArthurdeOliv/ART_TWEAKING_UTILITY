@@ -38,7 +38,9 @@ echo.                                                       %p%[%w%19%p%]%w% Rem
 echo.
 echo.                                                       %p%[%w%21%p%]%w% Remover Extensoes de Midia            %p%[%w%22%p%]%w% Remover Microsoft Store (Risco Alto)
 echo.
-echo.                                                       %p%[%w%23%p%]%w% Remover Microsoft Edge (Risco Alto)
+echo.                                                       %p%[%w%23%p%]%w% Remover Microsoft Edge (Risco Alto)    %p%[%w%24%p%]%w% Desativar Telemetria do VS Code
+echo.
+echo.                                                       %p%[%w%25%p%]%w% Desativar Download de Mapas           %p%[%w%26%p%]%w% Remover Apps do Xbox
 echo.
 echo.                                                       %p%[%w%M%p%]%w% Voltar ao menu
 echo.
@@ -77,6 +79,9 @@ if /i %input% == 20 set "ART_DX=g:third" & goto dx_run
 if /i %input% == 21 set "ART_DX=g:media" & goto dx_run
 if /i %input% == 22 set "ART_DX=store" & goto dx_run
 if /i %input% == 23 set "ART_DX=edge" & goto dx_run
+if /i %input% == 24 set "ART_DX=vscode" & goto dx_run
+if /i %input% == 25 set "ART_DX=maps" & goto dx_run
+if /i %input% == 26 set "ART_DX=xbox" & goto dx_run
 if /i %input% == M cls & goto menu
 if /i %input% == R cls & goto debloat_revert
 ) ELSE (
@@ -880,6 +885,9 @@ echo.                                                        %p%[%w%13%p%]%w% Re
 echo.                                                        %p%[%w%15%p%]%w% Restaurar update da Store
 echo.                                                        %p%[%w%17%p%]%w% Reverter debloat do Brave
 echo.                                                        %p%[%w%18%p%]%w% Reverter debloat do Edge
+echo.                                                        %p%[%w%24%p%]%w% Restaurar Telemetria do VS Code
+echo.                                                        %p%[%w%25%p%]%w% Restaurar Download de Mapas
+echo.                                                        %p%[%w%26%p%]%w% Reinstalar Apps do Xbox
 echo.
 echo.
 echo.                                                        %p%[%w%M%p%]%w% Voltar ao Debloat
@@ -908,6 +916,9 @@ if "!input!"=="13" call :art_log -d_hyperv & call :rvd_hyperv & goto rvd_done
 if "!input!"=="15" set "ART_DX=rev:store-au" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
 if "!input!"=="17" set "ART_DX=rev:brave" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
 if "!input!"=="18" set "ART_DX=rev:edge-pol" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
+if "!input!"=="24" set "ART_DX=rev:vscode" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
+if "!input!"=="25" set "ART_DX=rev:maps" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
+if "!input!"=="26" set "ART_DX=rev:xbox" & call :artps debloat_extra & set "ART_DX=" & goto rvd_done
 if /i "!input!"=="M" cls & goto debloat
 echo Entrada invalida
 timeout /t 1 /nobreak >nul
