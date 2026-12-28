@@ -62,6 +62,7 @@
   {"id": "debloat-servicos-otimizar", "nome": "Otimizar serviços (preset seguro)", "menu": "11", "opcao": "8", "label": "d11", "descricao": "Otimizar serviços (preset seguro).", "risco": "Avançado", "build_minimo": 0},
   {"id": "debloat-fax", "nome": "Remover Fax e Digitalizacao", "menu": "11", "opcao": "11", "label": "reco_s39", "descricao": "Remover Fax e Digitalizacao.", "risco": "Avançado", "build_minimo": 0},
   {"id": "debloat-media-player", "nome": "Remover Windows Media Player", "menu": "11", "opcao": "12", "label": "reco_s39", "descricao": "Remover Windows Media Player.", "risco": "Avançado", "build_minimo": 0},
+  {"id": "debloat-mapas-download", "nome": "Desativar download de mapas", "menu": "11", "opcao": "25", "label": "reco_s39", "descricao": "Impede o download e a atualização automática de mapas offline.", "risco": "Seguro", "build_minimo": 0},
   {"id": "debloat-modo-jogo-pausar", "nome": "Modo Jogo: pausar serviços pesados", "menu": "11", "opcao": "9", "label": "reco_gm", "descricao": "Modo Jogo: pausar serviços pesados.", "risco": "Moderado", "build_minimo": 0},
   {"id": "debloat-game-dvr", "nome": "Desativar Game DVR e Game Bar", "menu": "11", "opcao": "10", "label": "d13", "descricao": "Desativa o Game DVR e a Game Bar.", "risco": "Moderado", "build_minimo": 0},
   {"id": "debloat-modo-jogo-retomar", "nome": "Modo Jogo: retomar serviços", "menu": "11", "opcao": "9", "label": "off_gm", "descricao": "Modo Jogo desativado: retoma os serviços pesados que estiverem pausados.", "risco": "Seguro", "build_minimo": 0},
