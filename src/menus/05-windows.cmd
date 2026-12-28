@@ -40,6 +40,10 @@ echo.                                                      %p%[%w%23%p%]%w% Ocul
 echo.
 echo.                                                      %p%[%w%25%p%]%w% Ativar Modo Escuro                     %p%[%w%26%p%]%w% Mostrar BSOD Detalhado
 echo.
+echo.                                                      %p%[%w%27%p%]%w% Mostrar Arquivos Ocultos               %p%[%w%28%p%]%w% Relogio em UTC (dual boot)
+echo.
+echo.                                                      %p%[%w%29%p%]%w% Logon Detalhado (mensagens de status)
+echo.
 echo.
 echo.                                                      %p%[%w%R%p%]%w% Reverter Categoria
 echo.
@@ -78,6 +82,9 @@ if /i %input% == 23 goto ui6
 if /i %input% == 24 goto ui7
 if /i %input% == 25 goto ui8
 if /i %input% == 26 goto ui9
+if /i %input% == 27 goto ui10
+if /i %input% == 28 goto ui11
+if /i %input% == 29 goto ui12
 if /i %input% == M cls & goto menu
 if /i %input% == R cls & goto win_rev
 ) ELSE (
@@ -513,10 +520,28 @@ cls
 set "ART_UI=bsod"
 goto ui_run
 
+:ui10
+call :art_log ui10
+cls
+set "ART_UI=hidden"
+goto ui_run
+
+:ui11
+call :art_log ui11
+cls
+set "ART_UI=utc"
+goto ui_run
+
+:ui12
+call :art_log ui12
+cls
+set "ART_UI=verbose"
+goto ui_run
+
 ::Aplica o ajuste escolhido da interface do Windows (ART_UI) e reinicia o Explorer quando e ele que mostra a mudanca
 :ui_run
 call :artps ui_apply
-if not "!ART_UI!"=="sethome" if not "!ART_UI!"=="bsod" call :restart_explorer
+if not "!ART_UI!"=="sethome" if not "!ART_UI!"=="bsod" if not "!ART_UI!"=="utc" if not "!ART_UI!"=="verbose" call :restart_explorer
 set "ART_UI="
 call :art_done
 cls
@@ -564,13 +589,17 @@ echo.                                                      %p%[%w%23%p%]%w% Rest
 echo.
 echo.                                                      %p%[%w%25%p%]%w% Restaurar Modo Escuro                  %p%[%w%26%p%]%w% Restaurar BSOD Detalhado
 echo.
+echo.                                                      %p%[%w%27%p%]%w% Restaurar Arquivos Ocultos             %p%[%w%28%p%]%w% Restaurar Relogio Local
+echo.
+echo.                                                      %p%[%w%29%p%]%w% Restaurar Logon Padrao
+echo.
 echo.
 echo.                                                      %p%[%w%M%p%]%w% Voltar a Ajustes do Windows
 echo.
 echo.                                             %b%══════════════════════════════════════════════════════════════════════════════════════════════
 echo.                                                  %w%Cada item aqui desfaz o que o item de mesmo numero da pagina Ajustes do Windows fez
 echo.                                                                    %w%Se o ART nao aplicou o item neste PC, nada muda
-echo.                                                    %w%Itens 18 a 22, 24 e 25 reiniciam o Explorer: a barra de tarefas some por alguns segundos
+echo.                                                    %w%Itens 18 a 22, 24, 25 e 27 reiniciam o Explorer: a barra de tarefas some por alguns segundos
 echo.                                             %b%══════════════════════════════════════════════════════════════════════════════════════════════
 echo.
 set "input="
@@ -602,6 +631,9 @@ if /i "!input!"=="23" goto win_rev23
 if /i "!input!"=="24" goto win_rev24
 if /i "!input!"=="25" goto win_rev25
 if /i "!input!"=="26" goto win_rev26
+if /i "!input!"=="27" goto win_rev27
+if /i "!input!"=="28" goto win_rev28
+if /i "!input!"=="29" goto win_rev29
 if /i "!input!"=="M" cls & goto windows
 cls
 echo Erro de digitacao detectado
@@ -639,6 +671,9 @@ call :art_log -ui6
 call :art_log -ui7
 call :art_log -ui8
 call :art_log -ui9
+call :art_log -ui10
+call :art_log -ui11
+call :art_log -ui12
 call :art_log -WAA
 cls
 set "ART_WIN=all"
@@ -817,6 +852,24 @@ goto win_rev
 call :art_log -ui9
 cls
 call :win_rev_do bsod
+goto win_rev
+
+:win_rev27
+call :art_log -ui10
+cls
+call :win_rev_do hidden exp
+goto win_rev
+
+:win_rev28
+call :art_log -ui11
+cls
+call :win_rev_do utc
+goto win_rev
+
+:win_rev29
+call :art_log -ui12
+cls
+call :win_rev_do verbose
 goto win_rev
 
 ::Subrotina: restaura o grupo da opcao (ART_WIN), reinicia o Explorer se pedido (exp) e mostra o aviso de concluido
