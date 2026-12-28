@@ -28,12 +28,16 @@
   Retorna codigo 1 se houver erro. Complementa o scripts\lint.ps1 e nao repete as
   checagens dele (labels duplicados, goto sem label, funcoes duplicadas etc.).
 
+.PARAMETER DryRun
+  Mostra os comandos que cada opcao do Debloat rodaria, sem executar nada.
+
 .PARAMETER Quiet
   Nao imprime a lista de menus.
 #>
 [CmdletBinding()]
 param(
-    [switch]$Quiet
+    [switch]$Quiet,
+    [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
@@ -279,6 +283,43 @@ try {
 finally {
     Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
 }
+
+# ---- simulacao do Debloat ----------------------------------------------------
+# Segue cada opcao do menu 11 pelo codigo-fonte e junta os comandos que alteram o sistema.
+# Nada e executado. Com -DryRun, os comandos sao mostrados.
+$batch = @(Get-ChildItem -LiteralPath (Join-Path $root 'src') -Recurse -Filter '*.cmd' -File | ForEach-Object { [System.IO.File]::ReadAllLines($_.FullName) })
+$labelAt = @{}
+for ($i = 0; $i -lt $batch.Count; $i++) { if ($batch[$i] -match '^:([^:\s]\S*)') { $labelAt[$Matches[1]] = $i } }
+$reAction = '(?i)\b(reg(\.exe)?\s+(add|delete)|sc(\.exe)?\s+(config|stop)|schtasks\b|dism\b|taskkill\b|bcdedit\b|net\s+stop|powershell(\.exe)?\s|call\s+:artps)'
+function Get-ArtActions([string]$label, $seen) {
+    if (-not $labelAt.ContainsKey($label) -or $seen.ContainsKey($label)) { return }
+    $seen[$label] = $true
+    for ($j = $labelAt[$label] + 1; $j -lt $batch.Count; $j++) {
+        $l = $batch[$j].Trim()
+        if ($l -match '^(::|rem\b|echo\b)') { continue }
+        if ($l -match $reAction) { $l }
+        if ($l -match '(?i)\bcall\s+:(?!artps|art_)(\S+)') { Get-ArtActions $Matches[1] $seen }
+        if ($l -match '(?i)^goto\s+:?(\S+)') {
+            if ($Matches[1] -notmatch '(?i)^(11|debloat|menu|reco_next|eof)$') { Get-ArtActions $Matches[1] $seen }
+            return
+        }
+        if ($l -match '(?i)^exit\b') { return }
+    }
+}
+$simulated = 0
+foreach ($line in [System.IO.File]::ReadAllLines((Join-Path (Join-Path (Join-Path $root 'src') 'menus') '07-debloat.cmd'))) {
+    if ($line -notmatch '(?i)^if /i %input% == (A|\d+) (set "ART_DX=([^"]+)" & )?(cls & )?goto :?(\S+)') { continue }
+    $key = $Matches[1]; $dx = $Matches[3]; $label = $Matches[5]
+    if ($label -eq 'AD') { $label = 'DA' }   # AD so pede a confirmacao; quem aplica e o DA
+    $actions = if ($dx) { @("call :artps debloat_extra (ART_DX=$dx)") } else { @(Get-ArtActions $label @{}) }
+    $simulated++
+    if (-not $actions.Count) { $errors.Add("Debloat, opcao ${key}: nenhum comando encontrado a partir de :$label.") }
+    if ($DryRun) {
+        Write-Host "[DryRun] Debloat $key (:$label) - $($actions.Count) comando(s)" -ForegroundColor Cyan
+        $actions | ForEach-Object { Write-Host "    $_" }
+    }
+}
+if ($simulated -eq 0) { $errors.Add('Simulacao do Debloat: nenhuma opcao encontrada no menu.') }
 
 # ---- lista de menus ----------------------------------------------------------
 if (-not $Quiet -and $menus.Count -gt 0) {
