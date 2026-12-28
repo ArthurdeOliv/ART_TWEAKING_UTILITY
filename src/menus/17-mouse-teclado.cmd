@@ -16,6 +16,8 @@ echo.                                                   %p%[%w%1%p%]%w% Aplicar 
 echo.
 echo.                                                   %p%[%w%2%p%]%w% Definir Tamanho da Fila de Dados
 echo.
+echo.                                                   %p%[%w%3%p%]%w% Ligar o NumLock ao Iniciar o Windows
+echo.
 echo.
 echo.                                                   %p%[%w%M%p%]%w% Voltar ao menu
 echo.
@@ -32,6 +34,7 @@ echo.
 set /p input=:
 if /i %input% == 1 goto k1
 if /i %input% == 2 goto k2
+if /i %input% == 3 goto numlock
 if /i %input% == M cls & goto menu
 if /i %input% == R cls & goto kbm_rev
 
@@ -48,6 +51,13 @@ goto RedirectMenu17
 :RedirectMenu17
 cls
 goto :kbm
+
+:numlock
+call :art_log numlock
+cls
+call :artps numlock_on
+call :art_done
+goto kbm
 
 :k2
 cls
@@ -174,6 +184,8 @@ echo.                                                   %p%[%w%1%p%]%w% Restaura
 echo.
 echo.                                                   %p%[%w%2%p%]%w% Restaurar Tamanho da Fila de Dados
 echo.
+echo.                                                   %p%[%w%3%p%]%w% Restaurar o NumLock
+echo.
 echo.
 echo.                                                   %p%[%w%M%p%]%w% Voltar a Mouse e Teclado
 echo.
@@ -187,6 +199,7 @@ set /p input=:
 if /i "!input!"=="A" goto kbm_rev_a
 if /i "!input!"=="1" goto kbm_rev1
 if /i "!input!"=="2" goto kbm_rev2
+if /i "!input!"=="3" goto kbm_rev3
 if /i "!input!"=="M" cls & goto kbm
 cls
 echo Erro de digitacao detectado
@@ -198,6 +211,7 @@ call :art_log -k1
 call :art_log -14v
 call :art_log -17v
 call :art_log -20v
+call :art_log -numlock
 cls
 call :artps kbm_rev_all
 call :art_done
@@ -222,3 +236,11 @@ call :art_done
 cls
 goto kbm_rev
 
+
+:kbm_rev3
+call :art_log -numlock
+cls
+call :artps kbm_rev_num
+call :art_done
+cls
+goto kbm_rev
