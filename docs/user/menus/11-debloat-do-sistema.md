@@ -20,6 +20,10 @@
   - **16** apagar o usuário `default0` (sem volta).
   - **22** remover a Store e **23** remover o Edge (risco alto; o Windows pode bloquear).
   - Todas entram no Exportar/Importar escolhas, e nenhuma entra no **A – Aplicar tudo** nem nos perfis.
+- **24 a 26**, com as mesmas regras (fora do **A – Aplicar tudo** e dos perfis, com Exportar/Importar):
+  - **24** desativa a telemetria do VS Code (também Insiders e VSCodium) no `settings.json` do usuário, sem mexer no resto do arquivo. Revertida pelo **R**.
+  - **25** impede o download e a atualização automática de mapas offline. Revertida pelo **R**.
+  - **26** remove os apps do Xbox. Afeta jogos e Game Pass. Os Gaming Services ficam. O **R** tenta reinstalar pela Microsoft Store (precisa do Winget e de internet); o Xbox Console Companion foi descontinuado e pode não voltar.
 - Reversão própria (opção **R**), com **A – Reverter tudo** ou item por item. Ela registra de novo apps que ainda existem no disco, mas não reinstala o que já foi removido de vez: para isso, use o ponto de restauração.
 
 ---
