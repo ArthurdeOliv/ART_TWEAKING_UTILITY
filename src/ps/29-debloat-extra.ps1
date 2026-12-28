@@ -54,6 +54,9 @@ brave|one|Debloat do Brave|
 edge-pol|one|Debloat do Edge|
 store|one|REMOVER a Microsoft Store|
 edge|one|REMOVER o Microsoft Edge|
+vscode|one|Desativar telemetria do VS Code|
+maps|one|Desativar download de mapas|
+xbox|one|Remover apps do Xbox|
 '@ -split "`r?`n" | ForEach-Object { $c = $_.Split('|'); [pscustomobject]@{ Id = 'dx:' + $c[0]; Key = $c[0]; Group = $c[1]; Name = $c[2]; Pkg = $c[3] } }
 }
 
@@ -125,6 +128,127 @@ function Remove-ArtEdge {
     else { Write-Ok 'Edge removido. Para voltar: winget install --id Microsoft.Edge -e'; Add-ArtDbxLog 'dx:edge' }
 }
 
+# ---------- VS Code: telemetria (opcao 24) ----------
+# O settings.json aceita comentarios e virgula sobrando, entao nao passa por ConvertFrom-Json:
+# so o trecho da chave e trocado e o resto do arquivo fica como estava.
+$script:ArtVsKey = '"telemetry.telemetryLevel"'
+
+# Acha a chave no primeiro nivel do JSON. Devolve a chave e o valor (ou $null) e a abertura do objeto.
+function Find-ArtVsSetting([string]$text) {
+    $t = @([regex]::Matches($text, '"(?:\\.|[^"\\\r\n])*"|//[^\r\n]*|/\*[\s\S]*?\*/|[{}\[\]:,]|[^\s{}\[\]:,"/]+') | Where-Object { $_.Value -notmatch '^(//|/\*)' })
+    $depth = 0; $open = $null; $empty = $false
+    for ($i = 0; $i -lt $t.Count; $i++) {
+        $v = $t[$i].Value
+        if ($v -eq '{' -or $v -eq '[') {
+            if ($depth -eq 0 -and $v -eq '{' -and -not $open) { $open = $t[$i]; $empty = ($i + 1 -lt $t.Count -and $t[$i + 1].Value -eq '}') }
+            $depth++
+        } elseif ($v -eq '}' -or $v -eq ']') { $depth-- }
+        elseif ($depth -eq 1 -and $v -ceq $script:ArtVsKey -and $i + 2 -lt $t.Count -and $t[$i + 1].Value -eq ':') {
+            $comma = if ($i + 3 -lt $t.Count -and $t[$i + 3].Value -eq ',') { $t[$i + 3] } else { $null }
+            return [pscustomobject]@{ Key = $t[$i]; Value = $t[$i + 2]; Comma = $comma; Open = $open; Empty = $empty }
+        }
+    }
+    return [pscustomobject]@{ Key = $null; Value = $null; Comma = $null; Open = $open; Empty = $empty }
+}
+
+function Save-ArtVsText($file, $text) { [IO.File]::WriteAllText($file, $text, (New-Object Text.UTF8Encoding($false))) }
+
+function Disable-ArtVsCodeTelemetry {
+    $found = $false
+    foreach ($app in 'Code', 'Code - Insiders', 'VSCodium') {
+        $root = Join-Path $env:APPDATA $app
+        if (-not (Test-Path -LiteralPath $root)) { continue }
+        $found = $true
+        $file = Join-Path $root 'User\settings.json'
+        New-Item -ItemType Directory -Path (Split-Path -Parent $file) -Force | Out-Null
+        $text = ''
+        if (Test-Path -LiteralPath $file) { $text = [IO.File]::ReadAllText($file) }
+        if (-not $text.Trim()) { $text = "{`r`n}" }
+        $s = Find-ArtVsSetting $text
+        if (-not $s.Open) { Write-Warn2 ($app + ': settings.json com formato inesperado. Nada foi alterado.'); continue }
+        if ($s.Value) {
+            if ($s.Value.Value -eq '"off"') { Write-Ok ($app + ': telemetria ja estava desativada'); continue }
+            Add-ArtState 'dbx_vscode' 'vsc' $file $app $true $s.Value.Value ''
+            $text = $text.Remove($s.Value.Index, $s.Value.Length).Insert($s.Value.Index, '"off"')
+        } else {
+            Add-ArtState 'dbx_vscode' 'vsc' $file $app $false '' ''
+            $line = "`r`n    " + $script:ArtVsKey + ': "off"' + $(if (-not $s.Empty) { ',' })
+            $text = $text.Insert($s.Open.Index + 1, $line)
+        }
+        Save-ArtVsText $file $text
+        Write-Ok ($app + ': telemetria desativada')
+        Add-ArtDbxLog 'dx:vscode'
+    }
+    if (-not $found) { Write-Host '   VS Code nao encontrado neste usuario.' }
+}
+
+# Chamada por Restore-ArtState: devolve o valor antigo ou tira a linha que o ART colocou.
+function Restore-ArtVsCode($item) {
+    if (-not (Test-Path -LiteralPath $item.P)) { return }
+    $text = [IO.File]::ReadAllText($item.P)
+    $s = Find-ArtVsSetting $text
+    if (-not $s.Value) { return }
+    if ($item.E) { $text = $text.Remove($s.Value.Index, $s.Value.Length).Insert($s.Value.Index, [string]$item.V) }
+    else {
+        $from = $s.Key.Index
+        $to = $s.Value.Index + $s.Value.Length
+        if ($s.Comma) { $to = $s.Comma.Index + 1 }
+        while ($from -gt 0 -and ' ', "`t" -contains [string]$text[$from - 1]) { $from-- }
+        if ($from -gt 0 -and $text[$from - 1] -eq "`n") { $from-- }
+        if ($from -gt 0 -and $text[$from - 1] -eq "`r") { $from-- }
+        $text = $text.Remove($from, $to - $from)
+    }
+    Save-ArtVsText $item.P $text
+}
+
+# ---------- Xbox (opcao 26) ----------
+# Pacote = id na Microsoft Store, usado para reinstalar. Gaming Services e componentes do sistema ficam.
+function Get-ArtXboxApps {
+    @(
+        @('Xbox', 'Microsoft.GamingApp', '9MV0B5HZVK9Z'),
+        @('Xbox Console Companion', 'Microsoft.XboxApp', ''),
+        @('Game Bar', 'Microsoft.XboxGamingOverlay', '9NZKPSTSNW4P'),
+        @('Game Bar (plugin antigo)', 'Microsoft.XboxGameOverlay', '9NBLGGH537C2'),
+        @('Xbox TCUI', 'Microsoft.Xbox.TCUI', '9NKNC0LD5NN6'),
+        @('Xbox Identity Provider', 'Microsoft.XboxIdentityProvider', '9WZDNCRD1HKW'),
+        @('Xbox Speech To Text', 'Microsoft.XboxSpeechToTextOverlay', '9P086NHDNB9W')
+    ) | ForEach-Object { [pscustomobject]@{ Name = $_[0]; Pkg = $_[1]; Store = $_[2] } }
+}
+
+function Remove-ArtXbox {
+    $found = @(Get-ArtXboxApps | Where-Object { Get-AppxPackage -AllUsers -Name $_.Pkg })
+    if (-not $found.Count) { Write-Host '   Nenhum app do Xbox instalado.'; return }
+    $found | ForEach-Object { Write-Host ('   - ' + $_.Name) }
+    Write-Warn2 'Afeta jogos e Game Pass: login Xbox, saves na nuvem, Game Bar e capturas podem parar.'
+    Write-Warn2 'Se aparecer o aviso "ms-gamingoverlay" ao abrir jogos, use tambem a opcao 10.'
+    if (-not $env:ART_RECO -and -not (Test-ArtYes 'Remover os apps do Xbox?')) { return }
+    New-ArtDbxPoint
+    foreach ($a in $found) {
+        Get-AppxPackage -AllUsers -Name $a.Pkg | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName -AllUsers }
+        Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq $a.Pkg } | ForEach-Object { Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName | Out-Null }
+        if (Get-AppxPackage -AllUsers -Name $a.Pkg) { Write-Warn2 ($a.Name + ': o Windows nao deixou remover'); continue }
+        Add-ArtState 'dbx_xbox' 'appx' $a.Pkg $a.Name $true $a.Store ''
+        Write-Ok ($a.Name + ' removido')
+        Add-ArtDbxLog 'dx:xbox'
+    }
+}
+
+# Chamada por Restore-ArtState. Devolve $true se o app voltou.
+function Restore-ArtAppx($item) {
+    foreach ($p in @(Get-AppxPackage -AllUsers -Name $item.P)) {
+        $m = Join-Path ([string]$p.InstallLocation) 'AppxManifest.xml'
+        if ($p.InstallLocation -and (Test-Path -LiteralPath $m)) { Add-AppxPackage -DisableDevelopmentMode -Register $m -ErrorAction SilentlyContinue }
+    }
+    if (Get-AppxPackage -Name $item.P) { Write-Ok ($item.N + ' reinstalado'); return $true }
+    if (-not $item.V) { Write-Warn2 ($item.N + ': foi descontinuado e nao pode ser reinstalado'); return $true }
+    if (Get-Command winget -ErrorAction SilentlyContinue) {
+        & winget install --id $item.V -e --source msstore --silent --accept-package-agreements --accept-source-agreements | Out-Host
+        if ($LASTEXITCODE -eq 0) { Write-Ok ($item.N + ' reinstalado'); return $true }
+    }
+    Write-Warn2 ($item.N + ': nao voltou. Instale pela Microsoft Store (ID ' + $item.V + ').')
+    return $false
+}
+
 # Uma acao por chamada, escolhida em ART_DX: g:<grupo> (lista), rev:<id|all> (reverter) ou um id (menu e importar).
 function Invoke-ArtDbx {
     $dx = $env:ART_DX
@@ -135,9 +259,10 @@ function Invoke-ArtDbx {
             else { Select-ArtDbxApps $dx.Substring(2) }
         } elseif ($dx -like 'rev:*') {
             $keys = if ($dx -eq 'rev:all') { @((Get-ArtDbxTable).Key) } else { @($dx.Substring(4)) }
-            Restore-ArtState @($keys | ForEach-Object { 'dbx_' + $_ })
+            $null = Restore-ArtState @($keys | ForEach-Object { 'dbx_' + $_ })
             $keys | ForEach-Object { Add-ArtDbxLog ('-dx:' + $_) }
-            Write-Ok 'Revertido. Apps removidos so voltam pela Microsoft Store.'
+            if ($dx -in 'rev:xbox', 'rev:all') { Write-Host '   Se algum app nao voltou, instale pela Microsoft Store.' }
+            Write-Ok 'Reversao concluida.'
         } else {
             switch ($dx) {
                 'store-au' { if (& $ask 'Os apps da Store deixam de atualizar sozinhos. Aplicar? (no Windows Home pode nao ter efeito)') {
@@ -151,6 +276,15 @@ function Invoke-ArtDbx {
                 'default0' { Remove-ArtDefault0 }
                 'store' { Remove-ArtStore }
                 'edge' { Remove-ArtEdge }
+                'vscode' { Disable-ArtVsCodeTelemetry }
+                'maps' { if (& $ask 'Mapas offline deixam de baixar e atualizar sozinhos. Aplicar?') {
+                        if (-not $env:ART_RECO) { New-ArtDbxPoint }
+                        Set-RegVal 'dbx_maps' 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Maps' 'AutoDownloadAndUpdateMapData' 0 'DWord'
+                        Set-RegVal 'dbx_maps' 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Maps' 'AllowUntriggeredNetworkTrafficOnSettingsPage' 0 'DWord'
+                        Set-RegVal 'dbx_maps' 'HKLM:\SYSTEM\Maps' 'AutoUpdateEnabled' 0 'DWord'
+                        Write-Ok 'Download e atualizacao automatica de mapas desativados'
+                        Add-ArtDbxLog 'dx:maps' } }
+                'xbox' { Remove-ArtXbox }
                 default { $app = Get-ArtDbxTable | Where-Object { $_.Key -eq $dx -and $_.Pkg }; if ($app) { Remove-ArtDbxApp $app } }
             }
         }
