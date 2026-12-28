@@ -5,6 +5,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Projeto
+- Cores, administrador e ponto de restauração saíram do `main.cmd` para `src/lib/inline/`.
+- `tests/smoke.ps1 -DryRun` lista os comandos das opções do Debloat sem executá-los.
+- Página de documentação do menu E.
+
 ### Instalar Apps
 - **Menu 18:** instalação de apps por categoria com Winget ou Chocolatey, atualização geral, log e Exportar/Importar.
 - **Drivers:** NVIDIA App e chipset AMD Ryzen instalam pelo Chocolatey; se ele faltar, o utilitário oferece instalar pelo Winget.
