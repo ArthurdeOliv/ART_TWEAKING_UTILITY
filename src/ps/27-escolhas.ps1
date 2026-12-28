@@ -95,6 +95,10 @@ function Get-ArtChoiceNames {
     'ui7' = 'Windows: Desativar Snap Layout'
     'ui8' = 'Windows: Ativar Modo Escuro'
     'ui9' = 'Windows: Mostrar BSOD Detalhado'
+    'ui10' = 'Windows: Mostrar Arquivos Ocultos'
+    'ui11' = 'Windows: Relogio em UTC (dual boot)'
+    'ui12' = 'Windows: Logon Detalhado'
+    'numlock' = 'Mouse e Teclado: Ligar o NumLock ao Iniciar'
     'usb1' = 'USB: Aplicar Ajustes de USB'
     'w1' = 'Windows: Desativar Transparencia'
     'w10' = 'Windows: Desativar Apps em 2o Plano'
@@ -224,7 +228,7 @@ function Import-ArtChoices {
     catch { Write-Warn2 'Arquivo nao encontrado ou invalido.'; return }
     if ($data.app -ne 'ART') { Write-Warn2 'Este arquivo nao foi gerado pelo ART.'; return }
     $names = Get-ArtChoiceNames
-    $risk = @('mitioff', 'pv:isolation', 'pv:bio', 'pv:bitlocker', 'pv:updaters', 'pv:acc-all', 'wu:desativar', 'ia:pacotes', 'ia:arquivos') + @(Get-ArtDbxTable | Where-Object { $_.Group -eq 'media' -or $_.Key -in 'default0', 'store', 'edge', 'webexp' } | ForEach-Object { $_.Id })
+    $risk = @('ui11', 'mitioff', 'pv:isolation', 'pv:bio', 'pv:bitlocker', 'pv:updaters', 'pv:acc-all', 'wu:desativar', 'ia:pacotes', 'ia:arquivos') + @(Get-ArtDbxTable | Where-Object { $_.Group -eq 'media' -or $_.Key -in 'default0', 'store', 'edge', 'webexp', 'xbox' } | ForEach-Object { $_.Id })
     $ok = New-Object System.Collections.Generic.List[string]
     foreach ($i in @($data.ids)) {
         $key = @($names.Keys | Where-Object { $_ -eq [string]$i })
