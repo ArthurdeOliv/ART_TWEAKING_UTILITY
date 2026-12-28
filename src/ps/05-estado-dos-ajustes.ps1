@@ -112,6 +112,13 @@ function Restore-ArtState($groups) {
                 }
                 $n++
             }
+            'vsc' {
+                Restore-ArtVsCode $x
+                $n++
+            }
+            'appx' {
+                if (Restore-ArtAppx $x) { $n++ } else { $keep += $x }
+            }
             'idx' {
                 $vol = Get-CimInstance Win32_Volume -Filter ("DriveLetter='" + $x.P + ":'")
                 if ($vol) { Set-CimInstance -InputObject $vol -Property @{ IndexingEnabled = $true } }
