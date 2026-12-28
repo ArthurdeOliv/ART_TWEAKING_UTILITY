@@ -26,6 +26,8 @@ echo.                                                          %p%[%w%3%p%]%w% D
 echo.
 echo.                                                          %p%[%w%4%p%]%w% Desativar Hibernacao, Inicializacao Rapida e mais
 echo.
+echo.                                                          %p%[%w%5%p%]%w% Relatorio de Bateria (notebooks)
+echo.
 echo.
 echo.                                                          %p%[%w%R%p%]%w% Reverter Categoria
 echo.
@@ -44,6 +46,7 @@ if /i %input% == 1 goto p1
 if /i %input% == 2 goto p2
 if /i %input% == 3 goto p3
 if /i %input% == 4 goto p5
+if /i %input% == 5 goto pwr_bat
 if /i %input% == R cls & goto power_rev
 if /i %input% == M cls & goto menu
 
@@ -167,6 +170,12 @@ if not defined ART_RECO pause > nul
 cls
 goto :power
 
+
+:pwr_bat
+cls
+call :artps battery_report
+call :art_done
+goto :power
 
 :power_rev
 cls
