@@ -66,6 +66,7 @@
     "rede-preferir-ipv4",
     "cpu-defender-limite",
     "debloat-fax",
-    "debloat-media-player"
+    "debloat-media-player",
+    "debloat-mapas-download"
   ]
 }
