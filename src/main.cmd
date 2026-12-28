@@ -1,15 +1,7 @@
 @echo off
 Set Version=0.2.7
 
-:: Color Codes
-set w=[97m
-set p=[92m
-set b=[96m
-%B%
-
-:: Enabling ANSI Escape Sequences
-Reg.exe add "HKCU\CONSOLE" /v "VirtualTerminalLevel" /t REG_DWORD /d "1" /f  > nul
-
+::#incluir src\lib\inline\cores.cmd
 ::Enabling Delayed Expansion
 setlocal EnabledelayedExpansion > nul
 
@@ -22,52 +14,7 @@ exit /b
 :ART_big_done
 cls 
 
-::Verificando privilegios de administrador (isso garante que as alterações sejam aplicadas corretamente)
-chcp 65001 >nul 2>&1
-cls 
-echo.
-echo.
-echo.               %w%ART TWEAKING UTILITY V0.2.7 %B%
-echo. %b%╔════════════════════════════════════════════════════╗
-echo. %b%║                                                    ║
-echo. %b%║   %w% Verificando privilegios de administrador... %b%    %b%║
-echo. %b%║                                                    ║
-echo. %b%╚════════════════════════════════════════════════════╝
-ping -n 2 127.0.0.1 > nul
-
-::Processo elevado = nivel de integridade alto (S-1-16-12288). Nao grava nada em System32
-%SystemRoot%\System32\whoami.exe /groups 2>nul | %SystemRoot%\System32\find.exe "S-1-16-12288" >nul 2>&1
-if %errorlevel% neq 0 (
-cls 
-echo.
-echo.
-echo. %b%╔════════════════════════════════════════════════════╗
-echo. %b%║                                                    ║
-echo. %b%║      %w% Executando como administrador...      %b%       %b%║
-echo. %b%║                                                    ║
-echo. %b%╚════════════════════════════════════════════════════╝
-echo.
-echo.     %w%Confirme o pedido de permissao do Windows quando ele aparecer.%b%
-echo.     %w%Esta janela fecha sozinha assim que o ART abrir como administrador.%b%
-ping -n 2 127.0.0.1 > nul
-chcp 437 >nul 2>&1
-powershell -NoProfile -NonInteractive -Command start -verb runas -WindowStyle Maximized "'%~s0'" big >nul 2>&1
-set "ART_ELEV=!errorlevel!"
-chcp 65001 >nul 2>&1
-
-if "!ART_ELEV!"=="0" exit /b
-
-
-echo.
-echo             O ART nao esta rodando como administrador!
-echo     Algumas otimizacoes nao vao funcionar. Continuar mesmo assim?
-echo.
-choice /c:"CS" /n /m "%BS%               [C] Continuar  [S] Sair" & if !errorlevel! equ 2 exit /b
-)
-
-
-chcp 65001 >nul 2>&1
-
+::#incluir src\lib\inline\administrador.cmd
 set THREADS=%NUMBER_OF_PROCESSORS% > nul
 for /f "tokens=2 delims=," %%i in ('whoami /user /fo csv /nh') do set "USER_SID=%%~i"
 set "ART_FILE=%~f0"
@@ -75,13 +22,7 @@ set "WINBUILD=0"
 for /f %%b in ('powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).BuildNumber"') do set "WINBUILD=%%b"
 
 
-::Enabling Restore points 
-chcp 437 >nul 2>&1
-powershell -NoProfile Enable-ComputerRestore -Drive 'C:\' >nul 2>&1
-Reg.exe delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore" /v "RPSessionInterval" /f  >nul 2>&1
-Reg.exe delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore" /v "DisableConfig" /f >nul 2>&1
-Reg.exe add "HKLM\Software\Microsoft\Windows NT\CurrentVersion\SystemRestore" /v "SystemRestorePointCreationFrequency" /t REG_DWORD /d 0 /f >nul 2>&1
-chcp 65001 >nul 2>&1
+::#incluir src\lib\inline\restauracao-preparar.cmd
 %b%
 
 CLS
@@ -125,72 +66,7 @@ if not defined ART_RECO pause > nul
 CLS
 
  
-:: Restore Point
-:restorepoint
-cls
-echo.
-echo.
-echo.                                                                                           %W%ART TWEAKING UTILITY VERSION 0.2.7
-echo.
-echo.                                                   %p%███████╗░ ████████╗ ░███████╗ █████████╗ ░██████╗░ ███████╗░ ███████╗     ██████╗░░█████╗░██╗███╗░░██╗█████████╗
-echo.                                                   %p%██╔═══██╗ ██╔═════╝ ██╔═════╝ ╚═══██╔══╝ ██╔═══██╗ ██╔═══██╗ ██╔════╝     ██╔══██╗██╔══██╗██║████╗░██║╚═══██╔══╝
-echo.                                                   %p%███████╔╝ ██████╗░░ ╚██████╗░ ░░░░██║░░░ ██║░░░██║ ███████╔╝ █████╗░░     ██████╔╝██║░░██║██║██╔██╗██║░░░░██║░░░
-echo.                                                   %p%██╔═══██╗ ██╔═══╝░░ ░╚════██╗ ░░░░██║░░░ ██║░░░██║ ██╔═══██╗ ██╔══╝░░     ██╔═══╝░██║░░██║██║██║╚████║░░░░██║░░░
-echo.                                                   %p%██║░░░██║ ████████╗ ███████╔╝ ░░░░██║░░░ ╚██████╔╝ ██║░░░██║ ███████╗     ██║░░░░░╚█████╔╝██║██║░╚███║░░░░██║░░░
-echo.                                                   %p%╚═╝░░░╚═╝ ╚═══════╝ ╚══════╝░ ░░░░╚═╝░░░ ░╚═════╝░ ╚═╝░░░╚═╝ ╚══════╝     ╚═╝░░░░░░╚════╝░╚═╝╚═╝░░╚══╝░░░░╚═╝░░░
-echo.                                                   %b%╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-echo.                                                   %b%║                   %w% Deseja criar um ponto de restauracao?                                  %b%                   %b%║
-echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║             %p%[%w%1%p%]%w% Criar ponto de restauracao       %p%[%w%2%p%]%w% Pular                                     %b%              %b%║
-echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%║                                                                                                              ║
-echo.                                                   %b%╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-echo.                                                   %b%║     %W% Permite restaurar seu PC as mesmas configuracoes de quando o ponto foi criado                     %b%      %b%║
-echo.                                                   %b%║          %W% Voce pode usar um ponto de restauracao depois, dentro do utilitario, se quiser           %b%          %b%║
-echo.                                                   %b%╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-echo. 
- 
-set /p input=:
-if /i %input% == 1 goto createRP
-if /i %input% == 2 goto profile
-
-) ELSE (
-echo Entrada invalida & goto MisspellRedirect1
-
-:MisspellRedirect1
-cls
-echo Erro de digitacao detectado
-timeout 2
-goto RedirectMenu1
-
-:RedirectMenu1
-goto restorepoint
-
-:createRP
-cls 
-echo.
-echo.
-echo.
-echo.                                                                  %p%██████╗░███████╗░██████╗████████╗░█████╗░██████╗░███████╗   ██████╗░░█████╗░██╗███╗░░██╗████████╗
-echo.                                                                  %p%██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔════╝   ██╔══██╗██╔══██╗██║████╗░██║╚══██╔══╝
-echo.                                                                  %p%██████╔╝█████╗░░╚█████╗░░░░██║░░░██║░░██║██████╔╝█████╗░░   ██████╔╝██║░░██║██║██╔██╗██║░░░██║░░░
-echo.                                                                  %p%██╔══██╗██╔══╝░░░╚═══██╗░░░██║░░░██║░░██║██╔══██╗██╔══╝░░   ██╔═══╝░██║░░██║██║██║╚████║░░░██║░░░
-echo.                                                                  %p%██║░░██║███████╗██████╔╝░░░██║░░░╚█████╔╝██║░░██║███████╗   ██║░░░░░╚█████╔╝██║██║░╚███║░░░██║░░░
-echo.                                                                  %p%╚═╝░░╚═╝╚══════╝╚═════╝░░░░╚═╝░░░░╚════╝░╚═╝░░╚═╝╚══════╝   ╚═╝░░░░░░╚════╝░╚═╝╚═╝░░╚══╝░░░╚═╝░░░
-echo.
-echo. %w% Criando ponto de restauracao... %b%
-chcp 437 >nul
-powershell -NoProfile -Command "Checkpoint-Computer -Description 'ART Tweaks Restore Point' -RestorePointType MODIFY_SETTINGS" >nul 2>&1
-echo. %w% Salvando backup do registro, servicos e tarefas agendadas... %b%
-call :artps backup
-chcp 65001 >nul
-echo.
-echo. %w% Pressione qualquer tecla para continuar... %b%
-if not defined ART_RECO pause > nul
-cls
-goto profile
-
+::#incluir src\lib\inline\restauracao-ponto.cmd
 :profile
 cls
 echo.
