@@ -4,6 +4,7 @@
 src/                  código-fonte (veja src/README.md)
   main.cmd            cabeçalho, perfil e menu principal
   lib/                sub-rotinas usadas por vários menus
+    inline/           cores, administrador e ponto de restauração (inseridos no main.cmd)
   menus/              Batch, um arquivo por menu
   ps/                 PowerShell embutido
   data/               lista de chaves do backup
