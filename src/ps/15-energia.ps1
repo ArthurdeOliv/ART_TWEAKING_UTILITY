@@ -48,3 +48,20 @@ function Set-UltimatePlan {
     }
 }
 
+
+# Relatorio de bateria do Windows (menu 10, opcao 5). So le: nao muda nada no sistema.
+function Show-BatteryReport {
+    Write-Title 'ENERGIA: relatorio de bateria'
+    if (-not @(Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue).Count) {
+        Write-Warn2 'Nenhuma bateria encontrada neste PC. O relatorio e para notebooks.'
+        return
+    }
+    $dir = Join-Path $env:USERPROFILE 'ART_Backups'
+    New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    $file = Join-Path $dir ('bateria_{0:yyyy-MM-dd_HHmm}.html' -f (Get-Date))
+    & powercfg /batteryreport /output $file | Out-Null
+    if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $file)) {
+        Write-Ok ('Relatorio salvo em ' + $file)
+        Start-Process explorer.exe ('"' + $file + '"')
+    } else { Write-Warn2 'O Windows nao conseguiu gerar o relatorio.' }
+}
