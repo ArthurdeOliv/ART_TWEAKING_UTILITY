@@ -11,6 +11,7 @@ switch ($mode) {
     'backup'  { Invoke-ARTBackup }
     'restore' { Invoke-ARTRestore }
     'report'    { Show-Report }
+    'disk_health' { Show-DiskHealthSpeed }
     'before'    { Save-Before }
     'before_auto' { Save-BeforeIfNone }
     'after'     { Save-After }
