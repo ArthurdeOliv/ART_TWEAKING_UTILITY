@@ -734,7 +734,7 @@ echo.                                             %p%[%w%1%p%]%w% Relatorio do P
 echo.
 echo.                                             %p%[%w%2%p%]%w% Antes/Depois: salvar ANTES         %p%[%w%3%p%]%w% Antes/Depois: salvar DEPOIS e comparar
 echo.
-echo.                                             %p%[%w%5%p%]%w% PC em uso: o que esta pesando
+echo.                                             %p%[%w%5%p%]%w% PC em uso: o que esta pesando      %p%[%w%6%p%]%w% Saude e velocidade dos discos
 echo.
 echo.                                             %p%[%w%M%p%]%w% Voltar ao menu
 echo.
@@ -747,6 +747,8 @@ echo.                                              %W%Verificacoes: RAM abaixo d
 echo.                                                                   saude do SSD e driver de video antigo
 echo.                                             %W%PC em uso: top processos por RAM, itens de inicializacao e servicos de terceiros.
 echo.                                                                          So mostra, voce decide
+echo.                                             %W%Discos: saude de cada disco e velocidade de leitura e escrita. Usa um arquivo
+echo.                                                                          temporario, apagado no fim
 echo.                                         %b%═════════════════════════════════════════════════════════════════════════════════════════
 set "input="
 set /p input=:
@@ -755,6 +757,7 @@ if /i "!input!"=="2" goto t14_2
 if /i "!input!"=="3" goto t14_3
 if /i "!input!"=="4" goto t14_4
 if /i "!input!"=="5" goto t14_5
+if /i "!input!"=="6" goto t14_6
 if /i "!input!"=="M" cls & goto menu
 cls
 echo Erro de digitacao detectado
@@ -776,6 +779,10 @@ goto t14_end
 :t14_5
 cls
 call :artps usedpc
+goto t14_end
+:t14_6
+cls
+call :artps disk_health
 goto t14_end
 :t14_4
 cls
