@@ -14,6 +14,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - **Rede:** OpenDNS e AdGuard no teste de DNS, também no perfil Recomendado.
 - **Perfil Recomendado:** passa a impedir o download e a atualização automática de mapas.
 - **Energia, opção 5:** relatório de bateria.
+- **Relatório, opção 6:** saúde e velocidade de todos os discos.
 - **Windows, opções 27 a 29:** arquivos ocultos, relógio em UTC e logon detalhado.
 - **Mouse e Teclado, opção 3:** NumLock ao iniciar.
 - **Debloat, opções 24 a 26:** telemetria do VS Code, download de mapas e apps do Xbox.
